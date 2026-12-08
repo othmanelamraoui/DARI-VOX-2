@@ -1,0 +1,1383 @@
+id,domaine,francais,darija_latin,darija_arabe,present_je,niveau,valide
+d0001,Salutations et politesse,bonjour (que la paix soit sur vous),salam 3alikoum,السلام عليكم,,1,non
+d0002,Salutations et politesse,réponse à « salam »,wa 3alikoum salam,وعليكم السلام,,1,non
+d0003,Salutations et politesse,bonjour (le matin),sba7 lkhir,صباح الخير,,1,non
+d0004,Salutations et politesse,bonsoir,msa lkhir,مسا الخير,,1,non
+d0005,Salutations et politesse,bonne nuit (à un homme),tsba7 3la khir,تصبح على خير,,1,non
+d0006,Salutations et politesse,bonne nuit (à une femme),tsb7i 3la khir,تصبحي على خير,,2,non
+d0007,Salutations et politesse,au revoir,bslama,بسلامة,,1,non
+d0008,Salutations et politesse,ça va ?,labas?,لاباس؟,,1,non
+d0009,Salutations et politesse,"ça va, Dieu merci",labas l7amdoullah,لاباس الحمد لله,,1,non
+d0010,Salutations et politesse,comment vas-tu ? (à un homme),ki dayr?,كي داير؟,,1,non
+d0011,Salutations et politesse,comment vas-tu ? (à une femme),ki dayra?,كي دايرة؟,,1,non
+d0012,Salutations et politesse,bien,bikhir,بخير,,1,non
+d0013,Salutations et politesse,tout va bien ?,koulchi bikhir?,كلشي بخير؟,,2,non
+d0014,Salutations et politesse,merci,choukran,شكرا,,1,non
+d0015,Salutations et politesse,de rien,bla jmil,بلا جميل,,1,non
+d0016,Salutations et politesse,s'il te plaît,3afak,عافاك,,1,non
+d0017,Salutations et politesse,excuse-moi (à un homme),sme7 liya,سمح ليا,,1,non
+d0018,Salutations et politesse,excuse-moi (à une femme),sm7i liya,سمحي ليا,,1,non
+d0019,Salutations et politesse,bienvenue,mer7ba,مرحبا,,1,non
+d0020,Salutations et politesse,enchanté,mtcharrfin,متشرفين,,2,non
+d0021,Salutations et politesse,"je t'en prie, vas-y (à un homme)",tfddel,تفضل,,2,non
+d0022,Salutations et politesse,"je t'en prie, vas-y (à une femme)",tfddli,تفضلي,,2,non
+d0023,Salutations et politesse,si Dieu le veut,nchallah,إن شاء الله,,1,non
+d0024,Salutations et politesse,Dieu merci,l7amdoullah,الحمد لله,,1,non
+d0025,Salutations et politesse,au nom de Dieu (avant de manger ou commencer),bismillah,بسم الله,,1,non
+d0026,Salutations et politesse,"bravo, que Dieu bénisse",tbarkellah,تبارك الله,,1,non
+d0027,Salutations et politesse,merci (réponse à un compliment ou une félicitation),llah ybarek fik,الله يبارك فيك,,2,non
+d0028,Salutations et politesse,merci beaucoup (que Dieu bénisse tes parents),llah yr7em lwalidin,الله يرحم الوالدين,,2,non
+d0029,Salutations et politesse,"à ta santé (vêtement neuf, repas, coiffure)",bsse7a,بالصحة,,1,non
+d0030,Salutations et politesse,"merci, bravo (à quelqu'un qui a fait un effort)",llah y3tik sse7a,الله يعطيك الصحة,,2,non
+d0031,Salutations et politesse,félicitations,mabrouk,مبروك,,1,non
+d0032,Salutations et politesse,bon rétablissement,llah ychafik,الله يشافيك,,2,non
+d0033,Salutations et politesse,bon voyage,triq sslama,طريق السلامة,,1,non
+d0034,Salutations et politesse,content que tu sois bien arrivé,3la slamtek,على سلامتك,,2,non
+d0035,Salutations et politesse,tu m'as manqué,tw7echtek,توحشتك,,1,non
+d0036,Salutations et politesse,passe le bonjour à la famille,sellem 3la ddar,سلم على الدار,,2,non
+d0037,Pronoms et petits mots,"moi, je",ana,أنا,,1,non
+d0038,Pronoms et petits mots,"toi, tu (homme)",nta,نتا,,1,non
+d0039,Pronoms et petits mots,"toi, tu (femme)",nti,نتي,,1,non
+d0040,Pronoms et petits mots,"lui, il",houwa,هو,,1,non
+d0041,Pronoms et petits mots,elle,hiya,هي,,1,non
+d0042,Pronoms et petits mots,nous,7na,حنا,,1,non
+d0043,Pronoms et petits mots,vous (pluriel),ntouma,نتوما,,1,non
+d0044,Pronoms et petits mots,"eux, elles",houma,هوما,,1,non
+d0045,Pronoms et petits mots,"à moi, le mien",dyali,ديالي,,1,non
+d0046,Pronoms et petits mots,"à toi, le tien",dyalek,ديالك,,1,non
+d0047,Pronoms et petits mots,à lui,dyalo,ديالو,,2,non
+d0048,Pronoms et petits mots,à elle,dyalha,ديالها,,2,non
+d0049,Pronoms et petits mots,à nous,dyalna,ديالنا,,2,non
+d0050,Pronoms et petits mots,celui-ci,hada,هادا,,1,non
+d0051,Pronoms et petits mots,celle-ci,hadi,هادي,,1,non
+d0052,Pronoms et petits mots,"ceux-ci, celles-ci",hadou,هادو,,2,non
+d0053,Pronoms et petits mots,celui-là,hadak,هاداك,,2,non
+d0054,Pronoms et petits mots,celle-là,hadik,هاديك,,2,non
+d0055,Pronoms et petits mots,oui,iyyeh,إييه,,1,non
+d0056,Pronoms et petits mots,non,la,لا,,1,non
+d0057,Pronoms et petits mots,d'accord,wakha,واخا,,1,non
+d0058,Pronoms et petits mots,et,w,و,,1,non
+d0059,Pronoms et petits mots,ou,wella,ولا,,1,non
+d0060,Pronoms et petits mots,mais,walakin,ولكن,,1,non
+d0061,Pronoms et petits mots,parce que,7it,حيت,,1,non
+d0062,Pronoms et petits mots,"pour, afin de",bach,باش,,1,non
+d0063,Pronoms et petits mots,si (condition),ila,إلا,,2,non
+d0064,Pronoms et petits mots,avec,m3a,مع,,1,non
+d0065,Pronoms et petits mots,sans,bla,بلا,,1,non
+d0066,Pronoms et petits mots,"dans, à",f,ف,,1,non
+d0067,Pronoms et petits mots,"de, depuis",men,من,,1,non
+d0068,Pronoms et petits mots,"sur, à propos de",3la,على,,1,non
+d0069,Pronoms et petits mots,"jusqu'à, même",7tta,حتى,,2,non
+d0070,Pronoms et petits mots,comme,b7al,بحال,,2,non
+d0071,Pronoms et petits mots,seulement,ghir,غير,,1,non
+d0072,Pronoms et petits mots,rien du tout,7tta 7aja,حتى حاجة,,2,non
+d0073,Pronoms et petits mots,rien,walou,والو,,1,non
+d0074,Pronoms et petits mots,quelque chose,chi 7aja,شي حاجة,,1,non
+d0075,Pronoms et petits mots,quelqu'un,chi wa7ed,شي واحد,,1,non
+d0076,Pronoms et petits mots,tout,koulchi,كلشي,,1,non
+d0077,Pronoms et petits mots,peut-être,ymken,يمكن,,1,non
+d0078,Pronoms et petits mots,"obligatoire, il faut",darouri,ضروري,,2,non
+d0079,Pronoms et petits mots,il y a (masculin),kayn,كاين,,1,non
+d0080,Pronoms et petits mots,il y a (féminin),kayna,كاينة,,2,non
+d0081,Pronoms et petits mots,il n'y a pas,makaynch,ماكاينش,,1,non
+d0082,Pronoms et petits mots,j'ai,3endi,عندي,,1,non
+d0083,Pronoms et petits mots,je n'ai pas,ma3endich,ماعنديش,,1,non
+d0084,Poser des questions,quoi ?,chnou?,شنو؟,,1,non
+d0085,Poser des questions,qui ?,chkoun?,شكون؟,,1,non
+d0086,Poser des questions,où ?,fin?,فين؟,,1,non
+d0087,Poser des questions,d'où ?,mnin?,منين؟,,1,non
+d0088,Poser des questions,quand ?,imta?,إمتى؟,,1,non
+d0089,Poser des questions,comment ?,kifach?,كيفاش؟,,1,non
+d0090,Poser des questions,pourquoi ?,3lach?,علاش؟,,1,non
+d0091,Poser des questions,combien ?,ch7al?,شحال؟,,1,non
+d0092,Poser des questions,à combien (le prix) ?,bch7al?,بشحال؟,,1,non
+d0093,Poser des questions,"quel, quelle ?",achmen?,أشمن؟,,2,non
+d0094,Poser des questions,est-ce que ?,wach?,واش؟,,1,non
+d0095,Poser des questions,à qui ?,dyalmen?,ديالمن؟,,2,non
+d0096,Poser des questions,comment tu t'appelles ?,chnou smitek?,شنو سميتك؟,,1,non
+d0097,Poser des questions,d'où viens-tu ? (à un homme),mnin nta?,منين نتا؟,,1,non
+d0098,Poser des questions,quel âge as-tu ?,ch7al f3omrek?,شحال فعمرك؟,,1,non
+d0099,Poser des questions,qu'est-ce que tu fais ?,chnou katdir?,شنو كتدير؟,,1,non
+d0100,Poser des questions,où habites-tu ? (à un homme),fin saken?,فين ساكن؟,,2,non
+d0101,Poser des questions,tu as compris ?,fhemti?,فهمتي؟,,1,non
+d0102,Poser des questions,je n'ai pas compris,mafhemtch,مافهمتش,,1,non
+d0103,Poser des questions,répète s'il te plaît,3awed 3afak,عاود عافاك,,1,non
+d0104,Poser des questions,doucement,bchwiya 3lik,بشوية عليك,,1,non
+d0105,Poser des questions,qu'est-ce que tu veux dire ?,chnou kat3ni?,شنو كتعني؟,,2,non
+d0106,Poser des questions,comment dit-on ?,kifach kangoulou?,كيفاش كنقولو؟,,1,non
+d0107,Famille,la famille,l3a2ila,العائلة,,1,non
+d0108,Famille,les parents,lwalidin,الوالدين,,1,non
+d0109,Famille,"papa, mon père",bba,بّا,,1,non
+d0110,Famille,"maman, ma mère",mmi,مّي,,1,non
+d0111,Famille,le père,l2ab,الأب,,2,non
+d0112,Famille,la mère,l2oum,الأم,,2,non
+d0113,Famille,mon frère,khouya,خويا,,1,non
+d0114,Famille,ma sœur,khti,ختي,,1,non
+d0115,Famille,frères et sœurs,khout,خوت,,1,non
+d0116,Famille,"garçon, fils",weld,ولد,,1,non
+d0117,Famille,fille,bent,بنت,,1,non
+d0118,Famille,enfants,wlad,ولاد,,1,non
+d0119,Famille,mon fils,weldi,ولدي,,1,non
+d0120,Famille,ma fille,benti,بنتي,,1,non
+d0121,Famille,mon grand-père,jeddi,جدي,,1,non
+d0122,Famille,ma grand-mère,jdati,جداتي,,2,non
+d0123,Famille,mamie (affectueux),mmi l3ziza,مي لعزيزة,,2,non
+d0124,Famille,mon oncle paternel,3emmi,عمي,,1,non
+d0125,Famille,ma tante paternelle,3emmti,عمتي,,1,non
+d0126,Famille,mon oncle maternel,khali,خالي,,1,non
+d0127,Famille,ma tante maternelle,khalti,خالتي,,1,non
+d0128,Famille,mon cousin (fils de l'oncle paternel),weld 3emmi,ولد عمي,,2,non
+d0129,Famille,ma cousine (fille de l'oncle paternel),bent 3emmi,بنت عمي,,2,non
+d0130,Famille,mon cousin (fils de la tante maternelle),weld khalti,ولد خالتي,,2,non
+d0131,Famille,ma cousine (fille de la tante maternelle),bent khalti,بنت خالتي,,2,non
+d0132,Famille,mon neveu (fils de mon frère),weld khouya,ولد خويا,,2,non
+d0133,Famille,ma nièce (fille de ma sœur),bent khti,بنت ختي,,2,non
+d0134,Famille,mon mari,rajli,راجلي,,1,non
+d0135,Famille,ma femme,mrati,مراتي,,1,non
+d0136,Famille,"mon beau-père, mon beau-frère",nsibi,نسيبي,,2,non
+d0137,Famille,"ma belle-mère, ma belle-sœur",nsibti,نسيبتي,,2,non
+d0138,Famille,ma belle-mère (familier),3gouzti,عڭوزتي,,2,non
+d0139,Famille,mon beau-père (familier),chikhi,شيخي,,2,non
+d0140,Famille,"mariée, belle-fille",3rousa,عروسة,,1,non
+d0141,Famille,marié,3ris,عريس,,2,non
+d0142,Famille,mon fiancé,khtibi,خطيبي,,2,non
+d0143,Famille,ma fiancée,khtibti,خطيبتي,,2,non
+d0144,Famille,petit-fils,7afid,حفيد,,2,non
+d0145,Famille,petite-fille,7afida,حفيدة,,2,non
+d0146,Famille,jumeaux,twam,توام,,2,non
+d0147,Famille,bébé (aussi : éducation),trbya,تربية,,2,non
+d0148,Famille,l'aîné,lkbir,الكبير,,2,non
+d0149,Famille,"le petit, le cadet",sghir,الصغير,,2,non
+d0150,Famille,le petit dernier,mazouzi,مازوزي,,2,non
+d0151,Famille,marié (homme),mzowwej,مزوج,,1,non
+d0152,Famille,mariée (statut),mzowwja,مزوجة,,1,non
+d0153,Famille,divorcé,mtelleq,مطلق,,2,non
+d0154,Famille,célibataire (homme),3ezri,عزري,,2,non
+d0155,Famille,veuve,armala,أرملة,,2,non
+d0156,Personnes et relations,homme,rajel,راجل,,1,non
+d0157,Personnes et relations,femme,mra,مرا,,1,non
+d0158,Personnes et relations,hommes,rjal,رجال,,2,non
+d0159,Personnes et relations,femmes,3yalat,عيالات,,2,non
+d0160,Personnes et relations,"enfant, gamin",derri,دري,,1,non
+d0161,Personnes et relations,gamine,derriya,درية,,2,non
+d0162,Personnes et relations,"enfants, les gars",drari,دراري,,1,non
+d0163,Personnes et relations,jeune homme,chabb,شاب,,2,non
+d0164,Personnes et relations,vieux monsieur (familier),chibani,شيباني,,2,non
+d0165,Personnes et relations,les gens,nnas,الناس,,1,non
+d0166,Personnes et relations,mon ami,sa7bi,صاحبي,,1,non
+d0167,Personnes et relations,mon amie,sa7bti,صاحبتي,,1,non
+d0168,Personnes et relations,amis,s7ab,صحاب,,1,non
+d0169,Personnes et relations,voisin,jar,جار,,1,non
+d0170,Personnes et relations,voisine,jara,جارة,,2,non
+d0171,Personnes et relations,invité,dif,ضيف,,2,non
+d0172,Personnes et relations,invités,dyaf,ضياف,,2,non
+d0173,Personnes et relations,monsieur,sidi,سيدي,,1,non
+d0174,Personnes et relations,madame (respectueux),lalla,لالة,,1,non
+d0175,Personnes et relations,monsieur (pour interpeller poliment),chrif,الشريف,,2,non
+d0176,Personnes et relations,"étranger au lieu, inconnu",berrani,براني,,2,non
+d0177,Personnes et relations,marocain,meghribi,مغربي,,1,non
+d0178,Personnes et relations,marocaine,meghribiya,مغربية,,1,non
+d0179,Personnes et relations,français,fransawi,فرنساوي,,2,non
+d0180,Personnes et relations,française,fransawiya,فرنساوية,,2,non
+d0181,Personnes et relations,Marocain vivant à l'étranger (familier),zmagri,زماڭري,,2,non
+d0182,Personnes et relations,"le prénom, le nom",smiya,السمية,,1,non
+d0183,Personnes et relations,le nom de famille,lkenya,الكنية,,2,non
+d0184,Personnes et relations,l'âge,l3mer,العمر,,2,non
+d0185,Corps humain,tête,ras,راس,,1,non
+d0186,Corps humain,cheveux,ch3er,شعر,,1,non
+d0187,Corps humain,visage,wjeh,وجه,,1,non
+d0188,Corps humain,œil,3in,عين,,1,non
+d0189,Corps humain,yeux,3inin,عينين,,1,non
+d0190,Corps humain,oreille,wden,ودن,,1,non
+d0191,Corps humain,oreilles,wednin,ودنين,,2,non
+d0192,Corps humain,nez,nif,نيف,,1,non
+d0193,Corps humain,bouche,fom,فم,,1,non
+d0194,Corps humain,dents,snan,سنان,,1,non
+d0195,Corps humain,molaire,dersa,ضرسة,,2,non
+d0196,Corps humain,langue,lsan,لسان,,1,non
+d0197,Corps humain,lèvres,chfayef,شفايف,,2,non
+d0198,Corps humain,joues,7nak,حناك,,2,non
+d0199,Corps humain,sourcils,7ejban,حجبان,,2,non
+d0200,Corps humain,cils,chfar,شفار,,2,non
+d0201,Corps humain,front,jebha,جبهة,,2,non
+d0202,Corps humain,barbe,l7ya,لحية,,2,non
+d0203,Corps humain,moustache,moustach,موسطاش,,2,non
+d0204,Corps humain,cou,3neq,عنق,,2,non
+d0205,Corps humain,gorge,7elq,حلق,,2,non
+d0206,Corps humain,épaule,ktef,كتف,,2,non
+d0207,Corps humain,dos,dher,ضهر,,1,non
+d0208,Corps humain,poitrine,sder,صدر,,2,non
+d0209,Corps humain,ventre,kerch,كرش,,1,non
+d0210,Corps humain,cœur,qelb,قلب,,1,non
+d0211,Corps humain,main,yedd,يد,,1,non
+d0212,Corps humain,mains,yeddin,يدين,,2,non
+d0213,Corps humain,bras,dra3,دراع,,2,non
+d0214,Corps humain,doigt,sbe3,صبع,,1,non
+d0215,Corps humain,doigts,sba3,صباع,,2,non
+d0216,Corps humain,ongle,dfer,ضفر,,2,non
+d0217,Corps humain,"pied, jambe",rjel,رجل,,1,non
+d0218,Corps humain,"pieds, jambes",rejlin,رجلين,,2,non
+d0219,Corps humain,genou,rekba,ركبة,,2,non
+d0220,Corps humain,cuisse,fkhed,فخد,,2,non
+d0221,Corps humain,peau,jeld,جلد,,2,non
+d0222,Corps humain,os,3dem,عضم,,2,non
+d0223,Corps humain,sang,demm,دم,,2,non
+d0224,Corps humain,intestins,msaren,مصارن,,2,non
+d0225,Corps humain,foie (aussi terme d'affection : kebdi),kebda,كبدة,,2,non
+d0226,Corps humain,poumon,riya,رية,,2,non
+d0227,Corps humain,cerveau,mokh,مخ,,2,non
+d0228,Santé,malade (homme),mrid,مريض,,1,non
+d0229,Santé,malade (femme),mrida,مريضة,,1,non
+d0230,Santé,santé,se7a,صحة,,1,non
+d0231,Santé,médecin,tbib,طبيب,,1,non
+d0232,Santé,médecin (femme),tbiba,طبيبة,,2,non
+d0233,Santé,dentiste,tbib snan,طبيب السنان,,2,non
+d0234,Santé,infirmier,fermli,فرملي,,2,non
+d0235,Santé,infirmière,fermliya,فرملية,,2,non
+d0236,Santé,hôpital,sbitar,سبيطار,,1,non
+d0237,Santé,pharmacie,fermasyan,فرماسيان,,1,non
+d0238,Santé,médicament,dwa,دوا,,1,non
+d0239,Santé,comprimés (aussi bonbons selon la région),fanid,فانيد,,2,non
+d0240,Santé,"piqûre, injection",chouka,شوكة,,2,non
+d0241,Santé,fièvre,skhana,سخانة,,1,non
+d0242,Santé,rhume,rwa7,رواح,,1,non
+d0243,Santé,toux,ke77a,كحة,,2,non
+d0244,Santé,je tousse,kanke77,كنكح,,2,non
+d0245,Santé,mal de tête,7riq rras,حريق الراس,,1,non
+d0246,Santé,j'ai mal à la tête,rasi kaydrrni,راسي كيضرني,,1,non
+d0247,Santé,j'ai mal au ventre,kerchi katdrrni,كرشي كتضرني,,1,non
+d0248,Santé,douleur,wje3,وجع,,2,non
+d0249,Santé,vertige,doukha,دوخة,,2,non
+d0250,Santé,blessure,jer7,جرح,,2,non
+d0251,Santé,brûlure,7erqa,حرقة,,2,non
+d0252,Santé,allergie,7asasiya,حساسية,,1,non
+d0253,Santé,diabète (aussi sucre),sokkar,السكر,,2,non
+d0254,Santé,tension,tansyou,الطونسيو,,2,non
+d0255,Santé,enceinte,7amla,حاملة,,2,non
+d0256,Santé,fatigué (homme),3eyyan,عيان,,1,non
+d0257,Santé,fatiguée,3eyyana,عيانة,,1,non
+d0258,Santé,il a guéri,bra,برا,,2,non
+d0259,Santé,opération,3amaliya,عملية,,2,non
+d0260,Santé,analyses médicales,t7alil,تحاليل,,2,non
+d0261,Santé,radio (examen ou appareil),radyou,راديو,,2,non
+d0262,Santé,ambulance,lanbilans,لانبيلانص,,1,non
+d0263,Santé,au secours,3etqouni,عتقوني,,1,non
+d0264,Santé,lunettes,nwader,نواضر,,1,non
+d0265,Émotions et caractère,content,fer7an,فرحان,,1,non
+d0266,Émotions et caractère,contente,fer7ana,فرحانة,,1,non
+d0267,Émotions et caractère,"contrarié, fâché",mqelleq,مقلق,,1,non
+d0268,Émotions et caractère,énervé,m3esseb,معصب,,2,non
+d0269,Émotions et caractère,triste,7zin,حزين,,1,non
+d0270,Émotions et caractère,"effrayé, j'ai peur (homme)",khayef,خايف,,1,non
+d0271,Émotions et caractère,"effrayée, j'ai peur (femme)",khayfa,خايفة,,1,non
+d0272,Émotions et caractère,"gêné, timide",7echman,حشمان,,1,non
+d0273,Émotions et caractère,"gênée, timide",7echmana,حشمانة,,2,non
+d0274,Émotions et caractère,étonné,mestaghreb,مستغرب,,2,non
+d0275,Émotions et caractère,soucieux,mehmoum,مهموم,,2,non
+d0276,Émotions et caractère,"à l'aise, détendu",merta7,مرتاح,,2,non
+d0277,Émotions et caractère,"vexé, en colère",ze3fan,زعفان,,2,non
+d0278,Émotions et caractère,"je m'ennuie, j'ai le cafard",qnett,قنطت,,2,non
+d0279,Émotions et caractère,la joie,lfer7a,الفرحة,,2,non
+d0280,Émotions et caractère,l'amour,l7oubb,الحب,,1,non
+d0281,Émotions et caractère,je t'aime,kanbghik,كنبغيك,,1,non
+d0282,Émotions et caractère,je t'adore,kanmout 3lik,كنموت عليك,,2,non
+d0283,Émotions et caractère,jaloux,ghiran,غيران,,2,non
+d0284,Émotions et caractère,"la honte, ça ne se fait pas",7chouma,الحشومة,,1,non
+d0285,Émotions et caractère,gentil,drif,ضريف,,1,non
+d0286,Émotions et caractère,gentille,drifa,ضريفة,,1,non
+d0287,Émotions et caractère,"sérieux, honnête",m3qoul,معقول,,1,non
+d0288,Émotions et caractère,généreux,krim,كريم,,2,non
+d0289,Émotions et caractère,radin (familier),seqram,سقرام,,2,non
+d0290,Émotions et caractère,"tendre, affectueux",7nin,حنين,,2,non
+d0291,Émotions et caractère,dur,qase7,قاصح,,2,non
+d0292,Émotions et caractère,des mensonges,kdoub,كدوب,,2,non
+d0293,Émotions et caractère,menteur,keddab,كداب,,2,non
+d0294,Émotions et caractère,"malin, débrouillard",mtewwer,مطور,,2,non
+d0295,Émotions et caractère,"débrouillard, vif",qafez,قافز,,2,non
+d0296,Émotions et caractère,paresseux,me3gaz,معڭاز,,2,non
+d0297,Émotions et caractère,"travailleur, en train de travailler",kheddam,خدام,,1,non
+d0298,Émotions et caractère,fou,7meq,حمق,,1,non
+d0299,Émotions et caractère,folle,7emqa,حمقة,,2,non
+d0300,Émotions et caractère,têtu,raso qase7,راسو قاصح,,2,non
+d0301,Émotions et caractère,bien élevé,mrebbi,مربي,,2,non
+d0302,Émotions et caractère,"calme, sage",3aqel,عاقل,,2,non
+d0303,Émotions et caractère,la patience,sber,الصبر,,2,non
+d0304,Décrire,grand,kbir,كبير,,1,non
+d0305,Décrire,petit,sghir,صغير,,1,non
+d0306,Décrire,"long, grand de taille",twil,طويل,,1,non
+d0307,Décrire,"court, petit de taille",qsir,قصير,,1,non
+d0308,Décrire,"bien, bon",mezyan,مزيان,,1,non
+d0309,Décrire,"mauvais, laid",khayb,خايب,,1,non
+d0310,Décrire,"beau, joli",zwin,زوين,,1,non
+d0311,Décrire,"belle, jolie",zwina,زوينة,,1,non
+d0312,Décrire,superbe,ghzal,غزال,,2,non
+d0313,Décrire,"nouveau, neuf",jdid,جديد,,1,non
+d0314,Décrire,"ancien, vieux (objet)",qdim,قديم,,1,non
+d0315,Décrire,chaud,skhoun,سخون,,1,non
+d0316,Décrire,froid,bared,بارد,,1,non
+d0317,Décrire,gros,ghlid,غليض,,2,non
+d0318,Décrire,"mince, fin",rqiq,رقيق,,2,non
+d0319,Décrire,"maigre, faible",d3if,ضعيف,,2,non
+d0320,Décrire,"fort, solide",s7i7,صحيح,,2,non
+d0321,Décrire,"lourd, lent",tqil,تقيل,,1,non
+d0322,Décrire,"léger, rapide",khfif,خفيف,,1,non
+d0323,Décrire,rapide,sri3,سريع,,2,non
+d0324,Décrire,facile,sahel,ساهل,,1,non
+d0325,Décrire,difficile,s3ib,صعيب,,1,non
+d0326,Décrire,propre,nqi,نقي,,1,non
+d0327,Décrire,sale,mwessekh,موسخ,,1,non
+d0328,Décrire,plein,3amer,عامر,,1,non
+d0329,Décrire,vide,khawi,خاوي,,1,non
+d0330,Décrire,ouvert,me7loul,محلول,,1,non
+d0331,Décrire,fermé,mesdoud,مسدود,,1,non
+d0332,Décrire,cher,ghali,غالي,,1,non
+d0333,Décrire,pas cher,rkhis,رخيص,,1,non
+d0334,Décrire,"sucré, doux",7lou,حلو,,1,non
+d0335,Décrire,amer,merr,مر,,2,non
+d0336,Décrire,salé,male7,مالح,,1,non
+d0337,Décrire,"acide, citron",7amed,حامض,,1,non
+d0338,Décrire,piquant,7arr,حار,,1,non
+d0339,Décrire,délicieux,bnin,بنين,,1,non
+d0340,Décrire,large,wase3,واسع,,2,non
+d0341,Décrire,étroit,diyyeq,ضيق,,2,non
+d0342,Décrire,haut,3ali,عالي,,2,non
+d0343,Décrire,bas,habet,هابط,,2,non
+d0344,Décrire,sec,nachef,ناشف,,2,non
+d0345,Décrire,mouillé,fazeg,فازڭ,,2,non
+d0346,Décrire,doux au toucher,rteb,رطب,,2,non
+d0347,Décrire,"épais, rugueux",khchin,خشين,,2,non
+d0348,Décrire,cassé,mherres,مهرس,,2,non
+d0349,Décrire,"en panne, abîmé",khaser,خاسر,,1,non
+d0350,Décrire,tordu,3wej,عوج,,2,non
+d0351,Décrire,le pauvre (compassion),meskin,مسكين,,1,non
+d0352,Décrire,important,mouhimm,مهم,,1,non
+d0353,Décrire,"génial, redoutable",wa3er,واعر,,1,non
+d0354,Décrire,"normal, ordinaire",3adi,عادي,,1,non
+d0355,Décrire,gratuit,fabor,فابور,,1,non
+d0356,Couleurs et formes,couleur,loun,لون,,1,non
+d0357,Couleurs et formes,blanc,byed,بيض,,1,non
+d0358,Couleurs et formes,blanche,bida,بيضا,,2,non
+d0359,Couleurs et formes,noir,k7el,كحل,,1,non
+d0360,Couleurs et formes,noire,ke7la,كحلة,,2,non
+d0361,Couleurs et formes,rouge,7mer,حمر,,1,non
+d0362,Couleurs et formes,rouge (féminin),7emra,حمرا,,2,non
+d0363,Couleurs et formes,bleu,zreq,زرق,,1,non
+d0364,Couleurs et formes,bleue,zerqa,زرقا,,2,non
+d0365,Couleurs et formes,vert,khder,خضر,,1,non
+d0366,Couleurs et formes,verte,khedra,خضرا,,2,non
+d0367,Couleurs et formes,jaune,sfer,صفر,,1,non
+d0368,Couleurs et formes,jaune (féminin),sefra,صفرا,,2,non
+d0369,Couleurs et formes,marron,qehwi,قهوي,,1,non
+d0370,Couleurs et formes,gris,rmadi,رمادي,,1,non
+d0371,Couleurs et formes,orange (couleur),limouni,ليموني,,1,non
+d0372,Couleurs et formes,rose,werdi,وردي,,1,non
+d0373,Couleurs et formes,violet,mouv,موف,,2,non
+d0374,Couleurs et formes,doré,dehbi,دهبي,,2,non
+d0375,Couleurs et formes,argenté,neqri,نقري,,2,non
+d0376,Couleurs et formes,clair,fate7,فاتح,,2,non
+d0377,Couleurs et formes,foncé,meghlouq,مغلوق,,2,non
+d0378,Couleurs et formes,rond,mdewwer,مدور,,2,non
+d0379,Couleurs et formes,carré,mrebbe3,مربع,,2,non
+d0380,Couleurs et formes,ligne,khett,خط,,2,non
+d0381,Nombres et quantités,zéro,sifr,صفر,,1,non
+d0382,Nombres et quantités,un,wa7ed,واحد,,1,non
+d0383,Nombres et quantités,deux,jouj,جوج,,1,non
+d0384,Nombres et quantités,trois,tlata,تلاتة,,1,non
+d0385,Nombres et quantités,quatre,reb3a,ربعة,,1,non
+d0386,Nombres et quantités,cinq,khemsa,خمسة,,1,non
+d0387,Nombres et quantités,six,setta,ستة,,1,non
+d0388,Nombres et quantités,sept,seb3a,سبعة,,1,non
+d0389,Nombres et quantités,huit,tmenya,تمنية,,1,non
+d0390,Nombres et quantités,neuf,ts3oud,تسعود,,1,non
+d0391,Nombres et quantités,dix,3echra,عشرة,,1,non
+d0392,Nombres et quantités,onze,7dach,حضاش,,1,non
+d0393,Nombres et quantités,douze,tnach,طناش,,1,non
+d0394,Nombres et quantités,treize,teltach,تلطاش,,2,non
+d0395,Nombres et quantités,quatorze,rbe3tach,ربعطاش,,2,non
+d0396,Nombres et quantités,quinze,khemstach,خمسطاش,,2,non
+d0397,Nombres et quantités,seize,settach,سطاش,,2,non
+d0398,Nombres et quantités,dix-sept,sbe3tach,سبعطاش,,2,non
+d0399,Nombres et quantités,dix-huit,tmentach,تمنطاش,,2,non
+d0400,Nombres et quantités,dix-neuf,tse3tach,تسعطاش,,2,non
+d0401,Nombres et quantités,vingt,3echrin,عشرين,,1,non
+d0402,Nombres et quantités,vingt et un,wa7ed w 3echrin,واحد وعشرين,,2,non
+d0403,Nombres et quantités,trente,tlatin,تلاتين,,1,non
+d0404,Nombres et quantités,quarante,reb3in,ربعين,,1,non
+d0405,Nombres et quantités,cinquante,khemsin,خمسين,,1,non
+d0406,Nombres et quantités,soixante,settin,ستين,,2,non
+d0407,Nombres et quantités,soixante-dix,seb3in,سبعين,,2,non
+d0408,Nombres et quantités,quatre-vingts,tmanin,تمانين,,2,non
+d0409,Nombres et quantités,quatre-vingt-dix,tes3in,تسعين,,2,non
+d0410,Nombres et quantités,cent,mya,مية,,1,non
+d0411,Nombres et quantités,deux cents,myatin,ميتين,,2,non
+d0412,Nombres et quantités,mille,alf,ألف,,1,non
+d0413,Nombres et quantités,deux mille,alfayn,ألفين,,2,non
+d0414,Nombres et quantités,million,melyoun,مليون,,2,non
+d0415,Nombres et quantités,"moitié, demi",ness,نص,,1,non
+d0416,Nombres et quantités,quart,rbe3,ربع,,1,non
+d0417,Nombres et quantités,premier,lewwel,لول,,1,non
+d0418,Nombres et quantités,deuxième,tani,التاني,,1,non
+d0419,Nombres et quantités,troisième,talet,التالت,,2,non
+d0420,Nombres et quantités,le dernier,lekher,اللخر,,1,non
+d0421,Nombres et quantités,"beaucoup, trop",bezzaf,بزاف,,1,non
+d0422,Nombres et quantités,un peu,chwiya,شوية,,1,non
+d0423,Nombres et quantités,plus,kter,كتر,,1,non
+d0424,Nombres et quantités,moins,qell,قل,,1,non
+d0425,Nombres et quantités,ça suffit,baraka,باركا,,1,non
+d0426,Nombres et quantités,kilo,kilou,كيلو,,1,non
+d0427,Nombres et quantités,un demi-kilo,ness kilou,نص كيلو,,2,non
+d0428,Nombres et quantités,litre,itrou,يطرو,,2,non
+d0429,Temps et calendrier,maintenant,daba,دابا,,1,non
+d0430,Temps et calendrier,aujourd'hui,lyoum,اليوم,,1,non
+d0431,Temps et calendrier,hier,lbare7,البارح,,1,non
+d0432,Temps et calendrier,demain,ghedda,غدا,,1,non
+d0433,Temps et calendrier,après-demain,be3d ghedda,بعد غدا,,2,non
+d0434,Temps et calendrier,avant-hier,wel lbare7,ول البارح,,2,non
+d0435,Temps et calendrier,le matin,sba7,الصباح,,1,non
+d0436,Temps et calendrier,"midi, début d'après-midi",dhor,الضهر,,1,non
+d0437,Temps et calendrier,"l'après-midi, le soir",l3chiya,العشية,,1,non
+d0438,Temps et calendrier,la nuit,lil,الليل,,1,non
+d0439,Temps et calendrier,minuit,ness lil,نص الليل,,2,non
+d0440,Temps et calendrier,"heure, montre",sa3a,ساعة,,1,non
+d0441,Temps et calendrier,minute,dqiqa,دقيقة,,1,non
+d0442,Temps et calendrier,seconde,tanya,تانية,,2,non
+d0443,Temps et calendrier,tranche de cinq minutes,qsem,قسم,,2,non
+d0444,Temps et calendrier,quelle heure est-il ?,ch7al fessa3a?,شحال فالساعة؟,,1,non
+d0445,Temps et calendrier,jour,nhar,نهار,,1,non
+d0446,Temps et calendrier,semaine,simana,سيمانة,,1,non
+d0447,Temps et calendrier,mois,chher,شهر,,1,non
+d0448,Temps et calendrier,année,3am,عام,,1,non
+d0449,Temps et calendrier,deux ans,3amayn,عامين,,2,non
+d0450,Temps et calendrier,les jours,liyyam,ليام,,2,non
+d0451,Temps et calendrier,lundi,tnin,التنين,,1,non
+d0452,Temps et calendrier,mardi,tlat,التلات,,1,non
+d0453,Temps et calendrier,mercredi,larbe3,لاربع,,1,non
+d0454,Temps et calendrier,jeudi,lkhmis,الخميس,,1,non
+d0455,Temps et calendrier,vendredi,jem3a,الجمعة,,1,non
+d0456,Temps et calendrier,samedi,sebt,السبت,,1,non
+d0457,Temps et calendrier,dimanche,l7edd,الحد,,1,non
+d0458,Temps et calendrier,week-end,wikand,ويكاند,,2,non
+d0459,Temps et calendrier,janvier,yanayer,يناير,,2,non
+d0460,Temps et calendrier,février,febrayer,فبراير,,2,non
+d0461,Temps et calendrier,mars,mars,مارس,,2,non
+d0462,Temps et calendrier,avril,abril,أبريل,,2,non
+d0463,Temps et calendrier,mai,may,ماي,,2,non
+d0464,Temps et calendrier,juin,younyou,يونيو,,2,non
+d0465,Temps et calendrier,juillet,youlyouz,يوليوز,,2,non
+d0466,Temps et calendrier,août,ghoucht,غشت,,2,non
+d0467,Temps et calendrier,septembre,choutanbir,شتنبر,,2,non
+d0468,Temps et calendrier,octobre,oktobr,أكتوبر,,2,non
+d0469,Temps et calendrier,novembre,nouwanbir,نونبر,,2,non
+d0470,Temps et calendrier,décembre,doujanbir,دجنبر,,2,non
+d0471,Temps et calendrier,le printemps,rbi3,الربيع,,2,non
+d0472,Temps et calendrier,l'été,sif,الصيف,,1,non
+d0473,Temps et calendrier,l'automne,lkhrif,الخريف,,2,non
+d0474,Temps et calendrier,l'hiver,chetwiya,الشتوية,,1,non
+d0475,Temps et calendrier,avant,qbel,قبل,,1,non
+d0476,Temps et calendrier,"après, plus tard",men be3d,من بعد,,1,non
+d0477,Temps et calendrier,toujours,dima,ديما,,1,non
+d0478,Temps et calendrier,de temps en temps,merra merra,مرة مرة,,2,non
+d0479,Temps et calendrier,"jamais (moi, avec une négation)",3emmerni,عمرني,,2,non
+d0480,Temps et calendrier,tôt,bekri,بكري,,1,non
+d0481,Temps et calendrier,en retard,m3ettel,معطل,,1,non
+d0482,Temps et calendrier,vite,deghya,دغيا,,1,non
+d0483,Temps et calendrier,"encore, pas encore",mazal,مازال,,1,non
+d0484,Temps et calendrier,"c'est bon, c'est fini",safi,صافي,,1,non
+d0485,Temps et calendrier,en ce moment,had ssa3a,هاد الساعة,,2,non
+d0486,Temps et calendrier,il y a longtemps,ch7al hadi,شحال هادي,,2,non
+d0487,Temps et calendrier,chaque jour,koul nhar,كل نهار,,1,non
+d0488,Maison,maison,dar,دار,,1,non
+d0489,Maison,appartement,bartma,برطمة,,1,non
+d0490,Maison,"pièce, chambre",bit,بيت,,1,non
+d0491,Maison,chambre à coucher,bit nn3as,بيت النعاس,,1,non
+d0492,Maison,salon marocain,salon,الصالون,,1,non
+d0493,Maison,cuisine,kouzina,كوزينة,,1,non
+d0494,Maison,"hammam, salle de bain",7emmam,حمام,,1,non
+d0495,Maison,douche,douch,دوش,,1,non
+d0496,Maison,toilettes,twalit,طواليط,,1,non
+d0497,Maison,porte,bab,باب,,1,non
+d0498,Maison,fenêtre,serjem,سرجم,,1,non
+d0499,Maison,mur,7it,حيط,,2,non
+d0500,Maison,plafond,sqef,سقف,,2,non
+d0501,Maison,"le sol, la terre",lard,لارض,,2,non
+d0502,Maison,toit-terrasse,ste7,سطح,,1,non
+d0503,Maison,escaliers,drouj,دروج,,1,non
+d0504,Maison,ascenseur,sansour,سانسور,,2,non
+d0505,Maison,balcon,balkoun,بالكون,,2,non
+d0506,Maison,jardin,jerda,جردة,,1,non
+d0507,Maison,garage,garaj,ڭاراج,,2,non
+d0508,Maison,clé,sarout,ساروت,,1,non
+d0509,Maison,cadenas,qfel,قفل,,2,non
+d0510,Maison,table,tebla,طبلة,,1,non
+d0511,Maison,chaise,koursi,كرسي,,1,non
+d0512,Maison,banquette de salon,sdari,سداري,,1,non
+d0513,Maison,lit,namousiya,ناموسية,,1,non
+d0514,Maison,oreiller,mkhedda,مخدة,,1,non
+d0515,Maison,couverture,manta,مانطة,,1,non
+d0516,Maison,drap,izar,إيزار,,2,non
+d0517,Maison,tapis,zerbiya,زربية,,1,non
+d0518,Maison,armoire,maryou,ماريو,,2,non
+d0519,Maison,tiroir,mjer,مجر,,2,non
+d0520,Maison,miroir,mraya,مراية,,1,non
+d0521,Maison,"lumière, électricité",dew,ضو,,1,non
+d0522,Maison,ampoule,boula,بولة,,2,non
+d0523,Maison,télévision,telfaza,تلفازة,,1,non
+d0524,Maison,réfrigérateur,tellaja,تلاجة,,1,non
+d0525,Maison,four,ferran,فران,,1,non
+d0526,Maison,machine à laver,makinat ssaboun,مكينة الصابون,,2,non
+d0527,Maison,fer à repasser,mekwa,مكواة,,2,non
+d0528,Maison,bouteille de gaz,bouta,بوطة,,1,non
+d0529,Maison,robinet,robini,روبيني,,2,non
+d0530,Maison,"savon, lessive",saboun,صابون,,1,non
+d0531,Maison,serviette,fouta,فوطة,,1,non
+d0532,Maison,brosse,chita,شيتة,,2,non
+d0533,Maison,balai,chettaba,شطابة,,1,non
+d0534,Maison,seau,stel,سطل,,2,non
+d0535,Maison,"poubelle, ordures",zbel,زبل,,1,non
+d0536,Maison,"loyer, location",kra,كرا,,1,non
+d0537,Cuisine et ustensiles,nourriture,makla,ماكلة,,1,non
+d0538,Cuisine et ustensiles,petit-déjeuner (repas de rupture pendant le Ramadan),ftour,فطور,,1,non
+d0539,Cuisine et ustensiles,déjeuner,ghda,غدا,,1,non
+d0540,Cuisine et ustensiles,dîner,3cha,عشا,,1,non
+d0541,Cuisine et ustensiles,"goûter, sandwich",kaskrout,كاسكروط,,1,non
+d0542,Cuisine et ustensiles,cuillère,m3elqa,معلقة,,1,non
+d0543,Cuisine et ustensiles,fourchette,forchita,فورشيطة,,1,non
+d0544,Cuisine et ustensiles,couteau,mouss,موس,,1,non
+d0545,Cuisine et ustensiles,assiette,tebsil,طبسيل,,1,non
+d0546,Cuisine et ustensiles,verre,kas,كاس,,1,non
+d0547,Cuisine et ustensiles,bol,zlafa,زلافة,,1,non
+d0548,Cuisine et ustensiles,théière,berrad,براد,,1,non
+d0549,Cuisine et ustensiles,plateau,siniya,صينية,,1,non
+d0550,Cuisine et ustensiles,poêle,meqla,مقلة,,1,non
+d0551,Cuisine et ustensiles,marmite,tanjra,طنجرة,,1,non
+d0552,Cuisine et ustensiles,cocotte-minute,kokot,كوكوط,,1,non
+d0553,Cuisine et ustensiles,passoire à couscous,keskas,كسكاس,,2,non
+d0554,Cuisine et ustensiles,"plat à tajine, tajine",tajin,طاجين,,1,non
+d0555,Cuisine et ustensiles,mortier,mehraz,مهراز,,2,non
+d0556,Cuisine et ustensiles,tamis,gherbal,غربال,,2,non
+d0557,Cuisine et ustensiles,bouteille,qer3a,قرعة,,1,non
+d0558,Cuisine et ustensiles,serviette de table,serbita,سربيتة,,2,non
+d0559,Cuisine et ustensiles,allumettes,wqid,وقيد,,2,non
+d0560,Cuisine et ustensiles,feu,3afya,عافية,,1,non
+d0561,Cuisine et ustensiles,frit,meqli,مقلي,,1,non
+d0562,Cuisine et ustensiles,grillé,mechwi,مشوي,,1,non
+d0563,Cuisine et ustensiles,bouilli,mesloq,مسلوق,,2,non
+d0564,Cuisine et ustensiles,cuit,tayeb,طايب,,1,non
+d0565,Cuisine et ustensiles,cru,niy,ني,,2,non
+d0566,Cuisine et ustensiles,brûlé,me7rouq,محروق,,2,non
+d0567,Cuisine et ustensiles,il a faim,fih jjou3,فيه الجوع,,2,non
+d0568,Cuisine et ustensiles,j'ai faim,fiya jjou3,فيا الجوع,,1,non
+d0569,Cuisine et ustensiles,j'ai soif,fiya l3tech,فيا العطش,,1,non
+d0570,Cuisine et ustensiles,"je n'ai plus faim, je suis rassasié",chbe3t,شبعت,,1,non
+d0571,Cuisine et ustensiles,mange (à un homme),koul,كول,,1,non
+d0572,Cuisine et ustensiles,mange (à une femme),kouli,كولي,,1,non
+d0573,Aliments,pain,khobz,خبز,,1,non
+d0574,Aliments,viande,l7em,لحم,,1,non
+d0575,Aliments,viande hachée,kefta,كفتة,,1,non
+d0576,Aliments,poulet,djaj,دجاج,,1,non
+d0577,Aliments,dinde,bibi,بيبي,,2,non
+d0578,Aliments,viande de mouton,ghenmi,غنمي,,2,non
+d0579,Aliments,viande de bœuf,begri,بڭري,,2,non
+d0580,Aliments,poisson,7out,حوت,,1,non
+d0581,Aliments,sardines,serdin,سردين,,1,non
+d0582,Aliments,crevettes,qimroun,قيمرون,,2,non
+d0583,Aliments,calamar,kalamar,كالامار,,2,non
+d0584,Aliments,œufs,bid,بيض,,1,non
+d0585,Aliments,lait,7lib,حليب,,1,non
+d0586,Aliments,lait fermenté,lben,لبن,,1,non
+d0587,Aliments,fromage,fermaj,فرماج,,1,non
+d0588,Aliments,yaourt,danoun,دانون,,1,non
+d0589,Aliments,beurre,zebda,زبدة,,1,non
+d0590,Aliments,beurre rance salé,smen,سمن,,2,non
+d0591,Aliments,huile,zit,زيت,,1,non
+d0592,Aliments,huile d'olive,zit l3oud,زيت العود,,1,non
+d0593,Aliments,huile d'argan,zit argan,زيت أرڭان,,2,non
+d0594,Aliments,olives,zitoun,زيتون,,1,non
+d0595,Aliments,miel,3sel,عسل,,1,non
+d0596,Aliments,"pâte d'amandes, argan et miel",amlou,أملو,,2,non
+d0597,Aliments,confiture,konfitir,كونفيتير,,2,non
+d0598,Aliments,sucre,sekkar,سكر,,1,non
+d0599,Aliments,sel,mel7a,ملحة,,1,non
+d0600,Aliments,"farine, farine de blé tendre",dqiq,دقيق,,1,non
+d0601,Aliments,semoule,smida,سميدة,,1,non
+d0602,Aliments,levure,khmira,خميرة,,2,non
+d0603,Aliments,riz,rouz,روز,,1,non
+d0604,Aliments,vermicelles,che3riya,شعرية,,2,non
+d0605,Aliments,pâtes,maqaronya,مقارونية,,2,non
+d0606,Aliments,lentilles,3des,عدس,,1,non
+d0607,Aliments,pois chiches,7emmes,حمص,,1,non
+d0608,Aliments,haricots blancs,loubya,لوبيا,,1,non
+d0609,Aliments,fèves,foul,فول,,2,non
+d0610,Aliments,vinaigre,khell,خل,,2,non
+d0611,Aliments,citron confit,7amed msiyyer,حامض مصير,,2,non
+d0612,Aliments,amandes,louz,لوز,,1,non
+d0613,Aliments,noix,gerga3,ڭرڭاع,,2,non
+d0614,Aliments,cacahuètes,kawkaw,كاوكاو,,1,non
+d0615,Aliments,raisins secs,zbib,زبيب,,2,non
+d0616,Aliments,chocolat,choklat,شكلاط,,1,non
+d0617,Aliments,"gâteau, bonbon",7elwa,حلوة,,1,non
+d0618,Fruits et légumes,légumes,khodra,خضرة,,1,non
+d0619,Fruits et légumes,"fruits, dessert",disir,ديسير,,1,non
+d0620,Fruits et légumes,pommes de terre,batata,بطاطا,,1,non
+d0621,Fruits et légumes,tomates,maticha,مطيشة,,1,non
+d0622,Fruits et légumes,oignon,besla,بصلة,,1,non
+d0623,Fruits et légumes,ail,touma,تومة,,1,non
+d0624,Fruits et légumes,carottes,khizzou,خيزو,,1,non
+d0625,Fruits et légumes,courgette,ger3a khedra,ڭرعة خضرا,,1,non
+d0626,Fruits et légumes,potiron,ger3a 7emra,ڭرعة حمرا,,2,non
+d0627,Fruits et légumes,aubergine,denjal,دنجال,,1,non
+d0628,Fruits et légumes,poivron,felfla,فلفلة,,1,non
+d0629,Fruits et légumes,piment,felfla 7arra,فلفلة حارة,,2,non
+d0630,Fruits et légumes,concombre,khyar,خيار,,1,non
+d0631,Fruits et légumes,navets,left,لفت,,2,non
+d0632,Fruits et légumes,betterave,barba,باربا,,2,non
+d0633,Fruits et légumes,chou,kroumb,كرومب,,2,non
+d0634,Fruits et légumes,chou-fleur,chiflour,شيفلور,,2,non
+d0635,Fruits et légumes,petits pois,jelbana,جلبانة,,2,non
+d0636,Fruits et légumes,haricots verts,loubya khedra,لوبيا خضرا,,2,non
+d0637,Fruits et légumes,artichauts,qouq,قوق,,2,non
+d0638,Fruits et légumes,"salade verte, laitue",khess,خص,,1,non
+d0639,Fruits et légumes,radis,fjel,فجل,,2,non
+d0640,Fruits et légumes,patate douce,batata 7elwa,بطاطا حلوة,,2,non
+d0641,Fruits et légumes,fenouil,besbas,بسباس,,2,non
+d0642,Fruits et légumes,pommes,teffa7,تفاح,,1,non
+d0643,Fruits et légumes,bananes,banan,بنان,,1,non
+d0644,Fruits et légumes,oranges,limoun,ليمون,,1,non
+d0645,Fruits et légumes,mandarines,manderin,مندرين,,2,non
+d0646,Fruits et légumes,citron,7amed,حامض,,1,non
+d0647,Fruits et légumes,raisin,3neb,عنب,,1,non
+d0648,Fruits et légumes,pastèque,della7,دلاح,,1,non
+d0649,Fruits et légumes,melon,bettikh,بطيخ,,1,non
+d0650,Fruits et légumes,fraises,friz,فريز,,1,non
+d0651,Fruits et légumes,pêches,khoukh,خوخ,,2,non
+d0652,Fruits et légumes,abricots,mechmach,مشماش,,2,non
+d0653,Fruits et légumes,"prunes, pruneaux",berqouq,برقوق,,2,non
+d0654,Fruits et légumes,poires,bou3wid,بوعويد,,2,non
+d0655,Fruits et légumes,grenades,remman,رمان,,1,non
+d0656,Fruits et légumes,figues,kermous,كرموص,,1,non
+d0657,Fruits et légumes,figues de Barbarie,hendiya,هندية,,2,non
+d0658,Fruits et légumes,dattes,tmer,تمر,,1,non
+d0659,Fruits et légumes,cerises,7ebb lmlouk,حب الملوك,,2,non
+d0660,Fruits et légumes,avocat,lavoka,لافوكا,,2,non
+d0661,Fruits et légumes,mangue,mang,مانڭ,,2,non
+d0662,Épices et herbes,épices,3etriya,عطرية,,1,non
+d0663,Épices et herbes,cumin,kamoun,كامون,,1,non
+d0664,Épices et herbes,paprika,te7mira,تحميرة,,1,non
+d0665,Épices et herbes,curcuma,kherqoum,خرقوم,,1,non
+d0666,Épices et herbes,gingembre,skinjbir,سكينجبير,,1,non
+d0667,Épices et herbes,poivre,ibzar,إبزار,,1,non
+d0668,Épices et herbes,cannelle,qerfa,قرفة,,1,non
+d0669,Épices et herbes,safran,ze3fran,زعفران,,1,non
+d0670,Épices et herbes,mélange d'épices,ras l7anout,راس الحانوت,,1,non
+d0671,Épices et herbes,piment de Cayenne,soudaniya,سودانية,,2,non
+d0672,Épices et herbes,clous de girofle,qronfel,قرنفل,,2,non
+d0673,Épices et herbes,noix de muscade,gouza,ڭوزة,,2,non
+d0674,Épices et herbes,graines de fenouil,nafe3,نافع,,2,non
+d0675,Épices et herbes,sésame,zenjlan,زنجلان,,1,non
+d0676,Épices et herbes,fenugrec,7elba,حلبة,,2,non
+d0677,Épices et herbes,nigelle,sanouj,سانوج,,2,non
+d0678,Épices et herbes,coriandre,qesbour,قصبور,,1,non
+d0679,Épices et herbes,persil,me3dnous,معدنوس,,1,non
+d0680,Épices et herbes,céleri,krafes,كرافس,,2,non
+d0681,Épices et herbes,menthe,ne3na3,نعناع,,1,non
+d0682,Épices et herbes,absinthe (pour le thé),chiba,شيبة,,2,non
+d0683,Épices et herbes,verveine,lwiza,لويزة,,1,non
+d0684,Épices et herbes,thym,z3ter,زعتر,,1,non
+d0685,Épices et herbes,romarin,azir,أزير,,2,non
+d0686,Épices et herbes,feuille de laurier,werqet sidna mousa,ورقة سيدنا موسى,,2,non
+d0687,Épices et herbes,eau de fleur d'oranger,ma zher,ما زهر,,1,non
+d0688,Plats et boissons,couscous,kseksou,كسكسو,,1,non
+d0689,Plats et boissons,soupe marocaine,7rira,حريرة,,1,non
+d0690,Plats et boissons,pastilla,bestila,بسطيلة,,1,non
+d0691,Plats et boissons,"plat de poulet, lentilles et crêpes émiettées",rfisa,رفيسة,,1,non
+d0692,Plats et boissons,viande mijotée de Marrakech,tenjiya,طنجية,,2,non
+d0693,Plats et boissons,"méchoui, agneau rôti",mechoui,مشوي,,2,non
+d0694,Plats et boissons,brochettes de foie à la crêpine,boulfaf,بولفاف,,2,non
+d0695,Plats et boissons,brochettes,qetban,قطبان,,1,non
+d0696,Plats et boissons,purée de fèves,bisara,بيصارة,,2,non
+d0697,Plats et boissons,caviar d'aubergines,ze3louk,زعلوك,,1,non
+d0698,Plats et boissons,salade de poivrons et tomates,taktouka,طاكتوكة,,2,non
+d0699,Plats et boissons,salade,chlada,شلاضة,,1,non
+d0700,Plats et boissons,petits feuilletés fourrés,briwat,بريوات,,2,non
+d0701,Plats et boissons,crêpe feuilletée carrée,msemmen,مسمن,,1,non
+d0702,Plats et boissons,crêpe mille trous,beghrir,بغرير,,1,non
+d0703,Plats et boissons,galette de semoule,7ercha,حرشة,,1,non
+d0704,Plats et boissons,petit pain cuit à la poêle,batbout,بطبوط,,2,non
+d0705,Plats et boissons,beignet marocain,sfenj,سفنج,,1,non
+d0706,Plats et boissons,gâteau au miel du Ramadan,chebbakiya,شباكية,,1,non
+d0707,Plats et boissons,"mélange de farine grillée, amandes et sésame",sellou,سلو,,2,non
+d0708,Plats et boissons,corne de gazelle,ka3b ghzal,كعب غزال,,1,non
+d0709,Plats et boissons,biscuit craquelé,ghriba,غريبة,,2,non
+d0710,Plats et boissons,biscuits secs aux amandes,feqqas,فقاص,,2,non
+d0711,Plats et boissons,viande séchée confite,khli3,خليع,,2,non
+d0712,Plats et boissons,escargots,babbouch,ببوش,,2,non
+d0713,Plats et boissons,sauce,merqa,مرقة,,1,non
+d0714,Plats et boissons,l'eau,lma,الما,,1,non
+d0715,Plats et boissons,eau fraîche,lma lbared,الما البارد,,2,non
+d0716,Plats et boissons,thé,atay,أتاي,,1,non
+d0717,Plats et boissons,thé à la menthe,atay bne3na3,أتاي بالنعناع,,1,non
+d0718,Plats et boissons,café (boisson ou lieu),qehwa,قهوة,,1,non
+d0719,Plats et boissons,café moitié lait,ness ness,نص نص,,1,non
+d0720,Plats et boissons,jus,3asir,عصير,,1,non
+d0721,Plats et boissons,jus d'orange,3asir llimoun,عصير الليمون,,1,non
+d0722,Plats et boissons,soda,monada,موناضا,,1,non
+d0723,Plats et boissons,"glace, neige",telj,تلج,,1,non
+d0724,Plats et boissons,crème glacée,laglas,لاڭلاص,,2,non
+d0725,Plats et boissons,sans sucre,bla sekkar,بلا سكر,,1,non
+d0726,Au restaurant et au café,restaurant,ristora,ريسطورة,,1,non
+d0727,Au restaurant et au café,snack,snak,سناك,,2,non
+d0728,Au restaurant et au café,serveur,garson,ڭارصون,,1,non
+d0729,Au restaurant et au café,le menu,lmenou,المنو,,2,non
+d0730,Au restaurant et au café,je veux manger,bghit nakoul,بغيت ناكل,,1,non
+d0731,Au restaurant et au café,je veux boire,bghit nchreb,بغيت نشرب,,1,non
+d0732,Au restaurant et au café,qu'est-ce que vous avez ?,chnou 3endkoum?,شنو عندكم؟,,1,non
+d0733,Au restaurant et au café,apporte-moi s'il te plaît,jib liya 3afak,جيب ليا عافاك,,1,non
+d0734,Au restaurant et au café,l'addition s'il te plaît,l7sab 3afak,لحساب عافاك,,1,non
+d0735,Au restaurant et au café,j'ai payé,khellest,خلصت,,2,non
+d0736,Au restaurant et au café,pourboire,bourbwar,بوربوار,,2,non
+d0737,Au restaurant et au café,je ne mange pas de viande,makanakoulch l7em,ماكناكلش اللحم,,2,non
+d0738,Au restaurant et au café,je suis allergique à,3endi 7asasiya men,عندي حساسية من,,1,non
+d0739,Au restaurant et au café,sans piquant,bla 7arr,بلا حار,,2,non
+d0740,Au restaurant et au café,c'est très bon,bnin bezzaf,بنين بزاف,,1,non
+d0741,Au restaurant et au café,une table pour deux,tebla ljouj,طبلة لجوج,,2,non
+d0742,Au restaurant et au café,à emporter,neddih m3aya,نديه معايا,,2,non
+d0743,Au restaurant et au café,un autre,wa7ed akhor,واحد أخر,,1,non
+d0744,Souk et achats,marché,souq,سوق,,1,non
+d0745,Souk et achats,"épicerie, boutique",7anout,حانوت,,1,non
+d0746,Souk et achats,l'épicier,moul l7anout,مول الحانوت,,1,non
+d0747,Souk et achats,supermarché,soupermarchi,سوبيرمارشي,,2,non
+d0748,Souk et achats,galerie de boutiques,qisariya,قيسارية,,2,non
+d0749,Souk et achats,boucher,gezzar,ڭزار,,1,non
+d0750,Souk et achats,marchand de légumes,kheddar,خضار,,2,non
+d0751,Souk et achats,marchand d'épices,3ettar,عطار,,2,non
+d0752,Souk et achats,boulangerie,mekhbaza,مخبزة,,1,non
+d0753,Souk et achats,prix,taman,تمن,,1,non
+d0754,Souk et achats,combien coûte celle-ci ?,bch7al hadi?,بشحال هادي؟,,1,non
+d0755,Souk et achats,trop cher,ghali bezzaf,غالي بزاف,,1,non
+d0756,Souk et achats,baisse un peu,neqqes chwiya,نقص شوية,,1,non
+d0757,Souk et achats,ton dernier prix ?,lekher ch7al?,اللخر شحال؟,,1,non
+d0758,Souk et achats,fais-moi un bon prix,dir m3aya mezyan,دير معايا مزيان,,1,non
+d0759,Souk et achats,je regarde seulement,ghir kanchouf,غير كنشوف,,1,non
+d0760,Souk et achats,je vais le prendre,ghadi nakhdo,غادي ناخدو,,1,non
+d0761,Souk et achats,je n'en veux pas,mabghitoch,مابغيتوش,,2,non
+d0762,Souk et achats,il y a une taille au-dessus ?,kayn qyas kber?,كاين قياس كبر؟,,2,non
+d0763,Souk et achats,sac en plastique,mika,ميكة,,1,non
+d0764,Souk et achats,panier,qeffa,قفة,,2,non
+d0765,Souk et achats,balance,mizan,ميزان,,2,non
+d0766,Souk et achats,soldes,sold,صولد,,2,non
+d0767,Souk et achats,bonne affaire,hemza,همزة,,1,non
+d0768,Souk et achats,crédit,kridi,كريدي,,1,non
+d0769,Souk et achats,échange-moi celui-ci,beddel liya hada,بدل ليا هادا,,2,non
+d0770,Souk et achats,morceau,terf,طرف,,1,non
+d0771,Souk et achats,paquet,bakiya,باكية,,2,non
+d0772,Souk et achats,contrefaçon,teqlid,تقليد,,2,non
+d0773,Souk et achats,"original, authentique",asli,أصلي,,1,non
+d0774,Argent et banque,argent,flous,فلوس,,1,non
+d0775,Argent et banque,dirham,derhem,درهم,,1,non
+d0776,Argent et banque,rial (20 rials = 1 dirham),ryal,ريال,,1,non
+d0777,Argent et banque,monnaie,serf,صرف,,1,non
+d0778,Argent et banque,"billet, papier, feuille",werqa,ورقة,,1,non
+d0779,Argent et banque,portefeuille,beztam,بزطام,,1,non
+d0780,Argent et banque,banque,banka,بنكة,,1,non
+d0781,Argent et banque,guichet,gichi,ڭيشي,,2,non
+d0782,Argent et banque,carte bancaire,lakart,لاكارط,,1,non
+d0783,Argent et banque,en espèces,kach,كاش,,1,non
+d0784,Argent et banque,chèque,chik,شيك,,2,non
+d0785,Argent et banque,"compte, addition",7sab,حساب,,2,non
+d0786,Argent et banque,paiement,khlas,خلاص,,2,non
+d0787,Argent et banque,salaire,salir,صالير,,1,non
+d0788,Argent et banque,prêt immobilier,kridi dyal ddar,كريدي ديال الدار,,2,non
+d0789,Argent et banque,il me doit de l'argent,kansalo lflous,كنسالو الفلوس,,2,non
+d0790,Argent et banque,facture,fatoura,فاتورة,,1,non
+d0791,Argent et banque,impôt,dariba,ضريبة,,2,non
+d0792,Argent et banque,aumône,sadaqa,صدقة,,2,non
+d0793,Argent et banque,riche,ghani,غني,,2,non
+d0794,Argent et banque,pauvre,faqir,فقير,,2,non
+d0795,Argent et banque,fauché (familier),mezlout,مزلوط,,2,non
+d0796,Argent et banque,il a envoyé l'argent,sifet lflous,صيفط الفلوس,,2,non
+d0797,Vêtements et beauté,vêtements,7wayej,حوايج,,1,non
+d0798,Vêtements et beauté,djellaba,jellaba,جلابة,,1,non
+d0799,Vêtements et beauté,caftan,qeftan,قفطان,,1,non
+d0800,Vêtements et beauté,robe de cérémonie en deux pièces,tekchita,تكشيطة,,1,non
+d0801,Vêtements et beauté,gandoura,gandoura,ڭندورة,,2,non
+d0802,Vêtements et beauté,babouches,belgha,بلغة,,1,non
+d0803,Vêtements et beauté,pantalon,serwal,سروال,,1,non
+d0804,Vêtements et beauté,"pull, tricot",triko,تريكو,,1,non
+d0805,Vêtements et beauté,t-shirt,tichort,تيشورت,,1,non
+d0806,Vêtements et beauté,chemise,qamija,قميجة,,1,non
+d0807,Vêtements et beauté,"robe, costume",keswa,كسوة,,1,non
+d0808,Vêtements et beauté,jupe,saya,صاية,,2,non
+d0809,Vêtements et beauté,manteau,kebbout,كبوط,,1,non
+d0810,Vêtements et beauté,veste,jakita,جاكيطة,,2,non
+d0811,Vêtements et beauté,chaussures,sebbat,صباط,,1,non
+d0812,Vêtements et beauté,baskets,sberdila,سبرديلة,,1,non
+d0813,Vêtements et beauté,sandales,sandala,صندالة,,2,non
+d0814,Vêtements et beauté,chaussettes,tqacher,تقاشر,,1,non
+d0815,Vêtements et beauté,slip,slip,سليب,,2,non
+d0816,Vêtements et beauté,pyjama,pijama,بيجامة,,2,non
+d0817,Vêtements et beauté,ceinture,semta,سمطة,,1,non
+d0818,Vêtements et beauté,fez,terbouch,طربوش,,2,non
+d0819,Vêtements et beauté,casquette,kaskita,كاسكيطة,,2,non
+d0820,Vêtements et beauté,foulard,foular,فولار,,1,non
+d0821,Vêtements et beauté,foulard de tête,zif,زيف,,2,non
+d0822,Vêtements et beauté,sac,sak,صاك,,1,non
+d0823,Vêtements et beauté,"montre, horloge",magana,مڭانة,,1,non
+d0824,Vêtements et beauté,bague,khatem,خاتم,,1,non
+d0825,Vêtements et beauté,"chaîne, collier",sensla,سنسلة,,2,non
+d0826,Vêtements et beauté,bracelets joncs,dmalej,دمالج,,2,non
+d0827,Vêtements et beauté,boucles d'oreilles,7elqat,حلقات,,2,non
+d0828,Vêtements et beauté,or,dheb,دهب,,1,non
+d0829,Vêtements et beauté,argent (métal),noqra,نقرة,,1,non
+d0830,Vêtements et beauté,"parfum, odeur",ri7a,ريحة,,1,non
+d0831,Vêtements et beauté,henné,7enna,حنة,,1,non
+d0832,Vêtements et beauté,khôl,k7oul,كحل,,1,non
+d0833,Vêtements et beauté,rouge à lèvres,3ker,عكر,,2,non
+d0834,Vêtements et beauté,argile lavante,ghasoul,غاسول,,2,non
+d0835,Vêtements et beauté,savon noir,saboun beldi,صابون بلدي,,1,non
+d0836,Vêtements et beauté,gant de gommage,kis,كيس,,1,non
+d0837,Vêtements et beauté,coiffeur,7ellaq,حلاق,,1,non
+d0838,Vêtements et beauté,coiffeuse,kwafoura,كوافورة,,2,non
+d0839,Vêtements et beauté,"taille, pointure",qyas,قياس,,1,non
+d0840,Vêtements et beauté,ça te va bien,ja m3ak,جا معاك,,1,non
+d0841,Voyage et transport,voyage,sfer,سفر,,1,non
+d0842,Voyage et transport,"voyageur, en voyage",msafer,مسافر,,2,non
+d0843,Voyage et transport,passeport,paspor,باسبور,,1,non
+d0844,Voyage et transport,carte d'identité,lakart nasyonal,لاكارط ناسيونال,,2,non
+d0845,Voyage et transport,visa,viza,فيزا,,2,non
+d0846,Voyage et transport,douane,diwana,ديوانة,,1,non
+d0847,Voyage et transport,aéroport,matar,مطار,,1,non
+d0848,Voyage et transport,avion,teyyara,طيارة,,1,non
+d0849,Voyage et transport,"bateau, ferry",babor,بابور,,1,non
+d0850,Voyage et transport,port,mersa,مرسى,,2,non
+d0851,Voyage et transport,train,tran,تران,,1,non
+d0852,Voyage et transport,gare,lagar,لاڭار,,1,non
+d0853,Voyage et transport,"station, gare routière",me7etta,محطة,,1,non
+d0854,Voyage et transport,bus,tobis,طوبيس,,1,non
+d0855,Voyage et transport,autocar,kar,كار,,1,non
+d0856,Voyage et transport,tramway,tram,طرام,,1,non
+d0857,Voyage et transport,taxi,taksi,طاكسي,,1,non
+d0858,Voyage et transport,grand taxi (collectif),taksi kbir,طاكسي كبير,,1,non
+d0859,Voyage et transport,petit taxi (en ville),taksi sghir,طاكسي صغير,,1,non
+d0860,Voyage et transport,voiture,tomobil,طوموبيل,,1,non
+d0861,Voyage et transport,moto,motor,موطور,,1,non
+d0862,Voyage et transport,vélo,bikala,بيكالة,,1,non
+d0863,Voyage et transport,camion,kamyou,كاميو,,2,non
+d0864,Voyage et transport,chauffeur,chifour,شيفور,,1,non
+d0865,Voyage et transport,permis de conduire,permi,بيرمي,,2,non
+d0866,Voyage et transport,billet de voyage,werqa dyal ssfer,ورقة ديال السفر,,2,non
+d0867,Voyage et transport,place,blasa,بليصة,,1,non
+d0868,Voyage et transport,valise,baliza,باليزة,,1,non
+d0869,Voyage et transport,hôtel,otil,أوطيل,,1,non
+d0870,Voyage et transport,riad,riyad,رياض,,2,non
+d0871,Voyage et transport,vacances,3otla,عطلة,,1,non
+d0872,Voyage et transport,gasoil,mazout,مازوط,,2,non
+d0873,Voyage et transport,essence,lisans,ليصانص,,1,non
+d0874,Voyage et transport,station-service,stasyon,ستاسيون,,2,non
+d0875,Voyage et transport,route,triq,طريق,,1,non
+d0876,Voyage et transport,autoroute,lotorot,لوطوروط,,1,non
+d0877,Voyage et transport,parking,parking,باركينغ,,2,non
+d0878,Voyage et transport,gardien de parking,gardyan,ڭارديان,,1,non
+d0879,Voyage et transport,panne,panna,بانة,,2,non
+d0880,Voyage et transport,pneu,pnou,بنو,,2,non
+d0881,Voyage et transport,accident,ksida,كسيدة,,1,non
+d0882,Voyage et transport,arrête-toi ici s'il te plaît,wqef hna 3afak,وقف هنا عافاك,,1,non
+d0883,Voyage et transport,mets le compteur,kheddem lkontor,خدم الكونطور,,1,non
+d0884,Voyage et transport,on est arrivés,wselna,وصلنا,,1,non
+d0885,Ville et directions,"ville, médina",mdina,مدينة,,1,non
+d0886,Ville et directions,rue,zenqa,زنقة,,1,non
+d0887,Ville et directions,"ruelle, quartier",derb,درب,,2,non
+d0888,Ville et directions,quartier,7ouma,حومة,,1,non
+d0889,Ville et directions,avenue,chare3,شارع,,2,non
+d0890,Ville et directions,place publique,sa7a,ساحة,,2,non
+d0891,Ville et directions,rempart,sour,سور,,2,non
+d0892,Ville et directions,pont,qentra,قنطرة,,2,non
+d0893,Ville et directions,mosquée,jame3,جامع,,1,non
+d0894,Ville et directions,école,medrasa,مدرسة,,1,non
+d0895,Ville et directions,commissariat,komisariya,كوميسارية,,1,non
+d0896,Ville et directions,police,boulis,بوليس,,1,non
+d0897,Ville et directions,poste,bosta,بوسطة,,2,non
+d0898,Ville et directions,mairie,baladiya,بلدية,,2,non
+d0899,Ville et directions,consulat,qonsoliya,قنصلية,,2,non
+d0900,Ville et directions,à droite,3la limen,على ليمن,,1,non
+d0901,Ville et directions,à gauche,3la liser,على ليسر,,1,non
+d0902,Ville et directions,tout droit,nichan,نيشان,,1,non
+d0903,Ville et directions,ici,hna,هنا,,1,non
+d0904,Ville et directions,là-bas,lhih,لهيه,,1,non
+d0905,Ville et directions,proche,qrib,قريب,,1,non
+d0906,Ville et directions,loin,b3id,بعيد,,1,non
+d0907,Ville et directions,devant,qeddam,قدام,,1,non
+d0908,Ville et directions,derrière,mour,مور,,1,non
+d0909,Ville et directions,à côté de,7da,حدا,,1,non
+d0910,Ville et directions,au-dessus,fouq,فوق,,1,non
+d0911,Ville et directions,en dessous,te7t,تحت,,1,non
+d0912,Ville et directions,à l'intérieur,ldakhel,الداخل,,1,non
+d0913,Ville et directions,dehors,berra,برا,,1,non
+d0914,Ville et directions,entre,bin,بين,,2,non
+d0915,Ville et directions,le virage,doura,الضورة,,2,non
+d0916,Ville et directions,le coin de la ruelle,rras dyal dderb,الراس ديال الدرب,,2,non
+d0917,Ville et directions,feu rouge,firouj,فيروج,,2,non
+d0918,Ville et directions,je suis perdu,tleft,تلفت,,1,non
+d0919,Ville et directions,où se trouve ?,fin kayn?,فين كاين؟,,1,non
+d0920,Ville et directions,montre-moi le chemin,werrini triq,وريني الطريق,,1,non
+d0921,Nature et météo,le temps qu'il fait,ljew,الجو,,1,non
+d0922,Nature et météo,soleil,chems,شمس,,1,non
+d0923,Nature et météo,lune,qmer,قمر,,1,non
+d0924,Nature et météo,étoiles,njoum,نجوم,,2,non
+d0925,Nature et météo,ciel,sma,سما,,1,non
+d0926,Nature et météo,pluie,chta,شتا,,1,non
+d0927,Nature et météo,vent,ri7,ريح,,1,non
+d0928,Nature et météo,nuages,s7ab,سحاب,,2,non
+d0929,Nature et météo,neige,telj,تلج,,2,non
+d0930,Nature et météo,brouillard,dbaba,ضبابة,,2,non
+d0931,Nature et météo,tonnerre,r3ed,رعد,,2,non
+d0932,Nature et météo,éclair,breq,برق,,2,non
+d0933,Nature et météo,la grosse chaleur,sehd,الصهد,,1,non
+d0934,Nature et météo,le froid,lberd,البرد,,1,non
+d0935,Nature et météo,j'ai froid,fiya lberd,فيا البرد,,1,non
+d0936,Nature et météo,j'ai très chaud,fiya sehd,فيا الصهد,,1,non
+d0937,Nature et météo,mer,b7er,بحر,,1,non
+d0938,Nature et météo,vague,mouja,موجة,,2,non
+d0939,Nature et météo,sable,remla,رملة,,1,non
+d0940,Nature et météo,plage,plaj,بلاج,,1,non
+d0941,Nature et météo,montagne,jbel,جبل,,1,non
+d0942,Nature et météo,rivière,wad,واد,,1,non
+d0943,Nature et météo,désert,se7ra,صحرا,,1,non
+d0944,Nature et météo,forêt,ghaba,غابة,,1,non
+d0945,Nature et météo,arbre,chejra,شجرة,,1,non
+d0946,Nature et météo,palmier,nekhla,نخلة,,2,non
+d0947,Nature et météo,"fleur, rose",werda,وردة,,1,non
+d0948,Nature et météo,herbe,rbi3,ربيع,,2,non
+d0949,Nature et météo,pierre,7ejra,حجرة,,2,non
+d0950,Nature et météo,"terre, poussière",trab,تراب,,2,non
+d0951,Nature et météo,source d'eau,3in dyal lma,عين ديال الما,,2,non
+d0952,Nature et météo,tremblement de terre,zelzal,زلزال,,2,non
+d0953,Animaux,animal,7ayawan,حيوان,,1,non
+d0954,Animaux,chat,qett,قط,,1,non
+d0955,Animaux,chatte,mechcha,مشة,,2,non
+d0956,Animaux,chien,kelb,كلب,,1,non
+d0957,Animaux,cheval,3oud,عود,,1,non
+d0958,Animaux,âne,7mar,حمار,,1,non
+d0959,Animaux,mulet,bghel,بغل,,2,non
+d0960,Animaux,vache,begra,بڭرة,,1,non
+d0961,Animaux,taureau,tour,تور,,2,non
+d0962,Animaux,mouton,7ouli,حولي,,1,non
+d0963,Animaux,brebis,ne3ja,نعجة,,2,non
+d0964,Animaux,agneau,khrouf,خروف,,2,non
+d0965,Animaux,chèvre,me3za,معزة,,1,non
+d0966,Animaux,dromadaire,jmel,جمل,,1,non
+d0967,Animaux,poule,djaja,دجاجة,,1,non
+d0968,Animaux,coq,ferrouj,فروج,,1,non
+d0969,Animaux,canard,betta,بطة,,2,non
+d0970,Animaux,oiseau,tir,طير,,1,non
+d0971,Animaux,"pigeon, colombe",7mama,حمامة,,2,non
+d0972,Animaux,cigogne,bellarej,بلارج,,2,non
+d0973,Animaux,mouette,3awa,عوا,,2,non
+d0974,Animaux,singe,qerd,قرد,,1,non
+d0975,Animaux,lion,sbe3,سبع,,1,non
+d0976,Animaux,"loup, chacal",dib,ديب,,2,non
+d0977,Animaux,renard,te3leb,تعلب,,2,non
+d0978,Animaux,éléphant,fil,فيل,,2,non
+d0979,Animaux,lapin,qniya,قنية,,1,non
+d0980,Animaux,"souris, rat",far,فار,,1,non
+d0981,Animaux,tortue,fekroun,فكرون,,1,non
+d0982,Animaux,serpent,7nech,حنش,,1,non
+d0983,Animaux,scorpion,3greb,عڭرب,,1,non
+d0984,Animaux,abeille,ne7la,نحلة,,2,non
+d0985,Animaux,mouche,debbana,دبانة,,1,non
+d0986,Animaux,moustique,namousa,ناموسة,,1,non
+d0987,Animaux,fourmi,nemla,نملة,,2,non
+d0988,Animaux,araignée,rtila,رتيلة,,2,non
+d0989,Animaux,cafard,serraq zzit,سراق الزيت,,2,non
+d0990,Animaux,papillon,fertettou,فرتتو,,1,non
+d0991,Animaux,grenouille,jrana,جرانة,,2,non
+d0992,École et études,lycée,lisi,ليسي,,2,non
+d0993,École et études,université,jami3a,جامعة,,1,non
+d0994,École et études,classe,qism,قسم,,1,non
+d0995,École et études,professeur,oustad,أستاذ,,1,non
+d0996,École et études,professeure,oustada,أستاذة,,1,non
+d0997,École et études,élève,telmid,تلميد,,1,non
+d0998,École et études,étudiant,taleb,طالب,,1,non
+d0999,École et études,livre,ktab,كتاب,,1,non
+d1000,École et études,cahier,defter,دفتر,,1,non
+d1001,École et études,stylo,stilo,ستيلو,,1,non
+d1002,École et études,crayon à papier,qalam rsas,قلم الرصاص,,2,non
+d1003,École et études,gomme,goma,ڭومة,,2,non
+d1004,École et études,cartable,kartabl,كارطابل,,1,non
+d1005,École et études,tableau,sebboura,سبورة,,2,non
+d1006,École et études,leçon,ders,درس,,1,non
+d1007,École et études,exercice,temrin,تمرين,,2,non
+d1008,École et études,examen,mti7an,امتحان,,1,non
+d1009,École et études,"note, point",noqta,نقطة,,1,non
+d1010,École et études,il a réussi,nje7,نجح,,1,non
+d1011,École et études,il a échoué (à l'examen),sqet,سقط,,2,non
+d1012,École et études,diplôme,diplom,ديبلوم,,2,non
+d1013,École et études,langue,lougha,لغة,,1,non
+d1014,École et études,la darija,ddarija,الدارجة,,1,non
+d1015,École et études,l'arabe,l3erbiya,العربية,,1,non
+d1016,École et études,le français,lfransawiya,الفرنساوية,,1,non
+d1017,École et études,"l'amazigh (langue, terme familier)",chel7a,الشلحة,,2,non
+d1018,École et études,mot,kelma,كلمة,,1,non
+d1019,École et études,phrase,joumla,جملة,,2,non
+d1020,École et études,question,sou2al,سؤال,,1,non
+d1021,École et études,réponse,jawab,جواب,,1,non
+d1022,École et études,le calcul,l7isab,الحساب,,2,non
+d1023,École et études,"l'histoire, la date",tarikh,التاريخ,,2,non
+d1024,Travail et métiers,travail,khedma,خدمة,,1,non
+d1025,Travail et métiers,métier manuel,7erfa,حرفة,,2,non
+d1026,Travail et métiers,bureau,birou,بيرو,,1,non
+d1027,Travail et métiers,entreprise,charika,شركة,,1,non
+d1028,Travail et métiers,usine,me3mel,معمل,,2,non
+d1029,Travail et métiers,patron,patron,باطرون,,1,non
+d1030,Travail et métiers,"fonctionnaire, employé",mouwaddaf,موضف,,2,non
+d1031,Travail et métiers,directeur,moudir,مدير,,2,non
+d1032,Travail et métiers,congé,konji,كونجي,,1,non
+d1033,Travail et métiers,contrat,kontra,كونطرا,,2,non
+d1034,Travail et métiers,chômage,chomaj,شوماج,,1,non
+d1035,Travail et métiers,retraite,ritrit,ريتريت,,1,non
+d1036,Travail et métiers,menuisier,nejjar,نجار,,1,non
+d1037,Travail et métiers,forgeron,7eddad,حداد,,2,non
+d1038,Travail et métiers,maçon,bennay,بناي,,1,non
+d1039,Travail et métiers,peintre en bâtiment,sebbagh,صباغ,,2,non
+d1040,Travail et métiers,plombier,plombi,بلومبي,,1,non
+d1041,Travail et métiers,électricien,trisyan,تريسيان,,1,non
+d1042,Travail et métiers,mécanicien,mikanisyan,ميكانيسيان,,1,non
+d1043,Travail et métiers,tailleur,kheyyat,خياط,,1,non
+d1044,Travail et métiers,couturière,kheyyata,خياطة,,2,non
+d1045,Travail et métiers,cuisinier,tebbakh,طباخ,,1,non
+d1046,Travail et métiers,agriculteur,fellah,فلاح,,1,non
+d1047,Travail et métiers,"pêcheur, marin",be77ar,بحار,,2,non
+d1048,Travail et métiers,commerçant,tajer,تاجر,,1,non
+d1049,Travail et métiers,commercial,komersyal,كوميرسيال,,2,non
+d1050,Travail et métiers,avocat,mou7ami,محامي,,1,non
+d1051,Travail et métiers,ingénieur,mouhandis,مهندس,,2,non
+d1052,Travail et métiers,comptable,kontabl,كونطابل,,2,non
+d1053,Travail et métiers,gendarme,jadarmi,جدارمي,,2,non
+d1054,Travail et métiers,militaire,3eskri,عسكري,,2,non
+d1055,Travail et métiers,journaliste,sa7afi,صحافي,,2,non
+d1056,Travail et métiers,artiste,fennan,فنان,,2,non
+d1057,Travail et métiers,"femme de ménage, travailleuse (selon contexte)",kheddama,خدامة,,2,non
+d1058,Travail et métiers,gardien,3essas,عساس,,1,non
+d1059,Travail et métiers,agent de quartier de l'administration,moqeddem,مقدم,,2,non
+d1060,Téléphone et technologie,téléphone,tilifoun,تيليفون,,1,non
+d1061,Téléphone et technologie,téléphone portable,portabl,بورطابل,,1,non
+d1062,Téléphone et technologie,numéro,nemra,نمرة,,1,non
+d1063,Téléphone et technologie,allô,alou,ألو,,1,non
+d1064,Téléphone et technologie,message,misaj,ميساج,,1,non
+d1065,Téléphone et technologie,WhatsApp,watsap,واتساب,,1,non
+d1066,Téléphone et technologie,connexion internet,koniksyon,كونيكسيون,,1,non
+d1067,Téléphone et technologie,wifi,wifi,ويفي,,1,non
+d1068,Téléphone et technologie,recharge téléphonique,rocharj,روشارج,,1,non
+d1069,Téléphone et technologie,chargeur,charjour,شارجور,,1,non
+d1070,Téléphone et technologie,batterie,batri,باطري,,1,non
+d1071,Téléphone et technologie,ordinateur,pisi,بيسي,,1,non
+d1072,Téléphone et technologie,"code, mot de passe",kod,كود,,1,non
+d1073,Téléphone et technologie,photo,teswira,تصويرة,,1,non
+d1074,Téléphone et technologie,vidéo,vidyou,فيديو,,1,non
+d1075,Téléphone et technologie,caméra,kamira,كاميرا,,2,non
+d1076,Téléphone et technologie,appelle-moi,3eyyet liya,عيط ليا,,1,non
+d1077,Téléphone et technologie,envoie-moi,sifet liya,صيفط ليا,,1,non
+d1078,Téléphone et technologie,"la ligne a coupé, il a raccroché",qte3 lkhett,قطع الخط,,2,non
+d1079,Téléphone et technologie,mon téléphone s'est éteint,tfa liya tilifoun,طفا ليا التيليفون,,2,non
+d1080,Téléphone et technologie,il n'y a pas de réseau,makaynch rrizou,ماكاينش الريزو,,1,non
+d1081,Téléphone et technologie,intelligence artificielle,dakaa2 listina3i,الذكاء الاصطناعي,,2,non
+d1082,Papiers et administration,"papiers, documents",wraq,وراق,,1,non
+d1083,Papiers et administration,acte de naissance,3eqd lizdiyad,عقد الازدياد,,1,non
+d1084,Papiers et administration,"livret de famille, état civil",l7ala lmadaniya,الحالة المدنية,,2,non
+d1085,Papiers et administration,certificat de résidence,chahadat ssokna,شهادة السكنى,,2,non
+d1086,Papiers et administration,timbre fiscal,tanber,تنبر,,2,non
+d1087,Papiers et administration,signature,sinyatour,سينياتور,,1,non
+d1088,Papiers et administration,"cachet, tampon",kachi,كاشي,,2,non
+d1089,Papiers et administration,copie,nouskha,نسخة,,1,non
+d1090,Papiers et administration,demande,talab,طلب,,2,non
+d1091,Papiers et administration,rendez-vous officiel,maw3id,موعد,,1,non
+d1092,Papiers et administration,rendez-vous,rondivou,روندي فو,,1,non
+d1093,Papiers et administration,arrondissement administratif,mouqata3a,مقاطعة,,2,non
+d1094,Papiers et administration,tribunal,me7kama,محكمة,,2,non
+d1095,Papiers et administration,loi,qanoun,قانون,,2,non
+d1096,Papiers et administration,notaires religieux,3doul,عدول,,2,non
+d1097,Papiers et administration,notaire,mouwetteq,موتق,,2,non
+d1098,Papiers et administration,assurance,lasurans,لاصورانص,,1,non
+d1099,Papiers et administration,la file d'attente,sseff,الصف,,1,non
+d1100,Papiers et administration,remplis ce papier,3emmer had lwerqa,عمر هاد الورقة,,2,non
+d1101,Papiers et administration,"adresse, titre",3ounwan,عنوان,,1,non
+d1102,Loisirs et sport,"football, ballon",koura,كورة,,1,non
+d1103,Loisirs et sport,match,match,ماتش,,1,non
+d1104,Loisirs et sport,joueur,la3ib,لاعب,,2,non
+d1105,Loisirs et sport,équipe,fariq,فريق,,1,non
+d1106,Loisirs et sport,terrain,tiran,تيران,,2,non
+d1107,Loisirs et sport,but marqué,bit,بيت,,1,non
+d1108,Loisirs et sport,on a gagné,rbe7na,ربحنا,,1,non
+d1109,Loisirs et sport,on a perdu,khserna,خسرنا,,1,non
+d1110,Loisirs et sport,sport,riyada,رياضة,,1,non
+d1111,Loisirs et sport,sport (familier),sbor,سبور,,2,non
+d1112,Loisirs et sport,natation,3ouman,عومان,,2,non
+d1113,Loisirs et sport,piscine,masba7,مسبح,,1,non
+d1114,Loisirs et sport,salle de sport,lasal,لاصال,,1,non
+d1115,Loisirs et sport,musique,mousiqa,موسيقى,,1,non
+d1116,Loisirs et sport,chanson,oghniya,أغنية,,1,non
+d1117,Loisirs et sport,musique populaire marocaine,cha3bi,شعبي,,1,non
+d1118,Loisirs et sport,musique gnaoua,gnawa,ڭناوة,,2,non
+d1119,Loisirs et sport,danse,chti7,شطيح,,1,non
+d1120,Loisirs et sport,guitare,gitar,ڭيطار,,2,non
+d1121,Loisirs et sport,tambour sur cadre,bendir,بندير,,2,non
+d1122,Loisirs et sport,darbouka,derbouka,دربوكة,,2,non
+d1123,Loisirs et sport,film,film,فيلم,,1,non
+d1124,Loisirs et sport,série télévisée,mousalsal,مسلسل,,1,non
+d1125,Loisirs et sport,cinéma,sinima,سينيما,,1,non
+d1126,Loisirs et sport,théâtre,masra7,مسرح,,2,non
+d1127,Loisirs et sport,jeu de cartes,karta,كارطة,,2,non
+d1128,Loisirs et sport,"jeu, jouet",lo3ba,لعبة,,1,non
+d1129,Loisirs et sport,blague,nokta,نكتة,,1,non
+d1130,Loisirs et sport,fête,7efla,حفلة,,1,non
+d1131,Loisirs et sport,sortie,kherja,خرجة,,1,non
+d1132,Loisirs et sport,chasse ou pêche,siyada,صيادة,,2,non
+d1133,Loisirs et sport,"balade, visite",tsarya,تسارية,,2,non
+d1134,Fêtes et religion,"la fête, l'Aïd",l3id,العيد,,1,non
+d1135,Fêtes et religion,Aïd el-Adha,l3id lkbir,العيد الكبير,,1,non
+d1136,Fêtes et religion,Aïd el-Fitr,l3id sghir,العيد الصغير,,1,non
+d1137,Fêtes et religion,Ramadan,remdan,رمضان,,1,non
+d1138,Fêtes et religion,la rupture du jeûne,lftour,الفطور,,1,non
+d1139,Fêtes et religion,le repas avant l'aube,s7our,السحور,,1,non
+d1140,Fêtes et religion,jeûne,syam,صيام,,1,non
+d1141,Fêtes et religion,en train de jeûner (homme),sayem,صايم,,1,non
+d1142,Fêtes et religion,en train de jeûner (femme),sayma,صايمة,,2,non
+d1143,Fêtes et religion,bonnes fêtes,3wacher mabrouka,عواشر مبروكة,,1,non
+d1144,Fêtes et religion,joyeuse fête de l'Aïd,3id moubarak sa3id,عيد مبارك سعيد,,1,non
+d1145,Fêtes et religion,bon Ramadan,ramadan moubarak,رمضان مبارك,,1,non
+d1146,Fêtes et religion,Achoura,3achoura,عاشورا,,2,non
+d1147,Fêtes et religion,naissance du Prophète,lmouloud,المولد,,2,non
+d1148,Fêtes et religion,la prière,sla,الصلاة,,1,non
+d1149,Fêtes et religion,l'appel à la prière,l2adan,الأدان,,2,non
+d1150,Fêtes et religion,les ablutions,lwdou,الوضو,,2,non
+d1151,Fêtes et religion,le Coran,lqor2an,القرآن,,1,non
+d1152,Fêtes et religion,Dieu,llah,الله,,1,non
+d1153,Fêtes et religion,le Prophète,nnbi,النبي,,2,non
+d1154,Fêtes et religion,l'imam,l2imam,الإمام,,2,non
+d1155,Fêtes et religion,maître coranique,fqih,فقيه,,2,non
+d1156,Fêtes et religion,le grand pèlerinage,l7ejj,الحج,,1,non
+d1157,Fêtes et religion,le petit pèlerinage,l3omra,العمرة,,2,non
+d1158,Fêtes et religion,l'aumône obligatoire,zzaka,الزكاة,,2,non
+d1159,Fêtes et religion,invocation,d3a,دعا,,2,non
+d1160,Fêtes et religion,licite,7lal,حلال,,1,non
+d1161,Fêtes et religion,interdit,7ram,حرام,,1,non
+d1162,Fêtes et religion,le paradis,jenna,الجنة,,2,non
+d1163,Fêtes et religion,mariage (la fête),3ers,عرس,,1,non
+d1164,Fêtes et religion,fiançailles,khotba,خطبة,,1,non
+d1165,Fêtes et religion,"acte de mariage, dot",sdaq,صداق,,2,non
+d1166,Fêtes et religion,habilleuse de la mariée,neggafa,نڭافة,,1,non
+d1167,Fêtes et religion,palanquin de la mariée,3emmariya,عمارية,,2,non
+d1168,Fêtes et religion,youyous,zgharit,زغاريت,,1,non
+d1169,Fêtes et religion,fête du 7e jour du bébé,sbou3,سبوع,,1,non
+d1170,Fêtes et religion,circoncision,khtana,ختانة,,2,non
+d1171,Fêtes et religion,anniversaire,3id lmilad,عيد الميلاد,,1,non
+d1172,Fêtes et religion,cadeau,hdiya,هدية,,1,non
+d1173,Fêtes et religion,enterrement,gnaza,ڭنازة,,2,non
+d1174,Fêtes et religion,que Dieu lui fasse miséricorde (défunt),llah yr7mo,الله يرحمو,,1,non
+d1175,Fêtes et religion,condoléances,lbaraka frasek,البركة فراسك,,1,non
+d1176,Objets du quotidien,chose,7aja,حاجة,,1,non
+d1177,Objets du quotidien,ciseaux,mqess,مقص,,1,non
+d1178,Objets du quotidien,aiguille,ibra,إبرة,,2,non
+d1179,Objets du quotidien,fil,khit,خيط,,2,non
+d1180,Objets du quotidien,clou,mesmar,مسمار,,2,non
+d1181,Objets du quotidien,marteau,mterqa,مطرقة,,2,non
+d1182,Objets du quotidien,tournevis,tornovis,تورنوفيس,,2,non
+d1183,Objets du quotidien,corde,7bel,حبل,,2,non
+d1184,Objets du quotidien,"colle, ruban adhésif",lsaq,لصاق,,2,non
+d1185,Objets du quotidien,carton,kartona,كارطونة,,1,non
+d1186,Objets du quotidien,"coffre, boîte",sendouq,صندوق,,1,non
+d1187,Objets du quotidien,briquet,briga,بريڭة,,1,non
+d1188,Objets du quotidien,bougie,chem3a,شمعة,,1,non
+d1189,Objets du quotidien,"parapluie, parasol",mdell,مضل,,1,non
+d1190,Objets du quotidien,peigne,mechta,مشطة,,1,non
+d1191,Objets du quotidien,brosse à dents,chita dyal snan,شيتة ديال السنان,,2,non
+d1192,Objets du quotidien,mouchoir en papier,klineks,كلينيكس,,1,non
+d1193,Objets du quotidien,couches pour bébé,likouch,ليكوش,,2,non
+d1194,Objets du quotidien,biberon,redda3a,رضاعة,,2,non
+d1195,Objets du quotidien,journal,jornal,جورنال,,2,non
+d1196,Objets du quotidien,pile,pil,بيل,,2,non
+d1197,Objets du quotidien,prise électrique,priz,بريز,,2,non
+d1198,Verbes essentiels,être (au passé),kan,كان,kankoun,1,non
+d1199,Verbes essentiels,"faire, mettre",dar,دار,kandir,1,non
+d1200,Verbes essentiels,"aller, partir",mcha,مشى,kanmchi,1,non
+d1201,Verbes essentiels,venir,ja,جا,kanji,1,non
+d1202,Verbes essentiels,"vouloir, aimer",bgha,بغا,kanbghi (je veux : bghit),1,non
+d1203,Verbes essentiels,pouvoir,qder,قدر,kanqder,1,non
+d1204,Verbes essentiels,"savoir, connaître",3ref,عرف,kan3ref,1,non
+d1205,Verbes essentiels,comprendre,fhem,فهم,kanfhem,1,non
+d1206,Verbes essentiels,"voir, regarder",chaf,شاف,kanchouf,1,non
+d1207,Verbes essentiels,entendre,sme3,سمع,kansme3,1,non
+d1208,Verbes essentiels,dire,gal,قال,kangoul,1,non
+d1209,Verbes essentiels,parler,hder,هضر,kanhder,1,non
+d1210,Verbes essentiels,"demander, interroger",sewwel,سول,kansewwel,1,non
+d1211,Verbes essentiels,répondre,jaweb,جاوب,kanjaweb,1,non
+d1212,Verbes essentiels,manger,kla,كلا,kanakoul,1,non
+d1213,Verbes essentiels,boire,chreb,شرب,kanchreb,1,non
+d1214,Verbes essentiels,dormir,n3es,نعس,kann3es,1,non
+d1215,Verbes essentiels,se réveiller,faq,فاق,kanfiq,1,non
+d1216,Verbes essentiels,se lever,nad,ناض,kannoud,1,non
+d1217,Verbes essentiels,"s'asseoir, rester",gles,ڭلس,kangles,1,non
+d1218,Verbes essentiels,"s'arrêter, être debout",wqef,وقف,kanwqef,1,non
+d1219,Verbes essentiels,entrer,dkhel,دخل,kandkhel,1,non
+d1220,Verbes essentiels,sortir,khrej,خرج,kankhrej,1,non
+d1221,Verbes essentiels,monter,tle3,طلع,kantle3,1,non
+d1222,Verbes essentiels,descendre,hbet,هبط,kanhbet,1,non
+d1223,Verbes essentiels,revenir,rje3,رجع,kanrje3,1,non
+d1224,Verbes essentiels,arriver,wsel,وصل,kanwsel,1,non
+d1225,Verbes essentiels,"rester, continuer",bqa,بقى,kanbqa,1,non
+d1226,Verbes essentiels,donner,3ta,عطى,kan3ti,1,non
+d1227,Verbes essentiels,prendre,khda,خدا,kanakhoud,1,non
+d1228,Verbes essentiels,apporter,jab,جاب,kanjib,1,non
+d1229,Verbes essentiels,"emmener, emporter",dda,دا,kanddi,1,non
+d1230,Verbes essentiels,poser,7ett,حط,kan7ett,1,non
+d1231,Verbes essentiels,"porter, soulever",hezz,هز,kanhezz,1,non
+d1232,Verbes essentiels,trouver,lqa,لقى,kanlqa,1,non
+d1233,Verbes essentiels,chercher,qelleb,قلب,kanqelleb,1,non
+d1234,Verbes essentiels,ouvrir,7ell,حل,kan7ell,1,non
+d1235,Verbes essentiels,fermer,sedd,سد,kansedd,1,non
+d1236,Verbes essentiels,commencer,bda,بدا,kanbda,1,non
+d1237,Verbes essentiels,finir,sala,سالا,kansali,1,non
+d1238,Verbes essentiels,travailler,khdem,خدم,kankhdem,1,non
+d1239,Verbes essentiels,jouer,l3eb,لعب,kanl3eb,1,non
+d1240,Verbes essentiels,"lire, étudier",qra,قرا,kanqra,1,non
+d1241,Verbes essentiels,écrire,kteb,كتب,kankteb,1,non
+d1242,Verbes essentiels,apprendre,t3ellem,تعلم,kant3ellem,1,non
+d1243,Verbes essentiels,acheter,chra,شرا,kanchri,1,non
+d1244,Verbes essentiels,vendre,ba3,باع,kanbi3,1,non
+d1245,Verbes essentiels,payer,khelles,خلص,kankhelles,1,non
+d1246,Verbes essentiels,habiter,sken,سكن,kansken,1,non
+d1247,Verbes essentiels,aider,3awen,عاون,kan3awen,1,non
+d1248,Verbes essentiels,attendre,tsenna,تسنى,kantsenna,1,non
+d1249,Verbes essentiels,oublier,nsa,نسى,kannsa,1,non
+d1250,Verbes essentiels,se souvenir,tfekker,تفكر,kantfekker,1,non
+d1251,Autres verbes utiles,réfléchir,fekker,فكر,kanfekker,2,non
+d1252,Autres verbes utiles,"penser, supposer",denn,ضن,kandenn,2,non
+d1253,Autres verbes utiles,ressentir,7ess,حس,kan7ess,2,non
+d1254,Autres verbes utiles,rire,d7ek,ضحك,kand7ek,2,non
+d1255,Autres verbes utiles,pleurer,bka,بكى,kanbki,2,non
+d1256,Autres verbes utiles,crier,ghewwet,غوت,kanghewwet,2,non
+d1257,Autres verbes utiles,se taire,sket,سكت,kansket,2,non
+d1258,Autres verbes utiles,chanter,ghenna,غنى,kanghenni,2,non
+d1259,Autres verbes utiles,danser,chte7,شطح,kanchte7,2,non
+d1260,Autres verbes utiles,courir,jra,جرا,kanjri,2,non
+d1261,Autres verbes utiles,"marcher, se promener",tmechcha,تمشى,kantmechcha,2,non
+d1262,Autres verbes utiles,conduire,sag,صاڭ,kansoug,2,non
+d1263,Autres verbes utiles,"monter (en voiture), embarquer",rkeb,ركب,kanrkeb,2,non
+d1264,Autres verbes utiles,voyager,safer,سافر,kansafer,2,non
+d1265,Autres verbes utiles,nager,3am,عام,kan3oum,2,non
+d1266,Autres verbes utiles,tomber,ta7,طاح,kanti7,2,non
+d1267,Autres verbes utiles,casser,herres,هرس,kanherres,2,non
+d1268,Autres verbes utiles,réparer,selle7,صلح,kanselle7,2,non
+d1269,Autres verbes utiles,laver,ghsel,غسل,kanghsel,2,non
+d1270,Autres verbes utiles,nettoyer,neqqa,نقى,kanneqqi,2,non
+d1271,Autres verbes utiles,balayer,chetteb,شطب,kanchetteb,2,non
+d1272,Autres verbes utiles,"ranger, rassembler",jme3,جمع,kanjme3,2,non
+d1273,Autres verbes utiles,cuisiner,teyyeb,طيب,kanteyyeb,2,non
+d1274,Autres verbes utiles,couper en morceaux,qette3,قطع,kanqette3,2,non
+d1275,Autres verbes utiles,frire,qla,قلى,kanqli,2,non
+d1276,Autres verbes utiles,mélanger,khellet,خلط,kankhellet,2,non
+d1277,Autres verbes utiles,pétrir,3jen,عجن,kan3jen,2,non
+d1278,Autres verbes utiles,goûter,daq,داق,kandouq,2,non
+d1279,Autres verbes utiles,"déjeuner le matin, rompre le jeûne",fter,فطر,kanfter,2,non
+d1280,Autres verbes utiles,déjeuner,tghedda,تغدى,kantghedda,2,non
+d1281,Autres verbes utiles,dîner,t3echcha,تعشى,kant3echcha,2,non
+d1282,Autres verbes utiles,jeûner,sam,صام,kansoum,2,non
+d1283,Autres verbes utiles,prier,sella,صلى,kanselli,2,non
+d1284,Autres verbes utiles,"s'habiller, porter",lbes,لبس,kanlbes,2,non
+d1285,Autres verbes utiles,enlever,7eyyed,حيد,kan7eyyed,2,non
+d1286,Autres verbes utiles,changer,beddel,بدل,kanbeddel,2,non
+d1287,Autres verbes utiles,prendre une douche,dewwech,دوش,kandewwech,2,non
+d1288,Autres verbes utiles,"se raser, se coiffer",7essen,حسن,kan7essen,2,non
+d1289,Autres verbes utiles,appeler,3eyyet,عيط,kan3eyyet,2,non
+d1290,Autres verbes utiles,envoyer,sifet,صيفط,kansifet,2,non
+d1291,Autres verbes utiles,photographier,sewwer,صور,kansewwer,2,non
+d1292,Autres verbes utiles,allumer,ch3el,شعل,kanch3el,2,non
+d1293,Autres verbes utiles,éteindre,tfa,طفى,kantfi,2,non
+d1294,Autres verbes utiles,se rencontrer,tlaqa,تلاقى,kantlaqa,2,non
+d1295,Autres verbes utiles,inviter,3red,عرض,kan3red,2,non
+d1296,Autres verbes utiles,rendre visite,zar,زار,kanzour,2,non
+d1297,Autres verbes utiles,saluer,sellem,سلم,kansellem,2,non
+d1298,Autres verbes utiles,"embrasser, faire la bise",bas,باس,kanbous,2,non
+d1299,Autres verbes utiles,serrer dans ses bras,3enneq,عنق,kan3enneq,2,non
+d1300,Autres verbes utiles,se marier,tzewwej,تزوج,kantzewwej,2,non
+d1301,Autres verbes utiles,"accoucher, avoir un enfant",wled,ولد,kanwled,2,non
+d1302,Autres verbes utiles,éduquer,rebba,ربى,kanrebbi,2,non
+d1303,Autres verbes utiles,grandir,kber,كبر,kankber,2,non
+d1304,Autres verbes utiles,mourir,mat,مات,kanmout,2,non
+d1305,Autres verbes utiles,vivre,3ach,عاش,kan3ich,2,non
+d1306,Autres verbes utiles,tomber malade,mred,مرض,kanmred,2,non
+d1307,Autres verbes utiles,se reposer,rta7,رتاح,kanrta7,2,non
+d1308,Autres verbes utiles,se fatiguer,3ya,عيا,kan3ya,2,non
+d1309,Autres verbes utiles,avoir peur,khaf,خاف,kankhaf,2,non
+d1310,Autres verbes utiles,se fâcher,tqelleq,تقلق,kantqelleq,2,non
+d1311,Autres verbes utiles,se réjouir,fre7,فرح,kanfre7,2,non
+d1312,Autres verbes utiles,"avoir honte, être timide",7chem,حشم,kan7chem,2,non
+d1313,Autres verbes utiles,mentir,kdeb,كدب,kankdeb,2,non
+d1314,Autres verbes utiles,faire confiance,taq,تاق,kantiq,2,non
+d1315,Autres verbes utiles,pardonner,sme7,سمح,kansme7,2,non
+d1316,Autres verbes utiles,promettre,w3ed,وعد,kanw3ed,2,non
+d1317,Autres verbes utiles,essayer,7awel,حاول,kan7awel,2,non
+d1318,Autres verbes utiles,choisir,khtar,ختار,kankhtar,2,non
+d1319,Autres verbes utiles,gagner,rbe7,ربح,kanrbe7,2,non
+d1320,Autres verbes utiles,perdre (au jeu),khser,خسر,kankhser,2,non
+d1321,Autres verbes utiles,"perdre, gaspiller",diyye3,ضيع,kandiyye3,2,non
+d1322,Autres verbes utiles,voler,sreq,سرق,kansreq,2,non
+d1323,Autres verbes utiles,frapper,dreb,ضرب,kandreb,2,non
+d1324,Autres verbes utiles,"se disputer, se battre",dabez,دابز,kandabez,2,non
+d1325,Autres verbes utiles,"pousser, déposer (un dossier)",dfe3,دفع,kandfe3,2,non
+d1326,Autres verbes utiles,tirer,jerr,جر,kanjerr,2,non
+d1327,Autres verbes utiles,jeter,la7,لاح,kanlou7,2,non
+d1328,Autres verbes utiles,cacher,khebbe3,خبع,kankhebbe3,2,non
+d1329,Autres verbes utiles,montrer,werra,ورى,kanwerri,2,non
+d1330,Autres verbes utiles,expliquer,chre7,شرح,kanchre7,2,non
+d1331,Autres verbes utiles,traduire,terjem,ترجم,kanterjem,2,non
+d1332,Autres verbes utiles,compter,7seb,حسب,kan7seb,2,non
+d1333,Autres verbes utiles,emprunter,tsellef,تسلف,kantsellef,2,non
+d1334,Autres verbes utiles,prêter,sellef,سلف,kansellef,2,non
+d1335,Autres verbes utiles,louer,kra,كرى,kankri,2,non
+d1336,Autres verbes utiles,économiser,weffer,وفر,kanweffer,2,non
+d1337,Autres verbes utiles,négocier un prix,tfasel,تفاصل,kantfasel,2,non
+d1338,Autres verbes utiles,se dépêcher,zreb,زرب,kanzreb,2,non
+d1339,Autres verbes utiles,être en retard,t3ettel,تعطل,kant3ettel,2,non
+d1340,Autres verbes utiles,se perdre,tlef,تلف,kantlef,2,non
+d1341,Autres verbes utiles,tourner,dar,ضار,kandour,2,non
+d1342,Expressions de tous les jours,"allez, on y va",yallah,يالاه,,1,non
+d1343,Expressions de tous les jours,viens,aji,أجي,,1,non
+d1344,Expressions de tous les jours,"va, vas-y (à un homme)",sir,سير,,1,non
+d1345,Expressions de tous les jours,"va, vas-y (à une femme)",siri,سيري,,1,non
+d1346,Expressions de tous les jours,regarde (à un homme),chouf,شوف,,1,non
+d1347,Expressions de tous les jours,regarde (à une femme),choufi,شوفي,,1,non
+d1348,Expressions de tous les jours,écoute (à un homme),sme3,سمع,,2,non
+d1349,Expressions de tous les jours,attends un peu,blati,بلاتي,,1,non
+d1350,Expressions de tous les jours,patiente,sber,صبر,,2,non
+d1351,Expressions de tous les jours,pas de problème,machi mouchkil,ماشي مشكيل,,1,non
+d1352,Expressions de tous les jours,"c'est bon, tout va bien",hanya,هانيا,,1,non
+d1353,Expressions de tous les jours,je te jure,wellah,والله,,1,non
+d1354,Expressions de tous les jours,c'est vrai ?,besse7?,بصح؟,,1,non
+d1355,Expressions de tous les jours,bien sûr,me3loum,معلوم,,1,non
+d1356,Expressions de tous les jours,tu as raison,3endek se77,عندك الصح,,1,non
+d1357,Expressions de tous les jours,je ne sais pas,ma3reftch,ماعرفتش,,1,non
+d1358,Expressions de tous les jours,il n'y a pas de problème,makayn mouchkil,ماكاين مشكيل,,2,non
+d1359,Expressions de tous les jours,que se passe-t-il ?,chnou waqe3?,شنو واقع؟,,1,non
+d1360,Expressions de tous les jours,qu'est-ce que tu as ?,malek?,مالك؟,,1,non
+d1361,Expressions de tous les jours,laisse-le,khellih,خليه,,2,non
+d1362,Expressions de tous les jours,éloigne-toi de moi,b3ed menni,بعد مني,,2,non
+d1363,Expressions de tous les jours,attention,3endak,عنداك,,1,non
+d1364,Expressions de tous les jours,fais attention à toi,redd balek,رد بالك,,1,non
+d1365,Expressions de tous les jours,"pousse-toi, attention (dans la rue)",balak,بالاك,,1,non
+d1366,Expressions de tous les jours,"soi-disant, genre",ze3ma,زعما,,1,non
+d1367,Expressions de tous les jours,n'est-ce pas ?,yak?,ياك؟,,1,non
+d1368,Expressions de tous les jours,"oh là là (surprise, plutôt dit par les femmes)",awili,أويلي,,1,non
+d1369,Expressions de tous les jours,que c'est beau (admiration),llah!,الله,,2,non
+d1370,Expressions de tous les jours,"mince, oh non",nari,ناري,,1,non
+d1371,Expressions de tous les jours,très bien,mezyan bezzaf,مزيان بزاف,,1,non
+d1372,Expressions de tous les jours,avec grand plaisir,3la rasi w 3ini,على راسي وعيني,,2,non
+d1373,Expressions de tous les jours,"je t'en prie, s'il te plaît",llah ykhellik,الله يخليك,,1,non
+d1374,Expressions de tous les jours,que Dieu te protège,llah y7efdek,الله يحفضك,,1,non
+d1375,Expressions de tous les jours,que Dieu facilite (souhait de réussite ou refus poli),llah ysehhel,الله يسهل,,1,non
+d1376,Expressions de tous les jours,bon courage,llah y3awen,الله يعاون,,1,non
+d1377,Expressions de tous les jours,à plus tard,nchoufek men be3d,نشوفك من بعد,,1,non
+d1378,Expressions de tous les jours,c'est un grand jour (accueil chaleureux),nhar kbir hada,نهار كبير هادا,,2,non
+d1379,Expressions de tous les jours,fais comme chez toi,ddar darek,الدار دارك,,1,non
+d1380,Expressions de tous les jours,"ajoute un peu, ressers-toi",zid chwiya,زيد شوية,,1,non
+d1381,Expressions de tous les jours,j'apprends la darija,kant3ellem ddarija,كنتعلم الدارجة,,1,non
+d1382,Expressions de tous les jours,parle-moi en darija,hder m3aya bddarija,هضر معايا بالدارجة,,1,non

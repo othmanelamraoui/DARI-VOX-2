@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Darivox — Parle enfin darija avec ta famille</title>
+    <meta
+      name="description"
+      content="Apprends à parler darija marocaine à l'oral avec une IA bienveillante — bêta web et laboratoire vocal."
+    />
+    <meta property="og:title" content="Darivox — Parle enfin darija avec ta famille" />
+    <meta
+      property="og:description"
+      content="Apprends à parler darija marocaine à l'oral avec une IA bienveillante — bêta web et laboratoire vocal."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/aistudio/Design_sans_titre__5__ce1a89b0.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/assets/aistudio/Design_sans_titre__5__ce1a89b0.png" />
+    <meta name="theme-color" content="#FDFBF7" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Design_sans_titre__5__ce1a89b0.png" />
+    <link rel="shortcut icon" type="image/png" href="/assets/aistudio/Design_sans_titre__5__ce1a89b0.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/Design_sans_titre__5__ce1a89b0.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Naskh+Arabic:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('darivox_theme_v1');
+          if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FDFBF7] text-[#2B2926] dark:bg-[#0F141A] dark:text-[#F3F1EC] antialiased selection:bg-[#009966]/20 selection:text-[#006644] dark:selection:text-[#5CE0B2] transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fredoka", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif;
+
+  /* Palette Duolingo × Maroc authentique */
+  --color-ivory: #FDFBF7;
+  --color-sand: #F3ECE0;
+  --color-stone: #E5DDD0;
+  --color-emerald-fez: #009966;
+  --color-emerald-lip: #006E49;
+  --color-terracotta: #E05A33;
+  --color-terracotta-lip: #B03D1C;
+  --color-majorelle: #1E60D5;
+  --color-majorelle-lip: #134299;
+  --color-saffron: #F2A900;
+  --color-saffron-lip: #C28200;
+  --color-ink: #2B2926;
+  --color-muted: #6E6A63;
+}
+
+:root {
+  --surface-canvas: #FDFBF7;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #FAF6EE;
+  --surface-sand: #F3ECE0;
+  --surface-selected: #EBF8F2;
+  --border-card: #E5DDD0;
+  --border-lip: #D8CBB8;
+  --border-outline-lip: #D3C6B2;
+  --track-bg: #EAE1D3;
+  --text-main: #2B2926;
+  --text-muted: #6E6A63;
+  --zellige-stroke: rgba(0, 153, 102, 0.085);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #0F141A;
+  --surface-card: #18202A;
+  --surface-subtle: #1E2835;
+  --surface-sand: #24303F;
+  --surface-selected: #113429;
+  --border-card: #2B3849;
+  --border-lip: #0B1016;
+  --border-outline-lip: #0B1016;
+  --track-bg: #263344;
+  --text-main: #F3F1EC;
+  --text-muted: #9BA8B8;
+  --zellige-stroke: rgba(242, 169, 0, 0.09);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+}
+
+/* Motif géométrique subtil zellige (Fès & Marrakech) pour fonds de bannières */
+.moroccan-zellige-bg {
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--zellige-stroke) 1.5px, transparent 1.6px),
+    linear-gradient(45deg, transparent 47%, var(--zellige-stroke) 48%, var(--zellige-stroke) 52%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, var(--zellige-stroke) 48%, var(--zellige-stroke) 52%, transparent 53%);
+  background-size: 24px 24px;
+}
+
+/* Boutons tactiles 3D façon Duolingo (pression physique au clic) */
+.duo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 1rem;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 90ms ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.duo-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.duo-btn-emerald {
+  background-color: #009966;
+  color: #ffffff;
+  border: 2px solid #009966;
+  border-bottom: 5px solid #006E49;
+}
+.duo-btn-emerald:hover:not(:disabled) {
+  background-color: #00A870;
+  border-color: #00A870;
+  border-bottom-color: #006E49;
+}
+.duo-btn-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.duo-btn-terracotta {
+  background-color: #E05A33;
+  color: #ffffff;
+  border: 2px solid #E05A33;
+  border-bottom: 5px solid #B03D1C;
+}
+.duo-btn-terracotta:hover:not(:disabled) {
+  background-color: #EC663F;
+  border-color: #EC663F;
+  border-bottom-color: #B03D1C;
+}
+.duo-btn-terracotta:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.duo-btn-majorelle {
+  background-color: #1E60D5;
+  color: #ffffff;
+  border: 2px solid #1E60D5;
+  border-bottom: 5px solid #134299;
+}
+.duo-btn-majorelle:hover:not(:disabled) {
+  background-color: #2A6CE0;
+  border-color: #2A6CE0;
+  border-bottom-color: #134299;
+}
+.duo-btn-majorelle:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.duo-btn-saffron {
+  background-color: #F2A900;
+  color: #2B2926;
+  border: 2px solid #F2A900;
+  border-bottom: 5px solid #C28200;
+}
+.duo-btn-saffron:hover:not(:disabled) {
+  background-color: #FBB515;
+  border-color: #FBB515;
+  border-bottom-color: #C28200;
+}
+.duo-btn-saffron:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.duo-btn-outline {
+  background-color: var(--surface-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-card);
+  border-bottom: 4px solid var(--border-outline-lip);
+}
+.duo-btn-outline:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+.duo-btn-outline:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Cartes tactiles nettes à relief doux (adaptées automatiquement clair / sombre) */
+.duo-card {
+  background-color: var(--surface-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-card);
+  border-bottom: 4px solid var(--border-lip);
+  border-radius: 1.5rem;
+}
+
+.duo-tile {
+  background-color: var(--surface-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-card);
+  border-bottom: 4px solid var(--border-lip);
+  border-radius: 1.25rem;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease;
+  cursor: pointer;
+}
+.duo-tile:hover {
+  background-color: var(--surface-subtle);
+}
+.duo-tile:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.duo-tile-selected {
+  background-color: var(--surface-selected);
+  border: 2px solid #009966;
+  border-bottom: 4px solid #006E49;
+}
+
+/* Barre de progression épaisse avec reflet supérieur façon Duolingo */
+.duo-progress-track {
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: var(--track-bg);
+  overflow: hidden;
+  position: relative;
+}
+.duo-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #009966;
+  position: relative;
+  transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.duo-progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

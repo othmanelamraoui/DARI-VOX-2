@@ -1,0 +1,6 @@
+{
+  "name": "Hder",
+  "description": "Apprends à parler darija marocaine à l'oral avec une IA bienveillante — bêta web et laboratoire vocal.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
