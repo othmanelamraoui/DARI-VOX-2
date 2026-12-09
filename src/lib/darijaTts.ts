@@ -37,6 +37,77 @@ const VOICE_PREF_KEY = 'darivox_moroccan_voice_v5';
 const clientTtsCache = new Map<string, CachedAudioClip>();
 const inflightRequests = new Map<string, Promise<CachedAudioClip>>();
 
+const STATIC_OTHMANE_STUDIO_CLIPS: ReadonlyArray<{ id: string; variants: string[] }> = [
+  { id: 'salam', variants: ['السلام', 'سلام'] },
+  { id: 'labas', variants: ['لاباس'] },
+  { id: 'kidayr', variants: ['كيداير', 'كي داير', 'كيف داير', 'كيف حالك'] },
+  { id: 'bghit_nakol', variants: ['بغيت ناكل'] },
+  { id: 'bghit_n3as', variants: ['بغيت نعس', 'بغيت ننعس'] },
+  { id: 'ana_mrid', variants: ['انا مريض', 'مريض'] },
+  { id: 'labas_3lik', variants: ['لاباس عليك'] },
+  { id: 'ana_smiti_othmane', variants: ['انا سميتي عثمان ونتا', 'سميتي عثمان ونتا', 'انا سميتي عثمان وانت'] },
+  { id: 'hakimi_marka_bit', variants: ['حكيمي ماركا واحد البيت واعر', 'حكيمي ماركا بيت واعر'] },
+  { id: 'lkora', variants: ['الكورة', 'لكورة', 'كورة'] },
+  { id: 'bayda', variants: ['بيضة', 'البيضة', 'بيض'] },
+  { id: 'fromaja', variants: ['فرماجة', 'الفرماجة', 'فرماج', 'الفرماج'] },
+];
+
+function normalizeStudioLookup(raw: string): string {
+  return raw
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/[؟?!.,،؛:"'«»()[\]{}\-—–/\\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const STATIC_STUDIO_MAP = new Map<string, string>();
+for (const entry of STATIC_OTHMANE_STUDIO_CLIPS) {
+  for (const v of entry.variants) {
+    STATIC_STUDIO_MAP.set(normalizeStudioLookup(v), entry.id);
+  }
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+async function tryStaticOthmaneClip(
+  text: string,
+  voiceId: MoroccanVoiceId,
+  slow: boolean,
+  language: TtsLanguage,
+  signal?: AbortSignal
+): Promise<CachedAudioClip | null> {
+  if (language !== 'ar-MA' || voiceId !== 'othmane-official') return null;
+  const clipId = STATIC_STUDIO_MAP.get(normalizeStudioLookup(text));
+  if (!clipId) return null;
+  try {
+    const url = `/assets/audio/othmane/${clipId}${slow ? '_slow' : ''}.mp3`;
+    const res = await fetch(url, { signal });
+    if (!res.ok) return null;
+    const ct = res.headers.get('content-type') || '';
+    if (ct.includes('text/html')) return null;
+    const buf = await res.arrayBuffer();
+    if (buf.byteLength < 400) return null;
+    return {
+      audioBase64: arrayBufferToBase64(buf),
+      mimeType: 'audio/mpeg',
+      providerId: 'othmane',
+      model: `othmane-studio-${clipId}${slow ? '-slow' : ''}`,
+      voiceLabel: 'Othmane · Voix officielle',
+    };
+  } catch {
+    return null;
+  }
+}
+
 let activeAbortController: AbortController | null = null;
 let playbackSeq = 0;
 
@@ -134,6 +205,12 @@ async function requestTtsFromServer(
   language: TtsLanguage,
   signal?: AbortSignal
 ): Promise<CachedAudioClip> {
+  // 1) Lecture directe des clips studio statiques d'Othmane (fonctionne même en hébergement statique sans backend)
+  const staticClip = await tryStaticOthmaneClip(text, voiceId, slow, language, signal);
+  if (staticClip) {
+    return staticClip;
+  }
+
   const attempt = async (): Promise<CachedAudioClip> => {
     const res = await fetch('/api/tts', {
       method: 'POST',
@@ -146,6 +223,11 @@ async function requestTtsFromServer(
       }),
       signal,
     });
+
+    const isJson = res.headers.get('content-type')?.includes('application/json');
+    if (!isJson) {
+      throw new Error('Le serveur audio n’est pas actif sur cet hébergement.');
+    }
 
     const data = (await res.json().catch(() => ({}))) as {
       result?: TtsResult;
@@ -171,7 +253,6 @@ async function requestTtsFromServer(
     return await attempt();
   } catch (err) {
     if (signal?.aborted) throw err;
-    // Une reprise automatique rapide en cas de micro-coupure réseau
     await new Promise((r) => setTimeout(r, 240));
     if (signal?.aborted) throw err;
     return await attempt();

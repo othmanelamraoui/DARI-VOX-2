@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { VoiceRecorder, playBase64Audio, stopAudioPlayback, unlockAudioPlayback } from '../lib/audio.ts';
 import { playDarijaTts, stopDarijaTts, useDarijaTtsState } from '../lib/darijaTts.ts';
+import { translateSosLocally } from '../lib/localSosTranslator.ts';
 import { SOS_HISTORY_STORAGE_KEY, type NewCustomWordDraft } from '../shared/learnedWords.ts';
 import type { LearnerProfile, SpokenLanguage } from '../shared/learningPath.ts';
 import type { TtsResult } from '../shared/types.ts';
@@ -310,35 +311,54 @@ export function SosDarijaView({ profile, onSaveToLearned }: SosDarijaViewProps) 
     stopDarijaTts();
 
     try {
-      const res = await fetch('/api/sos/translate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...payload,
-          uiLanguage: lang,
-          includeAudio: true,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        translation?: Omit<SosEntry, 'id' | 'createdAt'>;
-        audio?: TtsResult | null;
-        error?: string;
-      };
+      let translation: Omit<SosEntry, 'id' | 'createdAt'> | null = null;
+      let audio: TtsResult | null = null;
 
-      if (!res.ok || !data.translation) {
-        throw new Error(data.error || 'Impossible de traduire en darija pour le moment.');
+      try {
+        const res = await fetch('/api/sos/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...payload,
+            uiLanguage: lang,
+            includeAudio: true,
+          }),
+        });
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        if (res.ok && isJson) {
+          const data = (await res.json()) as {
+            translation?: Omit<SosEntry, 'id' | 'createdAt'>;
+            audio?: TtsResult | null;
+          };
+          if (data.translation) {
+            translation = data.translation;
+            audio = data.audio ?? null;
+          }
+        }
+      } catch {
+        // Repli local automatique si déployé en site statique sans backend
+      }
+
+      if (!translation) {
+        if (payload.text && payload.text.trim()) {
+          translation = translateSosLocally(payload.text, lang);
+        } else {
+          throw new Error(
+            'Écris ta phrase ci-dessous ou clique sur un bouton d’urgence pour obtenir sa traduction darija.'
+          );
+        }
       }
 
       const entry: SosEntry = {
-        ...data.translation,
+        ...translation,
         id: `sos_${Date.now()}`,
         createdAt: new Date().toISOString(),
       };
       setResult(entry);
       setHistory((prev) => [entry, ...prev.filter((h) => h.darijaLatin !== entry.darijaLatin)].slice(0, 12));
 
-      if (data.audio?.audioBase64) {
-        void playBase64Audio(data.audio.audioBase64, data.audio.mimeType || 'audio/mpeg').catch(() => {
+      if (audio?.audioBase64) {
+        void playBase64Audio(audio.audioBase64, audio.mimeType || 'audio/mpeg').catch(() => {
           // Fallback via bouton lecture
         });
       } else if (entry.darijaArabic) {

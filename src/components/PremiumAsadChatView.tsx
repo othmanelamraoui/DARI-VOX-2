@@ -245,95 +245,26 @@ export function PremiumAsadChatView({
       translation: trimmed,
     };
 
-    const nextHistory = [
-      ...messages.map((m) => ({
-        sender: m.sender,
-        text: m.darijaLatin,
-      })),
-    ];
-
     setMessages((prev) => [...prev, userMsg]);
     setUserCount(nextCount);
     setInputText('');
     setIsSending(true);
 
     try {
-      const res = await fetch('/api/asad/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userText: trimmed,
-          userMessageNumber: nextCount,
-          language: lang,
-          tier: progress.currentTier,
-          history: nextHistory,
-        }),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as {
-        reply?: {
-          darijaLatin: string;
-          darijaArabic: string;
-          translation: string;
-          ended: boolean;
-          isClosingTea: boolean;
-          quickReplies: string[];
-        };
-      };
-
-      let replyMsg: AsadChatMessage;
-      let nowEnded: boolean;
-      let nextQuick: string[];
-
-      if (res.ok && data.reply) {
-        replyMsg = {
-          id: `asad_${Date.now()}`,
-          sender: 'asad',
-          darijaLatin: data.reply.darijaLatin,
-          darijaArabic: data.reply.darijaArabic,
-          translation: data.reply.translation,
-          isClosingTea: data.reply.isClosingTea,
-        };
-        nowEnded = data.reply.ended;
-        nextQuick = data.reply.quickReplies;
-      } else {
-        const local = getAsadPremiumReply({
-          userMessageNumber: nextCount,
-          userText: trimmed,
-          language: lang,
-          tier: progress.currentTier,
-        });
-        replyMsg = local.reply;
-        nowEnded = local.ended;
-        nextQuick = local.quickReplies;
-      }
-
-      setMessages((prev) => [...prev, replyMsg]);
-      setEnded(nowEnded);
-      setQuickReplies(nextQuick);
-
-      if (replyMsg.darijaArabic) {
-        void playDarijaTts({
-          textArabic: replyMsg.darijaArabic,
-          voiceId: 'ar-MA-JamalNeural',
-          slow: false,
-          clipKey: `asad_msg_${replyMsg.id}`,
-        });
-      }
-    } catch {
       const local = getAsadPremiumReply({
         userMessageNumber: nextCount,
         userText: trimmed,
         language: lang,
         tier: progress.currentTier,
       });
+
       setMessages((prev) => [...prev, local.reply]);
       setEnded(local.ended);
       setQuickReplies(local.quickReplies);
+
       if (local.reply.darijaArabic) {
         void playDarijaTts({
           textArabic: local.reply.darijaArabic,
-          voiceId: 'ar-MA-JamalNeural',
           slow: false,
           clipKey: `asad_msg_${local.reply.id}`,
         });

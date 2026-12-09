@@ -28,6 +28,7 @@ import {
   listSttAvailability,
 } from './server/adapters/stt/index.ts';
 import {
+  ensureNeuralClonerReady,
   estimateTtsCostUsd,
   getLastElevenLabsError,
   getLastGeminiTtsError,
@@ -924,6 +925,10 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Hder server listening on http://0.0.0.0:${PORT}`);
+    // Préchauffage non-bloquant du moteur neuronal OpenVoice v2 (clonage voix officielle Othmane)
+    void ensureNeuralClonerReady()
+      .then(() => console.log('[OpenVoice v2] Voix officielle Othmane prête en mémoire.'))
+      .catch((err) => console.warn('[OpenVoice v2] Préchauffage différé:', err instanceof Error ? err.message : err));
   });
 }
 

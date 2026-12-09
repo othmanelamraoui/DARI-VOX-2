@@ -13,9 +13,6 @@ import { SosDarijaView } from './components/SosDarijaView.tsx';
 import { ListeningSituationView } from './components/ListeningSituationView.tsx';
 import { MoroccoCultureView } from './components/MoroccoCultureView.tsx';
 import { PremiumAsadChatView } from './components/PremiumAsadChatView.tsx';
-import { LabGate } from './components/LabGate.tsx';
-import { LAB_STORAGE_KEY, LabPage } from './components/LabPage.tsx';
-import { AdminPage } from './components/AdminPage.tsx';
 import { PrivacyNotice } from './components/PrivacyNotice.tsx';
 import { getTranslations } from './shared/i18n.ts';
 import {
@@ -42,9 +39,7 @@ import {
   type LearningProgress,
   type LessonNode,
 } from './shared/learningPath.ts';
-import type { LabAuthStatus } from './shared/types.ts';
-
-type AppRoute = '/' | '/lab' | '/admin' | '/confidentialite';
+type AppRoute = '/' | '/confidentialite';
 
 const PROFILE_STORAGE_KEY = 'hder_learner_profile_v1';
 const PROGRESS_STORAGE_KEY = 'hder_learning_progress_v1';
@@ -53,8 +48,6 @@ const PREMIUM_STORAGE_KEY = 'hder_premium_demo_v1';
 const WELCOME_REVISION_DISMISSED_KEY = 'hder_welcome_revision_dismissed_v1';
 
 function normalizeRoute(pathname: string): AppRoute {
-  if (pathname.startsWith('/lab')) return '/lab';
-  if (pathname.startsWith('/admin')) return '/admin';
   if (pathname.startsWith('/confidentialite')) return '/confidentialite';
   return '/';
 }
@@ -153,14 +146,6 @@ export default function App() {
     customExercises?: ExerciseItem[];
   } | null>(null);
 
-  // Jetons Bearer strictement en mémoire React
-  const [labToken, setLabToken] = useState<string | null>(null);
-  const [labPasswordMode, setLabPasswordMode] = useState<LabAuthStatus['passwordMode']>('env');
-  const [checkingLabAuth, setCheckingLabAuth] = useState(true);
-
-  const [adminToken, setAdminToken] = useState<string | null>(null);
-  const [adminPasswordMode, setAdminPasswordMode] = useState<LabAuthStatus['passwordMode']>('env');
-
   function navigate(next: AppRoute) {
     if (window.location.pathname !== next) {
       window.history.pushState({}, '', next);
@@ -221,59 +206,8 @@ export default function App() {
     }
   }, [isPremium]);
 
-  // Auth /lab
-  useEffect(() => {
-    if (route !== '/lab') return;
-    let mounted = true;
-    async function checkLab() {
-      try {
-        const res = await fetch('/api/lab/auth/status', {
-          headers: labToken ? { Authorization: `Bearer ${labToken}` } : undefined,
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as LabAuthStatus;
-        if (!mounted) return;
-        setLabPasswordMode(data.passwordMode);
-        if (!data.authenticated && labToken) setLabToken(null);
-      } catch {
-        // Ignore
-      } finally {
-        if (mounted) setCheckingLabAuth(false);
-      }
-    }
-    void checkLab();
-    return () => {
-      mounted = false;
-    };
-  }, [route, labToken]);
-
-  // Auth /admin
-  useEffect(() => {
-    if (route !== '/admin') return;
-    let mounted = true;
-    async function checkAdmin() {
-      try {
-        const res = await fetch('/api/admin/auth/status', {
-          headers: adminToken ? { Authorization: `Bearer ${adminToken}` } : undefined,
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as LabAuthStatus;
-        if (!mounted) return;
-        setAdminPasswordMode(data.passwordMode);
-        if (!data.authenticated && adminToken) setAdminToken(null);
-      } catch {
-        // Ignore
-      }
-    }
-    void checkAdmin();
-    return () => {
-      mounted = false;
-    };
-  }, [route, adminToken]);
-
   function handleClearLocalData() {
     try {
-      localStorage.removeItem(LAB_STORAGE_KEY);
       localStorage.removeItem(PROFILE_STORAGE_KEY);
       localStorage.removeItem(PROGRESS_STORAGE_KEY);
       localStorage.removeItem(VOCAB_STORAGE_KEY);
@@ -406,55 +340,8 @@ export default function App() {
   if (route === '/confidentialite') {
     return (
       <PrivacyNotice
-        initialBetaCode=""
         onBack={() => navigate('/')}
         onClearLocalData={handleClearLocalData}
-      />
-    );
-  }
-
-  if (route === '/admin') {
-    return (
-      <AdminPage
-        token={adminToken}
-        passwordMode={adminPasswordMode}
-        onAuthenticated={(token) => {
-          setAdminToken(token);
-          setAdminPasswordMode((prev) => (prev === 'needs_setup' ? 'claimed' : prev));
-        }}
-        onLock={() => setAdminToken(null)}
-        onNavigateHome={() => navigate('/')}
-        onNavigateLab={() => navigate('/lab')}
-      />
-    );
-  }
-
-  if (route === '/lab') {
-    if (checkingLabAuth && !labToken) {
-      return (
-        <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center text-sm font-bold text-[#757068]">
-          Chargement du laboratoire…
-        </div>
-      );
-    }
-    if (!labToken) {
-      return (
-        <LabGate
-          passwordMode={labPasswordMode}
-          onAuthenticated={(token) => {
-            setLabToken(token);
-            setLabPasswordMode((prev) => (prev === 'needs_setup' ? 'claimed' : prev));
-          }}
-          onBackHome={() => navigate('/')}
-        />
-      );
-    }
-    return (
-      <LabPage
-        token={labToken}
-        onLock={() => setLabToken(null)}
-        onOpenPrivacy={() => navigate('/confidentialite')}
-        onNavigateHome={() => navigate('/')}
       />
     );
   }

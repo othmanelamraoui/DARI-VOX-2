@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { TtsResult } from '../../../src/shared/types.ts';
+import { getNeuralClonerStatus } from './neuralVoiceCloner.ts';
 
 export const OTHMANE_VOICE_DIR = path.resolve(
   process.cwd(),
@@ -314,15 +315,18 @@ export function getOthmaneVoiceStatus() {
   const apiKey = process.env.ELEVENLABS_API_KEY?.trim() || '';
   const persisted = apiKey ? readPersistedClone(apiKey) : null;
   const envVoiceId = process.env.ELEVENLABS_OTHMANE_VOICE_ID?.trim() || null;
-  const activeClonedVoiceId = envVoiceId || cachedClonedVoiceId || persisted || null;
+  const elevenLabsClonedVoiceId = envVoiceId || cachedClonedVoiceId || persisted || null;
+  const neuralClone = getNeuralClonerStatus();
 
   return {
     sampleFile: '/assets/audio/othmane/reference_voice.mp3',
     sampleReady: Boolean(getOthmaneReferenceAudioPath()),
     studioClipsCount: OTHMANE_STUDIO_CLIPS.length,
     studioPhrases: OTHMANE_STUDIO_CLIPS.map((c) => c.label),
-    clonedVoiceId: activeClonedVoiceId,
-    cloneActive: Boolean(activeClonedVoiceId),
-    lastCloneError,
+    clonedVoiceId: elevenLabsClonedVoiceId || (neuralClone.ready ? 'openvoice-v2-othmane-local' : null),
+    cloneActive: Boolean(neuralClone.ready || elevenLabsClonedVoiceId),
+    cloneEngine: neuralClone.ready ? neuralClone.engine : 'ElevenLabs',
+    neuralClone,
+    lastCloneError: neuralClone.ready ? neuralClone.lastError : lastCloneError,
   };
 }

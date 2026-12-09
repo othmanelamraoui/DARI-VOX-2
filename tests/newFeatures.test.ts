@@ -46,8 +46,8 @@ describe('Audio reliability & TTS validation', () => {
     const ar = prepareTextForLanguageTts('سلام!!! 🎉 لاباس عليك؟', 'ar-MA');
     assert.ok(!ar.includes('!'));
     assert.ok(!ar.includes('🎉'));
-    assert.ok(ar.includes('سلام'));
-    assert.ok(ar.includes('لاباسْ'));
+    assert.ok(ar.includes('سَلَامْ'));
+    assert.ok(ar.includes('لَابَاسْ'));
 
     const fr = prepareTextForLanguageTts('Bonjour !! 👋 Comment ça va ?', 'fr');
     assert.ok(!fr.includes('!'));

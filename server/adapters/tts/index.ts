@@ -19,6 +19,12 @@ import {
   matchOthmaneStudioClip,
   OTHMANE_STUDIO_CLIPS,
 } from './othmaneVoice.ts';
+import {
+  cloneSpeechToOthmaneVoice,
+  ensureNeuralClonerReady,
+  getCachedJamalVoiceprint,
+  getNeuralClonerStatus,
+} from './neuralVoiceCloner.ts';
 import type {
   MoroccanVoiceId,
   ProviderAvailability,
@@ -28,7 +34,9 @@ import type {
 } from '../../../src/shared/types.ts';
 
 export {
+  ensureNeuralClonerReady,
   ensureOthmaneClonedVoiceId,
+  getNeuralClonerStatus,
   getOthmaneReferenceAudioPath,
   getOthmaneVoiceStatus,
   matchOthmaneStudioClip,
@@ -112,7 +120,7 @@ const SAFE_REGION_RE = /^[a-z0-9-]{2,32}$/i;
 const SAFE_ELEVENLABS_VOICE_ID_RE = /^[A-Za-z0-9]{10,64}$/;
 const SAFE_ELEVENLABS_MODEL_RE = /^[a-z0-9_.-]{4,48}$/i;
 const MAX_TTS_CACHE_ENTRIES = 800;
-const DISK_CACHE_DIR = path.resolve(process.cwd(), '.cache', 'tts-v9-othmane-official');
+const DISK_CACHE_DIR = path.resolve(process.cwd(), '.cache', 'tts-v11-othmane-pure-darija');
 const MIN_VALID_AUDIO_BYTES = 400;
 
 const ttsCache = new Map<string, TtsResult>();
@@ -520,17 +528,17 @@ export const elevenLabsTtsAdapter: TtsAdapter = {
 };
 
 // ============================================================================
-// 00. Voix officielle d'Othmane (clips studio réels + clonage ElevenLabs auto)
+// 00. Voix officielle d'Othmane (clips studio réels + clonage neuronal local OpenVoice v2)
 // ============================================================================
 export const othmaneOfficialTtsAdapter: TtsAdapter = {
   id: 'othmane',
-  label: 'Othmane · Voix officielle Darivox',
-  modelOrLocale: 'studio-clips (12 phrases) + ElevenLabs Voice Clone (ar-MA)',
+  label: 'Othmane · Voix officielle clonée (OpenVoice v2)',
+  modelOrLocale: 'studio-clips (12 phrases) + OpenVoice v2 ONNX neural clone (ar-MA)',
   isConfigured() {
     return Boolean(getOthmaneReferenceAudioPath());
   },
   async synthesize({ textArabic, voiceId, slow = false, language = 'ar-MA' }) {
-    // 1) Pour les mots/phrases présents dans son enregistrement studio, lecture 100% directe de sa vraie voix
+    // 1) Pour les 12 mots/phrases de son enregistrement studio, lecture 100% directe de sa vraie voix
     if (language === 'ar-MA' && !isFemaleVoiceId(voiceId)) {
       const studioHit = matchOthmaneStudioClip(textArabic, slow);
       if (studioHit) {
@@ -538,71 +546,92 @@ export const othmaneOfficialTtsAdapter: TtsAdapter = {
       }
     }
 
-    // 2) Pour tout le reste du dictionnaire, synthèse avec sa voix clonée automatiquement via ElevenLabs
-    const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
-    if (!apiKey || Date.now() < elevenLabsCooldownUntilMs) {
-      throw new Error('Clonage vocal ElevenLabs en attente d’une clé ELEVENLABS_API_KEY valide.');
+    const referenceAudioPath = getOthmaneReferenceAudioPath();
+    if (!referenceAudioPath) {
+      throw new Error('Fichier audio de référence Othmane introuvable.');
     }
 
-    const clonedVoiceId = await ensureOthmaneClonedVoiceId();
-    if (!clonedVoiceId) {
-      throw new Error('Clonage vocal Othmane indisponible (vérifie ELEVENLABS_API_KEY).');
-    }
-
-    const preparedText =
-      language === 'ar-MA'
-        ? prepareDarijaForElevenLabs(textArabic)
-        : prepareTextForLanguageTts(textArabic, language);
-    if (!preparedText) {
+    const normalized = prepareTextForLanguageTts(textArabic, language);
+    if (!normalized) {
       throw new Error('Texte vide après normalisation.');
     }
 
     const start = performance.now();
-    const models: readonly string[] = ['eleven_multilingual_v2', 'eleven_flash_v2_5'];
-    let lastErr: unknown = null;
-    for (const modelId of models) {
+
+    // 2) Optionnel : si ELEVENLABS_OTHMANE_VOICE_ID est explicitement configuré avec une clé valide, on l'autorise
+    const explicitEnvVoiceId = process.env.ELEVENLABS_OTHMANE_VOICE_ID?.trim();
+    const elevenApiKey = process.env.ELEVENLABS_API_KEY?.trim();
+    if (
+      explicitEnvVoiceId &&
+      elevenApiKey &&
+      Date.now() >= elevenLabsCooldownUntilMs &&
+      SAFE_ELEVENLABS_VOICE_ID_RE.test(explicitEnvVoiceId)
+    ) {
       try {
+        const preparedEleven =
+          language === 'ar-MA' ? prepareDarijaForElevenLabs(textArabic) : normalized;
         const buf = await callElevenLabsModel({
-          apiKey,
-          officialVoiceId: clonedVoiceId,
-          modelId,
-          text: preparedText,
+          apiKey: elevenApiKey,
+          officialVoiceId: explicitEnvVoiceId,
+          modelId: 'eleven_multilingual_v2',
+          text: preparedEleven,
           language,
           slow,
         });
-        lastElevenLabsError = null;
         return {
           providerId: 'othmane',
-          providerLabel: 'Othmane · Voix officielle clonée (Darija)',
-          model: `${modelId} · ${clonedVoiceId}`,
+          providerLabel: 'Othmane · Voix officielle clonée (ElevenLabs)',
+          model: `eleven_multilingual_v2 · ${explicitEnvVoiceId}`,
           voiceId: 'othmane-official',
           voiceLabel: 'Othmane · Voix officielle',
-          sentText: preparedText,
+          sentText: preparedEleven,
           audioBase64: buf.toString('base64'),
           mimeType: 'audio/mpeg',
           latencyMs: Math.round(performance.now() - start),
-          characterCount: preparedText.length,
-          estimatedCostUsd: estimateTtsCostUsd('othmane', preparedText.length),
+          characterCount: preparedEleven.length,
+          estimatedCostUsd: estimateTtsCostUsd('othmane', preparedEleven.length),
           isDemo: false,
           cached: false,
         };
-      } catch (err) {
-        lastErr = err;
-        const msg = err instanceof Error ? err.message : String(err);
-        lastElevenLabsError = `othmane/${modelId}: ${msg.slice(0, 200)}`;
-        if (
-          msg.includes('HTTP 401') ||
-          msg.includes('HTTP 402') ||
-          msg.includes('HTTP 429') ||
-          msg.includes('quota_exceeded')
-        ) {
-          elevenLabsCooldownUntilMs = Date.now() + 5 * 60 * 1000;
-          break;
-        }
+      } catch {
+        // Reprise immédiate sur notre clonage neuronal local OpenVoice v2
       }
     }
 
-    throw lastErr instanceof Error ? lastErr : new Error('Synthèse voix clonée Othmane indisponible.');
+    // 3) Clonage neuronal local 100% autonome (OpenVoice v2 ONNX) :
+    //    Base marocaine native (ar-MA-JamalNeural accordée au registre 128 Hz d'Othmane)
+    //    -> conversion de timbre neuronal vers l'empreinte vocale 256-dim d'Othmane.
+    const { voiceName } = resolveNeuralVoiceForLanguage(language, 'ar-MA-JamalNeural');
+    const pitchTune = language === 'ar-MA' ? '-4Hz' : '+0Hz';
+
+    let baseMp3: Buffer;
+    try {
+      baseMp3 = await synthesizeEdgeOnce(normalized, voiceName, slow, pitchTune);
+    } catch {
+      baseMp3 = await synthesizeEdgeOnce(normalized, voiceName, slow, pitchTune);
+    }
+
+    const cloned = await cloneSpeechToOthmaneVoice({
+      sourceAudioBuffer: baseMp3,
+      referenceAudioPath,
+      baseSpeakerEmbedding: language === 'ar-MA' ? getCachedJamalVoiceprint() : null,
+    });
+
+    return {
+      providerId: 'othmane',
+      providerLabel: 'Othmane · Voix officielle clonée (OpenVoice v2)',
+      model: `${cloned.modelName} · ${voiceName} -> othmane`,
+      voiceId: 'othmane-official',
+      voiceLabel: 'Othmane · Voix officielle',
+      sentText: normalized,
+      audioBase64: cloned.mp3Buffer.toString('base64'),
+      mimeType: 'audio/mpeg',
+      latencyMs: Math.round(performance.now() - start),
+      characterCount: normalized.length,
+      estimatedCostUsd: 0,
+      isDemo: false,
+      cached: false,
+    };
   },
 };
 
@@ -686,7 +715,8 @@ export const azureTtsAdapter: TtsAdapter = {
 async function synthesizeEdgeOnce(
   normalized: string,
   voiceName: string,
-  slow: boolean
+  slow: boolean,
+  pitch = '+0Hz'
 ): Promise<Buffer> {
   const tts = new MsEdgeTTS();
   await withTimeout(
@@ -694,10 +724,10 @@ async function synthesizeEdgeOnce(
     5500,
     'Edge TTS handshake'
   );
-  // Prosodie native pure (sans distorsion de pitch ni accélération artificielle)
+  // Prosodie native pure (sans distorsion artificielle)
   const rate = slow ? '-18%' : '0%';
 
-  const { audioStream } = tts.toStream(normalized, { rate, pitch: '+0Hz' });
+  const { audioStream } = tts.toStream(normalized, { rate, pitch });
   const chunks: Buffer[] = [];
   await withTimeout(
     (async () => {
@@ -1063,14 +1093,15 @@ export async function synthesizeCachedMoroccanTts(
   const geminiReady = geminiTtsAdapter.isConfigured() && hasAnyAvailableGeminiTtsModel();
   const elevenLabsReady =
     elevenLabsTtsAdapter.isConfigured() && Date.now() >= elevenLabsCooldownUntilMs;
+  // Le clonage neuronal local OpenVoice v2 fonctionne sans aucune clé API externe !
   const othmaneCloneReady =
-    input.voiceId === 'othmane-official' && othmaneOfficialTtsAdapter.isConfigured() && elevenLabsReady;
+    input.voiceId === 'othmane-official' && othmaneOfficialTtsAdapter.isConfigured();
 
   const cacheNamespace = othmaneCloneReady
-    ? 'othmane-clone-v9'
+    ? 'othmane-darija-v11'
     : geminiReady
-      ? 'gemini-darija-v9'
-      : 'arma-darija-v9';
+      ? 'gemini-darija-v11'
+      : 'arma-darija-v11';
   const cacheKey = `${cacheNamespace}|${effectiveLang}|${input.voiceId}|${input.slow ? 'slow' : 'normal'}|${normalized}`;
   const cached = getCachedTts(cacheKey);
   if (cached) {
@@ -1147,7 +1178,10 @@ export function listTtsAvailability(): ProviderAvailability[] {
 }
 
 export function estimateTtsCostUsd(providerId: TtsProviderId, charCount: number): number {
-  if (providerId === 'othmane' || providerId === 'elevenlabs') {
+  if (providerId === 'othmane') {
+    return 0;
+  }
+  if (providerId === 'elevenlabs') {
     return Number(((charCount / 1_000_000) * 180).toFixed(6));
   }
   if (providerId === 'azure') return Number(((charCount / 1_000_000) * 15).toFixed(6));
