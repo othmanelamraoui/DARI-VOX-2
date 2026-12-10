@@ -12,6 +12,7 @@ import {
   useDarijaTtsState,
 } from '../lib/darijaTts.ts';
 import type { LearnerProfile, SpokenLanguage } from '../shared/learningPath.ts';
+import { playTapSound, playWordMasteredSound } from '../lib/soundEffects.ts';
 import { HderMascot } from './MoroccanMotifs.tsx';
 
 interface NewWordsViewProps {
@@ -114,6 +115,7 @@ export function NewWordsView({
   const [selectedDomain, setSelectedDomain] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [justMasteredId, setJustMasteredId] = useState<string | null>(null);
   const tts = useDarijaTtsState();
 
   useEffect(() => {
@@ -260,7 +262,10 @@ export function NewWordsView({
               <button
                 key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  playTapSound();
+                  setSelectedCategory(cat);
+                }}
                 className={`min-h-[38px] px-3.5 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-[#009966] text-white'
@@ -298,12 +303,13 @@ export function NewWordsView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {visibleWords.map((word) => {
               const mastered = masteredSet.has(word.id);
+              const isJustMastered = justMasteredId === word.id;
               return (
                 <article
                   key={word.id}
                   className={`duo-card p-5 flex flex-col justify-between gap-4 transition-colors ${
                     mastered ? 'bg-[#F6FCF9] dark:bg-[#0D2E22]/50 border-[#B7E6D3] dark:border-[#1E6B4F]' : ''
-                  }`}
+                  } ${isJustMastered ? 'darivox-match-pop' : ''}`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -411,7 +417,18 @@ export function NewWordsView({
 
                   <button
                     type="button"
-                    onClick={() => onToggleMastered(word.id)}
+                    onClick={() => {
+                      if (!mastered) {
+                        playWordMasteredSound();
+                        setJustMasteredId(word.id);
+                        window.setTimeout(() => {
+                          setJustMasteredId((curr) => (curr === word.id ? null : curr));
+                        }, 380);
+                      } else {
+                        playTapSound();
+                      }
+                      onToggleMastered(word.id);
+                    }}
                     className={`w-full min-h-[44px] duo-btn text-sm ${
                       mastered ? 'duo-btn-emerald' : 'duo-btn-outline'
                     }`}

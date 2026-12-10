@@ -134,7 +134,7 @@ async function tryStaticSamiLibraryClip(
   language: TtsLanguage,
   signal?: AbortSignal
 ): Promise<CachedAudioClip | null> {
-  if (language !== 'ar-MA' || voiceId !== 'fasihtts-sami') return null;
+  if (language !== 'ar-MA' || voiceId === 'othmane-official') return null;
   const key = normalizeSamiAudioKey(text);
   if (!key) return null;
   const manifest = await loadStaticSamiManifest();

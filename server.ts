@@ -58,8 +58,6 @@ import {
   generateOpeningTurn,
   generateReplyTurn,
 } from './server/services/conversationEngine.ts';
-import { translateSosToDarija } from './server/services/sosDarija.ts';
-import { generateAsadProReply } from './server/services/asadChat.ts';
 import { MAX_UTTERANCE_SECONDS } from './src/shared/labPhrases.ts';
 import {
   getSceneMeta,
@@ -160,30 +158,6 @@ const AppTtsSchema = z.object({
   language: z.enum(['ar-MA', 'fr', 'en', 'es', 'it', 'de', 'nl']).optional().default('ar-MA'),
 });
 
-const SosTranslateSchema = z.object({
-  text: z.string().trim().max(400).optional(),
-  audioBase64: z.string().min(60).max(5_000_000).optional(),
-  uiLanguage: z.enum(['fr', 'en', 'es', 'it', 'de', 'nl']).optional().default('fr'),
-  includeAudio: z.boolean().optional().default(true),
-});
-
-const AsadProChatSchema = z.object({
-  userText: z.string().trim().min(1).max(320),
-  userMessageNumber: z.number().int().min(1).max(5),
-  language: z.enum(['fr', 'en', 'es', 'it', 'de', 'nl']).optional().default('fr'),
-  tier: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]).optional().default(1),
-  history: z
-    .array(
-      z.object({
-        sender: z.enum(['user', 'asad']),
-        text: z.string().max(400),
-      })
-    )
-    .max(12)
-    .optional()
-    .default([]),
-});
-
 // ============================================================================
 // Helper TTS réel (Azure ar-MA -> Edge Neural ar-MA natif -> Gemini -> Google secours)
 // ============================================================================
@@ -195,7 +169,7 @@ async function synthesizeRealMoroccanDarija(
   language: TtsLanguage = 'ar-MA'
 ): Promise<TtsResult> {
   const isStaticHit =
-    language === 'ar-MA' && voiceId === 'fasihtts-sami' && hasStaticSamiAudio(textArabic);
+    language === 'ar-MA' && voiceId !== 'othmane-official' && hasStaticSamiAudio(textArabic);
   const provider = resolveBestRealTtsProvider();
   if (!isStaticHit) {
     const est = estimateTtsCostUsd(provider, textArabic.length);
@@ -279,80 +253,6 @@ app.post('/api/tts', async (req, res) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Impossible de générer la voix.';
     console.error('[App TTS error]', message);
-    res.status(502).json({ error: message });
-  }
-});
-
-app.post('/api/sos/translate', async (req, res) => {
-  const ip = req.ip || 'unknown';
-  if (!checkRateLimit(`sos_translate:${ip}`, 40, 60_000)) {
-    res.status(429).json({ error: 'Trop de requêtes SOS rapprochées. Patiente quelques secondes.' });
-    return;
-  }
-
-  const parsed = SosTranslateSchema.safeParse(req.body);
-  if (!parsed.success || (!parsed.data.text && !parsed.data.audioBase64)) {
-    res.status(400).json({ error: 'Écris une phrase ou enregistre ta voix pour traduire en darija.' });
-    return;
-  }
-
-  if (parsed.data.audioBase64) {
-    const wavBuffer = Buffer.from(parsed.data.audioBase64, 'base64');
-    const inspection = inspectWavBuffer(wavBuffer, 20);
-    if (!inspection.valid) {
-      res.status(400).json({ error: inspection.error || 'Enregistrement audio invalide.' });
-      return;
-    }
-  }
-
-  try {
-    const translation = await translateSosToDarija({
-      text: parsed.data.text,
-      audioBase64: parsed.data.audioBase64,
-      uiLanguage: parsed.data.uiLanguage,
-    });
-
-    let audio: TtsResult | null = null;
-    if (parsed.data.includeAudio && translation.darijaArabic) {
-      try {
-        audio = await synthesizeRealMoroccanDarija(
-          translation.darijaArabic,
-          'fasihtts-sami',
-          false,
-          'ar-MA'
-        );
-      } catch (ttsErr) {
-        console.warn('[SOS TTS warning]', ttsErr instanceof Error ? ttsErr.message : ttsErr);
-      }
-    }
-
-    res.json({ translation, audio });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Erreur lors de la traduction SOS.';
-    console.error('[SOS error]', message);
-    res.status(502).json({ error: message });
-  }
-});
-
-app.post('/api/asad/chat', async (req, res) => {
-  const ip = req.ip || 'unknown';
-  if (!checkRateLimit(`asad_pro:${ip}`, 60, 60_000)) {
-    res.status(429).json({ error: 'Patiente quelques secondes avant le message suivant.' });
-    return;
-  }
-
-  const parsed = AsadProChatSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: 'Message invalide pour Asad.' });
-    return;
-  }
-
-  try {
-    const reply = await generateAsadProReply(parsed.data);
-    res.json({ reply });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Asad ne peut pas répondre pour le moment.';
-    console.error('[Asad Pro error]', message);
     res.status(502).json({ error: message });
   }
 });

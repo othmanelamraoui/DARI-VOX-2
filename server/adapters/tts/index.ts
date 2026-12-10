@@ -1129,7 +1129,7 @@ export async function synthesizeCachedMoroccanTts(
   const language: TtsLanguage = input.language ?? 'ar-MA';
 
   // 0) Bibliothèque statique permanente de Sami (0 appel API, 0 crédit FasihTTS)
-  if (language === 'ar-MA' && input.voiceId === 'fasihtts-sami') {
+  if (language === 'ar-MA' && input.voiceId !== 'othmane-official') {
     const staticSami = lookupStaticSamiAudio(input.textArabic);
     if (staticSami) {
       return staticSami;

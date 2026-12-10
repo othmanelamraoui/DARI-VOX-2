@@ -20,6 +20,20 @@ import {
 } from '../shared/darijaSounds.ts';
 import type { LearnerProfile } from '../shared/learningPath.ts';
 import { playDarijaTts, stopDarijaTts, useDarijaTtsState } from '../lib/darijaTts.ts';
+import {
+  computeComboXpGain,
+  playComboSound,
+  playCorrectSound,
+  playTapSound,
+  playVictorySound,
+  playWordMasteredSound,
+  playWrongSound,
+} from '../lib/soundEffects.ts';
+import {
+  CelebrationConfetti,
+  ComboIndicator,
+  CorrectBurstOverlay,
+} from './FeedbackBurst.tsx';
 import { HderMascot } from './MoroccanMotifs.tsx';
 
 interface DarijaSoundsViewProps {
@@ -103,7 +117,14 @@ export function DarijaSoundsView({
   const [quizIdx, setQuizIdx] = useState(0);
   const [quizPicked, setQuizPicked] = useState<DarijaSoundId | null>(null);
   const [quizScore, setQuizScore] = useState(0);
+  const [quizCombo, setQuizCombo] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
+  const [burstState, setBurstState] = useState<{ seq: number; xp: number; combo: number }>({
+    seq: 0,
+    xp: 15,
+    combo: 1,
+  });
+  const [shakeSeq, setShakeSeq] = useState(0);
 
   function stopMic() {
     if (rafRef.current !== null) {
@@ -133,6 +154,11 @@ export function DarijaSoundsView({
     if (micCardId === soundId) {
       const peak = peakRef.current;
       stopMic();
+      if (peak >= 10) {
+        playWordMasteredSound();
+      } else {
+        playWrongSound();
+      }
       setMicFeedbackByCard((prev) => ({
         ...prev,
         [soundId]: peak >= 10 ? 'ok' : 'retry',
@@ -191,10 +217,13 @@ export function DarijaSoundsView({
 
   function startEarQuiz() {
     stopMic();
+    playTapSound();
     setQuizActive(true);
     setQuizIdx(0);
     setQuizPicked(null);
     setQuizScore(0);
+    setQuizCombo(0);
+    setShakeSeq(0);
     setQuizDone(false);
     const first = quizRounds[0];
     if (first) {
@@ -212,16 +241,31 @@ export function DarijaSoundsView({
     const isRight = choiceId === round.soundId;
     setQuizPicked(choiceId);
     if (isRight) {
+      const nextCombo = quizCombo + 1;
+      const xpGain = computeComboXpGain(15, nextCombo);
       setQuizScore((s) => s + 1);
+      setQuizCombo(nextCombo);
+      setBurstState((prev) => ({ seq: prev.seq + 1, xp: xpGain, combo: nextCombo }));
+      if (nextCombo >= 3) {
+        playComboSound(nextCombo);
+      } else {
+        playCorrectSound(nextCombo);
+      }
+    } else {
+      setQuizCombo(0);
+      setShakeSeq((s) => s + 1);
+      playWrongSound();
     }
   }
 
   function handleNextQuizRound() {
     if (quizIdx + 1 >= quizRounds.length) {
+      playVictorySound();
       setQuizDone(true);
       onQuizCompleted?.(quizScore, quizRounds.length);
       return;
     }
+    playTapSound();
     const nextIdx = quizIdx + 1;
     setQuizIdx(nextIdx);
     setQuizPicked(null);
@@ -239,6 +283,13 @@ export function DarijaSoundsView({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
+      <CorrectBurstOverlay
+        burstKey={burstState.seq}
+        xpGained={burstState.xp}
+        combo={burstState.combo}
+        lang={lang}
+      />
+      <CelebrationConfetti active={quizDone} />
       {onBack && (
         <button
           type="button"
@@ -396,11 +447,21 @@ export function DarijaSoundsView({
           </div>
         ) : (
           currentRound && (
-            <div className="space-y-4">
+            <div
+              key={`ear_${quizIdx}_${shakeSeq}`}
+              className={`space-y-4 ${
+                shakeSeq > 0 && quizPicked && quizPicked !== currentRound.soundId
+                  ? 'darivox-shake'
+                  : ''
+              }`}
+            >
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-xs font-bold text-[#006E49] dark:text-[#4AE0A8] tabular-nums">
-                  {quizIdx + 1} / {quizRounds.length}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs font-bold text-[#006E49] dark:text-[#4AE0A8] tabular-nums">
+                    {quizIdx + 1} / {quizRounds.length}
+                  </span>
+                  <ComboIndicator combo={quizCombo} lang={lang} />
+                </div>
                 <div className="flex-1 max-w-[200px] duo-progress-track">
                   <div
                     className="duo-progress-fill"
@@ -470,7 +531,9 @@ export function DarijaSoundsView({
                       type="button"
                       disabled={quizPicked !== null}
                       onClick={() => handlePickQuizSound(optId)}
-                      className={`min-h-[64px] p-3 flex items-center justify-center gap-2 font-display text-xl font-bold ${style}`}
+                      className={`min-h-[64px] p-3 flex items-center justify-center gap-2 font-display text-xl font-bold ${style} ${
+                        isCorrect && quizPicked === optId ? 'darivox-match-pop' : ''
+                      }`}
                     >
                       <span>{opt.symbol}</span>
                       <span dir="rtl" className="font-arabic text-xl opacity-80">
@@ -483,7 +546,7 @@ export function DarijaSoundsView({
               </div>
 
               {quizPicked && (
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#EAE1D3] dark:border-[#2B3849]">
+                <div className="darivox-pop-in flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#EAE1D3] dark:border-[#2B3849]">
                   <div className="text-sm font-bold text-[#2B2926] dark:text-[#F3F1EC]">
                     {quizPicked === currentRound.soundId ? (
                       <span className="text-[#006E49] dark:text-[#4AE0A8]">{ui.quizCorrect}</span>

@@ -30,70 +30,25 @@ import {
 } from '../lib/darijaTts.ts';
 import type { MoroccanVoiceId } from '../shared/types.ts';
 import type { LearnerProfile, SpokenLanguage } from '../shared/learningPath.ts';
+import {
+  computeComboXpGain,
+  playComboSound,
+  playCorrectSound,
+  playTapSound,
+  playVictorySound,
+  playWrongSound,
+} from '../lib/soundEffects.ts';
+import {
+  CelebrationConfetti,
+  ComboIndicator,
+  CorrectBurstOverlay,
+} from './FeedbackBurst.tsx';
 import { HderMascot } from './MoroccanMotifs.tsx';
 
-const FEMALE_SPEAKER_KEYS = [
-  'nadia',
-  'salma',
-  'maman',
-  'lina',
-  'pâtissière',
-  'sara',
-  'inès',
-  'amina',
-  'hajar',
-  'sonia',
-  'claire',
-  'grand-mère',
-  'belle-mère',
-  'kenza',
-  'yasmine',
-  'khadija',
-  'amie',
-  'nora',
-  'pharmacienne',
-  'meryem',
-  'secrétaire',
-  'siham',
-  'gérante',
-  'zineb',
-  'ilham',
-  'houda',
-  'malika',
-  'rania',
-  'imane',
-  'chaimae',
-  'dounia',
-  'manal',
-];
-
-function voiceForDialogueSpeaker(speaker: string, lineIndex: number): MoroccanVoiceId {
-  const s = speaker.toLowerCase();
-  if (FEMALE_SPEAKER_KEYS.some((k) => s.includes(k))) {
-    return 'ar-MA-MounaNeural';
-  }
-  if (
-    s.includes('chauffeur') ||
-    s.includes('serveur') ||
-    s.includes('amine') ||
-    s.includes('boulanger') ||
-    s.includes('pêcheur') ||
-    s.includes('épicier') ||
-    s.includes('marchand') ||
-    s.includes('artisan') ||
-    s.includes('tailleur') ||
-    s.includes('mécanicien') ||
-    s.includes('papa') ||
-    s.includes('voisin') ||
-    s.includes('coiffeur') ||
-    s.includes('plombier') ||
-    s.includes('gardien') ||
-    s.includes('grand-père') ||
-    s.includes('coach')
-  ) {
-    return 'ar-MA-JamalNeural';
-  }
-  return lineIndex % 2 === 0 ? 'ar-MA-JamalNeural' : 'ar-MA-MounaNeural';
+function voiceForDialogueSpeaker(_speaker: string, _lineIndex: number): MoroccanVoiceId {
+  // Toutes les 221 répliques des 55 situations sont pré-enregistrées avec la voix Sami
+  // dans les packs statiques (0 appel API, 0 crédit consommé).
+  return 'fasihtts-sami';
 }
 
 const FILTER_UI: Record<
@@ -191,6 +146,13 @@ export function ListeningSituationView({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
   const [score, setScore] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [burstState, setBurstState] = useState<{ seq: number; xp: number; combo: number }>({
+    seq: 0,
+    xp: 20,
+    combo: 1,
+  });
+  const [shakeSeq, setShakeSeq] = useState(0);
 
   const tts = useDarijaTtsState();
   const cancelledRef = useRef(false);
@@ -276,6 +238,7 @@ export function ListeningSituationView({
 
   function openSituation(sit: ListeningSituation) {
     stopPlayback();
+    playTapSound();
     setActiveSituation(sit);
     setPhase('listen');
     setShowScript(false);
@@ -283,6 +246,8 @@ export function ListeningSituationView({
     setSelectedOption(null);
     setAnswered(false);
     setScore(0);
+    setCombo(0);
+    setShakeSeq(0);
     // Précharge la première réplique pour démarrer sans attente
     const first = sit.dialogue[0];
     if (first) {
@@ -301,7 +266,20 @@ export function ListeningSituationView({
     const q = activeSituation.questions[questionIdx];
     const isRight = selectedOption === q.correctIndex;
     if (isRight) {
+      const nextCombo = combo + 1;
+      const xpGain = computeComboXpGain(20, nextCombo);
       setScore((s) => s + 1);
+      setCombo(nextCombo);
+      setBurstState((prev) => ({ seq: prev.seq + 1, xp: xpGain, combo: nextCombo }));
+      if (nextCombo >= 3) {
+        playComboSound(nextCombo);
+      } else {
+        playCorrectSound(nextCombo);
+      }
+    } else {
+      setCombo(0);
+      setShakeSeq((s) => s + 1);
+      playWrongSound();
     }
     setAnswered(true);
   }
@@ -309,10 +287,12 @@ export function ListeningSituationView({
   function handleNextQuestion() {
     if (!activeSituation) return;
     if (questionIdx + 1 >= activeSituation.questions.length) {
+      playVictorySound();
       setPhase('done');
       onSessionCompleted(score, activeSituation.questions.length);
       return;
     }
+    playTapSound();
     setQuestionIdx((i) => i + 1);
     setSelectedOption(null);
     setAnswered(false);
@@ -461,12 +441,15 @@ export function ListeningSituationView({
     const total = activeSituation.questions.length;
     return (
       <div className="max-w-xl mx-auto py-6 text-center space-y-6">
-        <HderMascot
-          mood={score >= 3 ? 'celebrate' : 'encourage'}
-          className="w-40 h-40 mx-auto"
-          alt="Asad"
-        />
-        <div className="space-y-2">
+        <CelebrationConfetti active />
+        <div className="darivox-pop-in">
+          <HderMascot
+            mood={score >= 3 ? 'celebrate' : 'encourage'}
+            className="w-40 h-40 mx-auto"
+            alt="Asad"
+          />
+        </div>
+        <div className="space-y-2 darivox-pop-in">
           <h1 className="font-display text-3xl font-bold text-[#2B2926] dark:text-[#F3F1EC]">
             {t.situations.sessionCompleteTitle}
           </h1>
@@ -503,6 +486,12 @@ export function ListeningSituationView({
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
+      <CorrectBurstOverlay
+        burstKey={burstState.seq}
+        xpGained={burstState.xp}
+        combo={burstState.combo}
+        lang={lang}
+      />
       {/* En-tête de la scène */}
       <div className={`rounded-3xl p-5 sm:p-6 moroccan-zellige-bg ${ACCENT_BG[activeSituation.accent]}`}>
         <div className="flex items-center justify-between gap-2 text-xs font-bold opacity-90">
@@ -653,11 +642,21 @@ export function ListeningSituationView({
 
       {/* Bloc des 4 questions de compréhension */}
       {phase === 'quiz' && currentQ && (
-        <section className="duo-card p-5 sm:p-6 space-y-5">
+        <section
+          key={`sitq_${questionIdx}_${shakeSeq}`}
+          className={`duo-card p-5 sm:p-6 space-y-5 ${
+            shakeSeq > 0 && answered && selectedOption !== currentQ.correctIndex
+              ? 'darivox-shake'
+              : ''
+          }`}
+        >
           <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs font-bold tabular-nums text-[#006E49] dark:text-[#4AE0A8]">
-              {t.situations.questionProgress(questionIdx + 1, activeSituation.questions.length)}
-            </span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold tabular-nums text-[#006E49] dark:text-[#4AE0A8]">
+                {t.situations.questionProgress(questionIdx + 1, activeSituation.questions.length)}
+              </span>
+              <ComboIndicator combo={combo} lang={lang} />
+            </div>
             <div className="flex-1 max-w-[180px] duo-progress-track">
               <div
                 className="duo-progress-fill"
@@ -692,8 +691,13 @@ export function ListeningSituationView({
                   key={optText}
                   type="button"
                   disabled={answered}
-                  onClick={() => setSelectedOption(idx)}
-                  className={`w-full min-h-[56px] px-4 py-3 text-left font-bold text-sm sm:text-base flex items-center justify-between gap-3 ${style}`}
+                  onClick={() => {
+                    playTapSound();
+                    setSelectedOption(idx);
+                  }}
+                  className={`w-full min-h-[56px] px-4 py-3 text-left font-bold text-sm sm:text-base flex items-center justify-between gap-3 ${style} ${
+                    isCorrectOpt && selected ? 'darivox-match-pop' : ''
+                  }`}
                 >
                   <span>{optText}</span>
                   {isCorrectOpt && <Check className="w-5 h-5 text-[#009966] dark:text-[#4AE0A8] shrink-0" />}
@@ -703,7 +707,7 @@ export function ListeningSituationView({
           </div>
 
           {answered && (
-            <p className="text-sm text-[#4F4B45] dark:text-[#C8D1DC] bg-[#FAF6EE] dark:bg-[#1E2A38] border-2 border-[#EAE1D3] dark:border-[#2B3849] rounded-2xl px-4 py-3">
+            <p className="darivox-pop-in text-sm text-[#4F4B45] dark:text-[#C8D1DC] bg-[#FAF6EE] dark:bg-[#1E2A38] border-2 border-[#EAE1D3] dark:border-[#2B3849] rounded-2xl px-4 py-3">
               {currentQ.explanation[lang]}
             </p>
           )}

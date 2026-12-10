@@ -7,7 +7,6 @@ import {
   Lock,
   Play,
   RotateCcw,
-  Star,
   X,
 } from 'lucide-react';
 import { getTranslations } from '../shared/i18n.ts';
@@ -27,23 +26,20 @@ import {
   HderMascot,
   MoroccanBaboucheIcon,
   MoroccanPanoramaBanner,
-  MoroccanTeapotIcon,
   MoroccanUnitEmblem,
 } from './MoroccanMotifs.tsx';
-
-import { ASAD_REQUIRED_LEVELS } from './PremiumAsadChatView.tsx';
+import { MoroccanDirhamCoin } from './MoroccanRewardArt.tsx';
 
 interface LearningPathViewProps {
   profile: LearnerProfile;
   progress: LearningProgress;
-  isPremium: boolean;
   showWelcomeRevisionPrompt: boolean;
   onStartLesson: (lesson: LessonNode) => void;
   onLaunchWelcomeRevision: () => void;
   onOpenRevision: () => void;
+  onOpenProgress?: () => void;
   onDismissWelcomeRevision: () => void;
   onToggleNotifications: () => void;
-  onOpenAsadPro: () => void;
 }
 
 const WELCOME_REV_COPY: Record<
@@ -198,14 +194,13 @@ const ACT_TABS: Array<{
 export function LearningPathView({
   profile,
   progress,
-  isPremium,
   showWelcomeRevisionPrompt,
   onStartLesson,
   onLaunchWelcomeRevision,
   onOpenRevision,
+  onOpenProgress,
   onDismissWelcomeRevision,
   onToggleNotifications,
-  onOpenAsadPro,
 }: LearningPathViewProps) {
   const lang = profile.language;
   const t = getTranslations(lang);
@@ -259,8 +254,8 @@ export function LearningPathView({
             }
             subtitle={
               lang === 'en'
-                ? `${progress.completedLessonIds.length} / ${allLessons.length} lessons completed · ${progress.xp} XP`
-                : `${progress.completedLessonIds.length} / ${allLessons.length} leçons terminées · ${progress.xp} ${t.path.pointsLabel}`
+                ? `${progress.completedLessonIds.length} / ${allLessons.length} stages completed · ${progress.xp} DH`
+                : `${progress.completedLessonIds.length} / ${allLessons.length} stages terminés · ${progress.xp} ${t.path.pointsLabel}`
             }
           />
 
@@ -340,9 +335,16 @@ export function LearningPathView({
                 >
                   {tierMeta.name}
                 </span>
-                <span className="font-mono text-xs font-bold tabular-nums text-[#6E6A63]">
-                  {progress.xp} {t.path.pointsLabel}
-                </span>
+                <button
+                  type="button"
+                  onClick={onOpenProgress}
+                  className="inline-flex items-center gap-1 font-display text-xs font-bold tabular-nums text-[#C28200] dark:text-[#F6C445] hover:underline cursor-pointer"
+                >
+                  <MoroccanDirhamCoin className="w-4 h-4 shrink-0" />
+                  <span>
+                    {progress.xp} {t.path.pointsLabel}
+                  </span>
+                </button>
               </div>
               <div className="duo-progress-track">
                 <div className="duo-progress-fill" style={{ width: `${dailyPct}%` }} />
@@ -354,62 +356,6 @@ export function LearningPathView({
                 </span>
               </div>
             </div>
-          </div>
-
-          {/* Carte déblocage Discussion avec Asad dès 3 niveaux terminés + théière marocaine */}
-          <div
-            className={`rounded-2xl border-2 p-4 flex flex-col sm:flex-row items-center justify-between gap-3.5 ${
-              progress.completedLessonIds.length >= ASAD_REQUIRED_LEVELS
-                ? 'bg-[#FFF6DF] dark:bg-[#33270D] border-[#F2A900]'
-                : 'bg-white dark:bg-[#18202A] border-[#EAE1D3] dark:border-[#2B3849]'
-            }`}
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <span
-                className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                  progress.completedLessonIds.length >= ASAD_REQUIRED_LEVELS
-                    ? 'bg-[#F2A900]/25 dark:bg-[#F2A900]/20'
-                    : 'bg-[#FAF6EE] dark:bg-[#1E2835]'
-                }`}
-              >
-                <MoroccanTeapotIcon className="w-10 h-10" />
-              </span>
-              <div className="min-w-0">
-                <div className="font-display text-sm sm:text-base font-bold text-[#2B2926] dark:text-[#F3F1EC]">
-                  {progress.completedLessonIds.length >= ASAD_REQUIRED_LEVELS
-                    ? lang === 'en'
-                      ? 'Asad Chat Unlocked (3+ levels)!'
-                      : 'Discussion avec Asad débloquée (3+ niveaux) !'
-                    : lang === 'en'
-                      ? `Pass ${ASAD_REQUIRED_LEVELS} levels to chat with Asad (${progress.completedLessonIds.length}/${ASAD_REQUIRED_LEVELS})`
-                      : `Passe ${ASAD_REQUIRED_LEVELS} niveaux pour discuter avec Asad (${progress.completedLessonIds.length}/${ASAD_REQUIRED_LEVELS})`}
-                </div>
-                <p className="text-xs text-[#6E6A63] dark:text-[#9BA8B8]">
-                  {progress.completedLessonIds.length >= ASAD_REQUIRED_LEVELS
-                    ? isPremium
-                      ? lang === 'en'
-                        ? 'You start the conversation — Asad is waiting!'
-                        : 'C’est toi qui lances la discussion — Asad t’attend !'
-                      : lang === 'en'
-                        ? 'Available for Darivox Pro subscribers.'
-                        : 'Disponible pour les abonnés Darivox Pro.'
-                    : lang === 'en'
-                      ? 'Once 3 levels are done, Pro subscribers can start a chat with Asad.'
-                      : 'Dès 3 niveaux réussis, les abonnés Pro peuvent lancer un échange avec Asad.'}
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={onOpenAsadPro}
-              className={`min-h-[42px] px-4 duo-btn text-xs sm:text-sm whitespace-nowrap shrink-0 ${
-                progress.completedLessonIds.length >= ASAD_REQUIRED_LEVELS
-                  ? 'duo-btn-saffron'
-                  : 'duo-btn-outline'
-              }`}
-            >
-              {t.nav.premium}
-            </button>
           </div>
 
           {/* Navigation rapide des 5 Actes (Niveaux 1 → 500 · 30 Unités · 90 Leçons) */}
@@ -670,16 +616,42 @@ export function LearningPathView({
             </div>
 
             <div className="flex items-center justify-between text-xs font-semibold text-[#6E6A63] dark:text-[#9BA8B8] pt-1">
-              <span className="inline-flex items-center gap-1 tabular-nums">
-                <Star className="w-3.5 h-3.5 text-[#F2A900] fill-current" />
-                {progress.xp} {t.path.pointsLabel}
-              </span>
+              <button
+                type="button"
+                onClick={onOpenProgress}
+                className="inline-flex items-center gap-1.5 font-display font-bold tabular-nums text-[#C28200] dark:text-[#F6C445] hover:underline cursor-pointer"
+              >
+                <MoroccanDirhamCoin className="w-4 h-4 shrink-0" />
+                <span>
+                  {progress.xp} {t.path.pointsLabel}
+                </span>
+              </button>
               <span className="tabular-nums">
                 {accuracy !== null
                   ? `${t.path.accuracyLabel} : ${accuracy}%`
                   : t.path.readyToStart}
               </span>
             </div>
+
+            {onOpenProgress && (
+              <button
+                type="button"
+                onClick={onOpenProgress}
+                className="w-full min-h-[38px] px-3 rounded-xl border border-[#E5DDD0] dark:border-[#2B3849] bg-[#FAF6EE] dark:bg-[#1B2430] hover:bg-[#F3ECE0] dark:hover:bg-[#222E3D] font-display text-xs font-bold text-[#006E49] dark:text-[#5CE0B2] transition-colors cursor-pointer"
+              >
+                {lang === 'en'
+                  ? 'View Dirhams gauge & rewards'
+                  : lang === 'es'
+                    ? 'Ver dírhams y recompensas'
+                    : lang === 'it'
+                      ? 'Vedi dirham e ricompense'
+                      : lang === 'de'
+                        ? 'Dirham-Anzeige & Belohnungen'
+                        : lang === 'nl'
+                          ? 'Bekijk dirhams & beloningen'
+                          : 'Jauge Dirhams & récompenses'}
+              </button>
+            )}
           </div>
 
           <div className="duo-card p-5 flex items-center justify-between gap-3">

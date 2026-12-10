@@ -30,12 +30,32 @@ import {
   type LearnerProfile,
   type LessonNode,
 } from '../shared/learningPath.ts';
+import {
+  computeComboXpGain,
+  playComboSound,
+  playCorrectSound,
+  playMatchPairSound,
+  playTapSound,
+  playVictorySound,
+  playWordMasteredSound,
+  playWrongSound,
+} from '../lib/soundEffects.ts';
+import {
+  CelebrationConfetti,
+  ComboIndicator,
+  CorrectBurstOverlay,
+  SfxToggleButton,
+} from './FeedbackBurst.tsx';
 import { HderMascot, ThemeSwitchButton, ZelligeBand } from './MoroccanMotifs.tsx';
+import { getNewlyUnlockedReward } from '../shared/dirhamsRewards.ts';
+import { MoroccanDirhamCoin, MoroccanRewardIllustration } from './MoroccanRewardArt.tsx';
 
 interface AdaptiveLessonPlayerProps {
   profile: LearnerProfile;
   lesson: LessonNode;
   initialTier: DifficultyTier;
+  /** IDs des stages déjà complétés, pour détecter les récompenses débloquées à la fin du stage */
+  completedLessonIds?: string[];
   /** Mode forcé depuis le menu Entraînement ('mix' | 'match' | 'speak' | 'build' | 'choice') */
   preferredMode?: ExerciseType | 'mix';
   /** Banque personnalisée optionnelle (ex. session de Révision jusqu'au niveau atteint) */
@@ -81,6 +101,7 @@ export function AdaptiveLessonPlayer({
   profile,
   lesson,
   initialTier,
+  completedLessonIds = [],
   preferredMode = 'mix',
   customExercises,
   onSaveLearnedWord,
@@ -115,6 +136,14 @@ export function AdaptiveLessonPlayer({
 
   const [lessonCorrect, setLessonCorrect] = useState(0);
   const [lessonWrong, setLessonWrong] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [bonusXp, setBonusXp] = useState(0);
+  const [burstState, setBurstState] = useState<{ seq: number; xp: number; combo: number }>({
+    seq: 0,
+    xp: 15,
+    combo: 1,
+  });
+  const [shakeSeq, setShakeSeq] = useState(0);
 
   // États de réponses selon la mécanique
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
@@ -125,6 +154,7 @@ export function AdaptiveLessonPlayer({
   const [selectedLeftId, setSelectedLeftId] = useState<string | null>(null);
   const [selectedRightId, setSelectedRightId] = useState<string | null>(null);
   const [matchedPairIds, setMatchedPairIds] = useState<string[]>([]);
+  const [justMatchedPairId, setJustMatchedPairId] = useState<string | null>(null);
   const [wrongPairFlash, setWrongPairFlash] = useState<{ left: string; right: string } | null>(null);
   const [matchMistakes, setMatchMistakes] = useState<number>(0);
 
@@ -229,9 +259,23 @@ export function AdaptiveLessonPlayer({
     stopMicCapture();
 
     if (isCorrect) {
+      const nextCombo = combo + 1;
+      const xpGain = computeComboXpGain(15, nextCombo);
       setLessonCorrect((c) => c + 1);
+      setCombo(nextCombo);
+      setBonusXp((b) => b + Math.max(0, xpGain - 15));
+      setBurstState((prev) => ({ seq: prev.seq + 1, xp: xpGain, combo: nextCombo }));
+
+      if (nextCombo === 3 || nextCombo === 5 || nextCombo === 8) {
+        playComboSound(nextCombo);
+      } else {
+        playCorrectSound(nextCombo);
+      }
     } else {
       setLessonWrong((w) => w + 1);
+      setCombo(0);
+      setShakeSeq((s) => s + 1);
+      playWrongSound();
     }
 
     setCheckedResult({ isCorrect, correctAnswer });
@@ -260,6 +304,10 @@ export function AdaptiveLessonPlayer({
     if (leftId === rightId) {
       const nextMatched = [...matchedPairIds, leftId];
       setMatchedPairIds(nextMatched);
+      setJustMatchedPairId(leftId);
+      window.setTimeout(() => {
+        setJustMatchedPairId((curr) => (curr === leftId ? null : curr));
+      }, 380);
       setSelectedLeftId(null);
       setSelectedRightId(null);
 
@@ -267,10 +315,13 @@ export function AdaptiveLessonPlayer({
       if (nextMatched.length >= totalPairs) {
         const cleanSuccess = matchMistakes <= 1;
         finalizeAnswer(cleanSuccess, currentExercise.translations[lang]);
+      } else {
+        playMatchPairSound(nextMatched.length);
       }
     } else {
       setMatchMistakes((m) => m + 1);
       setWrongPairFlash({ left: leftId, right: rightId });
+      playWrongSound();
       setTimeout(() => {
         setWrongPairFlash(null);
         setSelectedLeftId(null);
@@ -281,6 +332,7 @@ export function AdaptiveLessonPlayer({
 
   function handleTapLeft(pairId: string) {
     if (checkedResult || matchedPairIds.includes(pairId)) return;
+    playTapSound();
     setSelectedLeftId(pairId);
     if (selectedRightId) {
       evaluateMatchSelection(pairId, selectedRightId);
@@ -416,10 +468,12 @@ export function AdaptiveLessonPlayer({
     const nextIdx = exerciseIndex + 1;
 
     if (nextIdx >= totalExercises) {
+      playVictorySound();
       setFinished(true);
       return;
     }
 
+    playTapSound();
     const nextExercise = hasCustomDeck
       ? customExercises[nextIdx]
       : pickNextAdaptiveExercise({
@@ -439,6 +493,7 @@ export function AdaptiveLessonPlayer({
     setSelectedLeftId(null);
     setSelectedRightId(null);
     setMatchedPairIds([]);
+    setJustMatchedPairId(null);
     setWrongPairFlash(null);
     setMatchMistakes(0);
     setSpokenTranscript(null);
@@ -449,11 +504,13 @@ export function AdaptiveLessonPlayer({
   function handleAddWord(token: string, bankIdx: number) {
     if (checkedResult) return;
     if (builtWords.some((w) => w.bankIdx === bankIdx)) return;
+    playTapSound();
     setBuiltWords((prev) => [...prev, { token, bankIdx }]);
   }
 
   function handleRemoveWord(bankIdx: number) {
     if (checkedResult) return;
+    playTapSound();
     setBuiltWords((prev) => prev.filter((w) => w.bankIdx !== bankIdx));
   }
 
@@ -474,20 +531,42 @@ export function AdaptiveLessonPlayer({
     const totalAnswered = Math.max(1, lessonCorrect + lessonWrong);
     const accuracy = Math.round((lessonCorrect / totalAnswered) * 100);
     const minutesEarned = Math.max(3, Math.round(profile.dailyGoal / 2));
-    const xpEarned = lessonCorrect * 15 + (accuracy >= 80 ? 25 : 10);
+    const xpEarned = lessonCorrect * 15 + bonusXp + (accuracy >= 80 ? 25 : 10);
     const strongSession = accuracy >= 70;
+    const prevStagesCount = completedLessonIds.length;
+    const nextStagesCount =
+      isPathLesson && !completedLessonIds.includes(lesson.id)
+        ? prevStagesCount + 1
+        : prevStagesCount;
+    const unlockedReward = getNewlyUnlockedReward(prevStagesCount, nextStagesCount);
+
+    const unlockedHeading =
+      lang === 'en'
+        ? 'New Moroccan reward unlocked!'
+        : lang === 'es'
+          ? '¡Nueva recompensa marroquí desbloqueada!'
+          : lang === 'it'
+            ? 'Nuova ricompensa marocchina sbloccata!'
+            : lang === 'de'
+              ? 'Neue marokkanische Belohnung freigeschaltet!'
+              : lang === 'nl'
+                ? 'Nieuwe Marokkaanse beloning ontgrendeld!'
+                : 'Nouvelle récompense marocaine débloquée !';
 
     return (
       <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#0F141A] text-[#2B2926] dark:text-[#F3F1EC] flex flex-col">
+        <CelebrationConfetti active />
         <ZelligeBand />
         <main className="flex-1 max-w-xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col items-center justify-center text-center gap-6">
-          <HderMascot
-            mood={strongSession ? 'celebrate' : 'encourage'}
-            className="w-44 h-44"
-            alt="Asad"
-          />
+          <div className="darivox-pop-in">
+            <HderMascot
+              mood={strongSession ? 'celebrate' : 'encourage'}
+              className="w-44 h-44"
+              alt="Asad"
+            />
+          </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2 darivox-pop-in">
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#2B2926] dark:text-[#F3F1EC]">
               {strongSession ? t.lesson.finishGreat : t.lesson.finishGood}
             </h1>
@@ -496,7 +575,7 @@ export function AdaptiveLessonPlayer({
             </p>
           </div>
 
-          <div className="w-full grid grid-cols-3 gap-3">
+          <div className="w-full grid grid-cols-3 gap-3 darivox-pop-in">
             <div className="duo-card p-4">
               <div className="text-xs font-bold text-[#6E6A63] dark:text-[#9BA8B8]">{t.lesson.statAccuracy}</div>
               <div className="font-display text-2xl font-bold text-[#009966] dark:text-[#4AE0A8] tabular-nums mt-1">
@@ -511,11 +590,31 @@ export function AdaptiveLessonPlayer({
             </div>
             <div className="duo-card p-4">
               <div className="text-xs font-bold text-[#6E6A63] dark:text-[#9BA8B8]">{t.lesson.statPoints}</div>
-              <div className="font-display text-2xl font-bold text-[#C28200] dark:text-[#F2A900] tabular-nums mt-1">
-                +{xpEarned}
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#C28200] dark:text-[#F6C445] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
+                <MoroccanDirhamCoin className="w-5 h-5 shrink-0" />
+                <span>+{xpEarned} DH</span>
               </div>
             </div>
           </div>
+
+          {unlockedReward && (
+            <div className="w-full rounded-3xl border-2 border-[#F2A900] bg-[#FFF9EB] dark:bg-[#28200E] p-4 sm:p-5 flex items-center gap-4 text-left darivox-pop-in">
+              <div className="w-20 h-20 rounded-2xl bg-white dark:bg-[#1A160C] border-2 border-[#F2A900]/50 flex items-center justify-center shrink-0">
+                <MoroccanRewardIllustration artId={unlockedReward.artId} className="w-16 h-16" />
+              </div>
+              <div className="flex-1 min-w-0 space-y-1">
+                <div className="text-xs font-bold uppercase tracking-wide text-[#B07400] dark:text-[#F6C445]">
+                  {unlockedHeading}
+                </div>
+                <div className="font-display text-lg font-bold text-[#2B2926] dark:text-[#F3F1EC]">
+                  {unlockedReward.title[lang]}
+                </div>
+                <p className="text-xs sm:text-sm text-[#4F4B45] dark:text-[#CBD5E1] leading-snug">
+                  {unlockedReward.funNote[lang]}
+                </p>
+              </div>
+            </div>
+          )}
 
           <div
             className="w-full rounded-2xl border-2 p-4 text-left space-y-1.5 bg-white dark:bg-[#161E29]"
@@ -559,6 +658,12 @@ export function AdaptiveLessonPlayer({
   // ==================== ÉCRAN D'EXERCICE INTERACTIF ====================
   return (
     <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#0F141A] text-[#2B2926] dark:text-[#F3F1EC] flex flex-col">
+      <CorrectBurstOverlay
+        burstKey={burstState.seq}
+        xpGained={burstState.xp}
+        combo={burstState.combo}
+        lang={lang}
+      />
       <ZelligeBand />
 
       <header className="sticky top-0 z-20 bg-[#FDFBF7]/95 dark:bg-[#161E29]/95 backdrop-blur-md border-b-2 border-[#EAE1D3] dark:border-[#2B3849]">
@@ -591,11 +696,17 @@ export function AdaptiveLessonPlayer({
           >
             {t.lesson.levelShort(currentTier)}
           </span>
+          <SfxToggleButton lang={lang} compact />
           <ThemeSwitchButton lang={lang} compact />
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-36 space-y-5">
+      <main
+        key={`ex_${exerciseIndex}_${shakeSeq}`}
+        className={`flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-36 space-y-5 ${
+          shakeSeq > 0 && checkedResult && !checkedResult.isCorrect ? 'darivox-shake' : ''
+        }`}
+      >
         {tts.error && (
           <div
             role="alert"
@@ -618,9 +729,12 @@ export function AdaptiveLessonPlayer({
           <span>
             {lesson.title[lang]} · {tierInfo.shortName}
           </span>
-          <span className="font-mono tabular-nums">
-            {t.lesson.exerciseCounter(exerciseIndex + 1, totalExercises)}
-          </span>
+          <div className="flex items-center gap-3">
+            <ComboIndicator combo={combo} lang={lang} />
+            <span className="font-mono tabular-nums">
+              {t.lesson.exerciseCounter(exerciseIndex + 1, totalExercises)}
+            </span>
+          </div>
         </div>
 
         {/* ==================== 1. PUZZLE D'ASSOCIATION (GAUCHE ↔ DROITE) ==================== */}
@@ -645,6 +759,7 @@ export function AdaptiveLessonPlayer({
                 </div>
                 {matchLeftColumn.map((pair) => {
                   const isMatched = matchedPairIds.includes(pair.id);
+                  const isJustMatched = justMatchedPairId === pair.id;
                   const isSelected = selectedLeftId === pair.id;
                   const isWrong = wrongPairFlash?.left === pair.id;
 
@@ -656,9 +771,9 @@ export function AdaptiveLessonPlayer({
                       onClick={() => handleTapLeft(pair.id)}
                       className={`w-full min-h-[68px] px-3.5 py-3 text-left text-sm sm:text-base font-bold transition-all ${
                         isMatched
-                          ? 'rounded-2xl border-2 border-[#B7E6D3] dark:border-[#1E6B4F] bg-[#EBF8F2] dark:bg-[#0D2E22] text-[#006E49] dark:text-[#4AE0A8] opacity-65 cursor-default'
+                          ? `rounded-2xl border-2 border-[#B7E6D3] dark:border-[#1E6B4F] bg-[#EBF8F2] dark:bg-[#0D2E22] text-[#006E49] dark:text-[#4AE0A8] opacity-70 cursor-default ${isJustMatched ? 'darivox-match-pop' : ''}`
                           : isWrong
-                            ? 'rounded-2xl border-2 border-[#E05A33] border-b-4 bg-[#FDF0EB] dark:bg-[#361A12] text-[#B03D1C] dark:text-[#FF8D6B]'
+                            ? 'rounded-2xl border-2 border-[#E05A33] border-b-4 bg-[#FDF0EB] dark:bg-[#361A12] text-[#B03D1C] dark:text-[#FF8D6B] darivox-shake'
                             : isSelected
                               ? 'duo-tile duo-tile-selected'
                               : 'duo-tile'
@@ -680,6 +795,7 @@ export function AdaptiveLessonPlayer({
                 </div>
                 {matchRightColumn.map((pair) => {
                   const isMatched = matchedPairIds.includes(pair.id);
+                  const isJustMatched = justMatchedPairId === pair.id;
                   const isSelected = selectedRightId === pair.id;
                   const isWrong = wrongPairFlash?.right === pair.id;
 
@@ -691,9 +807,9 @@ export function AdaptiveLessonPlayer({
                       onClick={() => handleTapRight(pair.id, pair.darijaArabic, pair.darijaLatin)}
                       className={`w-full min-h-[68px] px-3.5 py-3 text-left font-display text-sm sm:text-base font-bold transition-all ${
                         isMatched
-                          ? 'rounded-2xl border-2 border-[#B7E6D3] dark:border-[#1E6B4F] bg-[#EBF8F2] dark:bg-[#0D2E22] text-[#006E49] dark:text-[#4AE0A8] opacity-65 cursor-default'
+                          ? `rounded-2xl border-2 border-[#B7E6D3] dark:border-[#1E6B4F] bg-[#EBF8F2] dark:bg-[#0D2E22] text-[#006E49] dark:text-[#4AE0A8] opacity-70 cursor-default ${isJustMatched ? 'darivox-match-pop' : ''}`
                           : isWrong
-                            ? 'rounded-2xl border-2 border-[#E05A33] border-b-4 bg-[#FDF0EB] dark:bg-[#361A12] text-[#B03D1C] dark:text-[#FF8D6B]'
+                            ? 'rounded-2xl border-2 border-[#E05A33] border-b-4 bg-[#FDF0EB] dark:bg-[#361A12] text-[#B03D1C] dark:text-[#FF8D6B] darivox-shake'
                             : isSelected
                               ? 'duo-tile duo-tile-selected'
                               : 'duo-tile'
@@ -915,16 +1031,21 @@ export function AdaptiveLessonPlayer({
                 }
 
                 return (
-                  <button
-                    key={option}
-                    type="button"
-                    disabled={checkedResult !== null}
-                    onClick={() => setSelectedChoice(option)}
-                    className={`w-full min-h-[60px] px-5 py-3.5 text-left font-bold text-base flex items-center justify-between gap-3 ${tileStyle}`}
-                  >
-                    <span>{option}</span>
-                    {isRightOption && <Check className="w-5 h-5 text-[#009966] dark:text-[#4AE0A8] shrink-0" />}
-                  </button>
+                    <button
+                      key={option}
+                      type="button"
+                      disabled={checkedResult !== null}
+                      onClick={() => {
+                        playTapSound();
+                        setSelectedChoice(option);
+                      }}
+                      className={`w-full min-h-[60px] px-5 py-3.5 text-left font-bold text-base flex items-center justify-between gap-3 ${tileStyle} ${
+                        isRightOption && checkedResult.isCorrect ? 'darivox-match-pop' : ''
+                      }`}
+                    >
+                      <span>{option}</span>
+                      {isRightOption && <Check className="w-5 h-5 text-[#009966] dark:text-[#4AE0A8] shrink-0" />}
+                    </button>
                 );
               })}
             </div>
@@ -1073,8 +1194,13 @@ export function AdaptiveLessonPlayer({
                     key={option}
                     type="button"
                     disabled={checkedResult !== null}
-                    onClick={() => setSelectedChoice(option)}
-                    className={`w-full min-h-[60px] px-5 py-3.5 text-left font-display font-bold text-base flex items-center justify-between gap-3 ${tileStyle}`}
+                    onClick={() => {
+                      playTapSound();
+                      setSelectedChoice(option);
+                    }}
+                    className={`w-full min-h-[60px] px-5 py-3.5 text-left font-display font-bold text-base flex items-center justify-between gap-3 ${tileStyle} ${
+                      isRightOption && checkedResult.isCorrect ? 'darivox-match-pop' : ''
+                    }`}
                   >
                     <span>{option}</span>
                     {isRightOption && <Check className="w-5 h-5 text-[#009966] dark:text-[#4AE0A8] shrink-0" />}
@@ -1098,16 +1224,23 @@ export function AdaptiveLessonPlayer({
       >
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
           {checkedResult && (
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-3 darivox-pop-in">
               <div className="space-y-1 min-w-0">
                 <div
-                  className={`font-display text-lg font-bold ${
+                  className={`font-display text-lg font-bold flex items-center gap-2 ${
                     checkedResult.isCorrect ? 'text-[#006E49] dark:text-[#4AE0A8]' : 'text-[#B03D1C] dark:text-[#FF8D6B]'
                   }`}
                 >
-                  {checkedResult.isCorrect
-                    ? t.lesson.correctTitle
-                    : `${t.lesson.wrongPrefix} ${checkedResult.correctAnswer}`}
+                  {checkedResult.isCorrect ? (
+                    <Check className="w-5 h-5 stroke-[3] shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-5 h-5 shrink-0" />
+                  )}
+                  <span>
+                    {checkedResult.isCorrect
+                      ? t.lesson.correctTitle
+                      : `${t.lesson.wrongPrefix} ${checkedResult.correctAnswer}`}
+                  </span>
                 </div>
                 <p className="text-sm text-[#4F4B45] dark:text-[#C8D1DC] leading-snug">
                   {currentExercise.tip[lang]}
@@ -1117,6 +1250,7 @@ export function AdaptiveLessonPlayer({
                 <button
                   type="button"
                   onClick={() => {
+                    playWordMasteredSound();
                     onSaveLearnedWord({
                       darijaLatin: currentExercise.darijaLatin,
                       darijaArabic: currentExercise.darijaArabic,

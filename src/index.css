@@ -239,7 +239,183 @@
   right: 8px;
   height: 4px;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.32);
+  background-color: rgba(255, 255, 255, 0.34);
+}
+
+/* ==================== EFFETS VISUELS & MICRO-INTERACTIONS (GPU-ONLY) ==================== */
+
+@keyframes darivox-burst-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@keyframes darivox-burst-star {
+  0% {
+    transform: scale(0.2) rotate(-25deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.45) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+@keyframes darivox-spark-fly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--spark-dx, 0px), var(--spark-dy, -64px), 0) scale(1.05) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+@keyframes darivox-xp-float {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    transform: translate3d(0, -10px, 0) scale(1.1);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(0, -28px, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -48px, 0) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes darivox-confetti-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--confetti-drift, 24px), 102vh, 0) rotate(520deg);
+    opacity: 0;
+  }
+}
+
+@keyframes darivox-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  36% {
+    transform: translate3d(7px, 0, 0);
+  }
+  54% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  72% {
+    transform: translate3d(4px, 0, 0);
+  }
+  88% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes darivox-pop-in {
+  0% {
+    transform: scale(0.88) translate3d(0, 8px, 0);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.03) translate3d(0, -1px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes darivox-match-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes darivox-combo-pop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.4;
+  }
+  55% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.darivox-burst-ring {
+  animation: darivox-burst-ring 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.darivox-burst-star {
+  animation: darivox-burst-star 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.darivox-spark {
+  animation: darivox-spark-fly 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.darivox-xp-float {
+  animation: darivox-xp-float 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.darivox-confetti {
+  animation-name: darivox-confetti-fall;
+  animation-timing-function: cubic-bezier(0.2, 0.65, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+
+.darivox-shake {
+  animation: darivox-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.darivox-pop-in {
+  animation: darivox-pop-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.darivox-match-pop {
+  animation: darivox-match-pop 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.darivox-combo-pop {
+  animation: darivox-combo-pop 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pb-safe {

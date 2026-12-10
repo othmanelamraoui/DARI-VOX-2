@@ -2,12 +2,9 @@ import React from 'react';
 import {
   BookmarkCheck,
   BookOpen,
-  Clock,
   Compass,
-  Crown,
   Dumbbell,
   Headphones,
-  LifeBuoy,
   Map,
   Radio,
   RotateCcw,
@@ -16,7 +13,8 @@ import {
 import { getTranslations } from '../shared/i18n.ts';
 import type { LearnerProfile, LearningProgress, SpokenLanguage } from '../shared/learningPath.ts';
 import { getRevisionSnapshot } from '../shared/revisionEngine.ts';
-import { ASAD_REQUIRED_LEVELS } from './PremiumAsadChatView.tsx';
+import { playNavTickSound } from '../lib/soundEffects.ts';
+import { SfxToggleButton } from './FeedbackBurst.tsx';
 import {
   CountryFlag,
   HderBrand,
@@ -24,90 +22,83 @@ import {
   ThemeSwitchButton,
   ZelligeBand,
 } from './MoroccanMotifs.tsx';
+import { MoroccanDirhamCoin } from './MoroccanRewardArt.tsx';
 
 export type MainTab =
   | 'path'
+  | 'progress'
   | 'revision'
   | 'training'
   | 'words'
   | 'learned'
   | 'listen'
-  | 'sos'
   | 'situations'
-  | 'culture'
-  | 'premium';
+  | 'culture';
 
 const EXTRA_NAV: Record<
   SpokenLanguage,
   {
+    progress: string;
     revision: string;
     revisionShort: string;
     levelPrefix: string;
     learned: string;
     listen: string;
-    sos: string;
-    sosShort: string;
     wordsShort: string;
   }
 > = {
   fr: {
+    progress: 'Progression & DH',
     revision: 'Révision',
     revisionShort: 'Réviser',
     levelPrefix: 'Niv.',
     learned: 'Mots appris',
     listen: 'Mode Écoute',
-    sos: 'SOS Darija',
-    sosShort: 'SOS',
     wordsShort: 'Mots',
   },
   en: {
+    progress: 'Progress & DH',
     revision: 'Review',
     revisionShort: 'Review',
     levelPrefix: 'Lv.',
     learned: 'Learned Words',
     listen: 'Listen Mode',
-    sos: 'SOS Darija',
-    sosShort: 'SOS',
     wordsShort: 'Words',
   },
   es: {
+    progress: 'Progreso y DH',
     revision: 'Repaso',
     revisionShort: 'Repasar',
     levelPrefix: 'Nv.',
     learned: 'Aprendidas',
     listen: 'Modo Escucha',
-    sos: 'SOS Dariya',
-    sosShort: 'SOS',
     wordsShort: 'Palabras',
   },
   it: {
+    progress: 'Progressi e DH',
     revision: 'Ripasso',
     revisionShort: 'Ripassa',
     levelPrefix: 'Lv.',
     learned: 'Imparate',
     listen: 'Ascolto',
-    sos: 'SOS Darija',
-    sosShort: 'SOS',
     wordsShort: 'Parole',
   },
   de: {
+    progress: 'Fortschritt & DH',
     revision: 'Wiederholung',
     revisionShort: 'Üben',
     levelPrefix: 'Lv.',
     learned: 'Gelernt',
     listen: 'Hörmodus',
-    sos: 'SOS Darija',
-    sosShort: 'SOS',
     wordsShort: 'Wörter',
   },
   nl: {
+    progress: 'Voortgang & DH',
     revision: 'Herhaling',
     revisionShort: 'Herhaal',
     levelPrefix: 'Niv.',
     learned: 'Geleerd',
     listen: 'Luistermodus',
-    sos: 'SOS Darija',
-    sosShort: 'SOS',
     wordsShort: 'Woorden',
   },
 };
@@ -117,7 +108,6 @@ interface AppShellProps {
   onSelectTab: (tab: MainTab) => void;
   profile: LearnerProfile;
   progress: LearningProgress;
-  isPremium: boolean;
   learnedWordsCount: number;
   onEditProfile: () => void;
   children: React.ReactNode;
@@ -128,25 +118,34 @@ export function AppShell({
   onSelectTab,
   profile,
   progress,
-  isPremium,
   learnedWordsCount,
   onEditProfile,
   children,
 }: AppShellProps) {
   const t = getTranslations(profile.language);
   const extra = EXTRA_NAV[profile.language];
-  const levelsDone = progress.completedLessonIds.length;
-  const asadUnlockedByLevel = levelsDone >= ASAD_REQUIRED_LEVELS;
   const revisionSnapshot = getRevisionSnapshot(progress.completedLessonIds);
+
+  function handleNavSelect(tab: MainTab) {
+    if (tab !== activeTab) {
+      playNavTickSound();
+    }
+    onSelectTab(tab);
+  }
 
   const desktopNavItems: Array<{
     id: MainTab;
     label: string;
     icon: React.ReactNode;
-    accent?: 'saffron' | 'terracotta';
     badge?: string;
   }> = [
     { id: 'path', label: t.nav.path, icon: <Map className="w-5 h-5" /> },
+    {
+      id: 'progress',
+      label: extra.progress,
+      icon: <MoroccanDirhamCoin className="w-5 h-5 shrink-0" />,
+      badge: `${progress.xp} DH`,
+    },
     {
       id: 'revision',
       label: extra.revision,
@@ -164,25 +163,8 @@ export function AppShell({
       badge: learnedWordsCount > 0 ? String(learnedWordsCount) : undefined,
     },
     { id: 'listen', label: extra.listen, icon: <Radio className="w-5 h-5" /> },
-    {
-      id: 'sos',
-      label: extra.sos,
-      icon: <LifeBuoy className="w-5 h-5" />,
-      accent: 'terracotta',
-    },
     { id: 'situations', label: t.nav.situations, icon: <Headphones className="w-5 h-5" /> },
     { id: 'culture', label: t.nav.culture, icon: <Compass className="w-5 h-5" /> },
-    {
-      id: 'premium',
-      label: t.nav.premium,
-      icon: <Crown className="w-5 h-5" />,
-      accent: 'saffron',
-      badge: isPremium
-        ? asadUnlockedByLevel
-          ? 'PRO'
-          : `${levelsDone}/${ASAD_REQUIRED_LEVELS}`
-        : undefined,
-    },
   ];
 
   const isWordsHub = activeTab === 'words' || activeTab === 'learned' || activeTab === 'listen';
@@ -192,7 +174,6 @@ export function AppShell({
     label: string;
     icon: React.ReactNode;
     active: boolean;
-    accent?: 'saffron';
   }> = [
     { id: 'path', label: t.nav.path, icon: <Map className="w-5 h-5" />, active: activeTab === 'path' },
     {
@@ -219,28 +200,35 @@ export function AppShell({
       icon: <Compass className="w-5 h-5" />,
       active: activeTab === 'culture',
     },
-    {
-      id: 'premium',
-      label: t.nav.premium,
-      icon: <Crown className="w-5 h-5" />,
-      active: activeTab === 'premium',
-      accent: 'saffron',
-    },
   ];
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#0F141A] text-[#2B2926] dark:text-[#F3F1EC] flex flex-col transition-colors duration-200">
       <ZelligeBand />
 
-      {/* En-tête mobile compact (<lg) avec accès Révision, SOS Darija et switch Clair/Sombre */}
+      {/* En-tête mobile compact (<lg) avec accès Révision, effets sonores et switch Clair/Sombre */}
       <header className="lg:hidden sticky top-0 z-20 bg-[#FDFBF7]/95 dark:bg-[#0F141A]/95 backdrop-blur-md border-b-2 border-[#EAE1D3] dark:border-[#24303F]">
         <div className="px-3.5 h-14 flex items-center justify-between gap-2">
-          <HderBrand size="md" onClick={() => onSelectTab('path')} />
+          <HderBrand size="md" onClick={() => handleNavSelect('path')} />
 
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => onSelectTab('revision')}
+              onClick={() => handleNavSelect('progress')}
+              aria-label={extra.progress}
+              className={`min-h-[38px] px-2.5 rounded-xl font-display text-xs font-bold tabular-nums inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                activeTab === 'progress'
+                  ? 'bg-[#C28200] text-white'
+                  : 'bg-[#FFF6DC] dark:bg-[#2F250F] text-[#9A6700] dark:text-[#F6C445] border border-[#E5A000]/50 dark:border-[#8C6514] hover:bg-[#FDECB8] dark:hover:bg-[#3C2F13]'
+              }`}
+            >
+              <MoroccanDirhamCoin className="w-4 h-4 shrink-0" />
+              <span>{progress.xp} DH</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavSelect('revision')}
               className={`min-h-[38px] px-2.5 rounded-xl font-display text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 activeTab === 'revision'
                   ? 'bg-[#006E49] text-white'
@@ -248,27 +236,10 @@ export function AppShell({
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>{extra.revisionShort}</span>
+              <span className="hidden xs:inline">{extra.revisionShort}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => onSelectTab('sos')}
-              className={`min-h-[38px] px-2.5 rounded-xl font-display text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
-                activeTab === 'sos'
-                  ? 'bg-[#B03D1C] text-white'
-                  : 'bg-[#E05A33] text-white hover:bg-[#C94D28]'
-              }`}
-            >
-              <LifeBuoy className="w-3.5 h-3.5" />
-              <span>{extra.sosShort}</span>
-            </button>
-
-            <span className="hidden xs:inline-flex items-center gap-1 text-xs font-bold tabular-nums text-[#006E49] dark:text-[#5CE0B2] whitespace-nowrap">
-              <Clock className="w-3.5 h-3.5" />
-              {progress.minutesToday}/{profile.dailyGoal}m
-            </span>
-
+            <SfxToggleButton lang={profile.language} compact />
             <ThemeSwitchButton lang={profile.language} compact />
 
             <button
@@ -289,54 +260,36 @@ export function AppShell({
         <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r-2 border-[#EAE1D3] dark:border-[#24303F] bg-[#FDFBF7] dark:bg-[#121922] px-4 py-5 sticky top-3 h-[calc(100vh-12px)] justify-between overflow-y-auto transition-colors">
           <div className="space-y-5">
             <div className="px-2 flex items-center justify-between gap-2">
-              <HderBrand size="lg" onClick={() => onSelectTab('path')} />
+              <HderBrand size="lg" onClick={() => handleNavSelect('path')} />
               <MoroccanLanternIcon className="w-7 h-7 shrink-0 opacity-90" />
             </div>
 
             <nav className="space-y-1" aria-label="Main navigation">
               {desktopNavItems.map((item) => {
                 const active = activeTab === item.id;
-                const isPro = item.accent === 'saffron';
-                const isSos = item.accent === 'terracotta';
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onSelectTab(item.id)}
+                    onClick={() => handleNavSelect(item.id)}
                     className={`w-full min-h-[44px] px-3.5 py-2 rounded-2xl flex items-center gap-3 font-display text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
                       active
-                        ? isPro
-                          ? 'bg-[#FFF6DF] dark:bg-[#3A2D0C] text-[#9A6700] dark:text-[#F6C445] border-2 border-[#F2A900]'
-                          : isSos
-                            ? 'bg-[#FDF0EB] dark:bg-[#3A1E17] text-[#B03D1C] dark:text-[#F89678] border-2 border-[#E05A33]'
-                            : 'bg-[#EBF8F2] dark:bg-[#113429] text-[#006E49] dark:text-[#5CE0B2] border-2 border-[#009966]'
-                        : isSos
-                          ? 'text-[#B03D1C] dark:text-[#F59578] border-2 border-transparent hover:bg-[#FDF0EB] dark:hover:bg-[#2B1914]'
-                          : 'text-[#4F4B45] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-[#F3ECE0] dark:hover:bg-[#1D2734]'
+                        ? 'bg-[#EBF8F2] dark:bg-[#113429] text-[#006E49] dark:text-[#5CE0B2] border-2 border-[#009966]'
+                        : 'text-[#4F4B45] dark:text-[#CBD5E1] border-2 border-transparent hover:bg-[#F3ECE0] dark:hover:bg-[#1D2734]'
                     }`}
                   >
                     <span
                       className={
-                        isPro
-                          ? 'text-[#C28200] dark:text-[#F6C445]'
-                          : isSos
-                            ? 'text-[#E05A33]'
-                            : active
-                              ? 'text-[#009966] dark:text-[#2DD49F]'
-                              : 'text-[#6E6A63] dark:text-[#94A3B8]'
+                        active
+                          ? 'text-[#009966] dark:text-[#2DD49F]'
+                          : 'text-[#6E6A63] dark:text-[#94A3B8]'
                       }
                     >
                       {item.icon}
                     </span>
                     <span className="truncate">{item.label}</span>
                     {item.badge && (
-                      <span
-                        className={`ml-auto text-[11px] font-extrabold tabular-nums ${
-                          isPro
-                            ? 'text-[#9A6700] dark:text-[#F6C445]'
-                            : 'text-[#006E49] dark:text-[#5CE0B2]'
-                        }`}
-                      >
+                      <span className="ml-auto text-[11px] font-extrabold tabular-nums text-[#006E49] dark:text-[#5CE0B2]">
                         {item.badge}
                       </span>
                     )}
@@ -347,6 +300,7 @@ export function AppShell({
           </div>
 
           <div className="mt-4 space-y-2 shrink-0">
+            <SfxToggleButton lang={profile.language} />
             <ThemeSwitchButton lang={profile.language} />
 
             <button
@@ -373,7 +327,7 @@ export function AppShell({
               <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#F3ECE0] dark:bg-[#18202A] p-1.5 border-2 border-[#E5DDD0] dark:border-[#2B3849]">
                 <button
                   type="button"
-                  onClick={() => onSelectTab('words')}
+                  onClick={() => handleNavSelect('words')}
                   className={`min-h-[42px] px-2.5 rounded-xl font-display text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === 'words'
                       ? 'bg-white dark:bg-[#24303F] text-[#006E49] dark:text-[#5CE0B2] shadow-xs'
@@ -385,7 +339,7 @@ export function AppShell({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onSelectTab('learned')}
+                  onClick={() => handleNavSelect('learned')}
                   className={`min-h-[42px] px-2.5 rounded-xl font-display text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === 'learned'
                       ? 'bg-white dark:bg-[#24303F] text-[#006E49] dark:text-[#5CE0B2] shadow-xs'
@@ -399,7 +353,7 @@ export function AppShell({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onSelectTab('listen')}
+                  onClick={() => handleNavSelect('listen')}
                   className={`min-h-[42px] px-2.5 rounded-xl font-display text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === 'listen'
                       ? 'bg-white dark:bg-[#24303F] text-[#1E60D5] dark:text-[#7EB0FF] shadow-xs'
@@ -422,29 +376,24 @@ export function AppShell({
         aria-label="Mobile navigation"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#121922]/95 backdrop-blur-md border-t-2 border-[#EAE1D3] dark:border-[#24303F] pb-safe"
       >
-        <div className="grid grid-cols-6 items-center h-16 px-0.5">
-          {mobileNavItems.map((item) => {
-            const isPro = item.accent === 'saffron';
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectTab(item.id)}
-                className={`min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer ${
-                  item.active
-                    ? isPro
-                      ? 'text-[#C28200] dark:text-[#F6C445]'
-                      : 'text-[#009966] dark:text-[#2DD49F]'
-                    : 'text-[#6E6A63] dark:text-[#94A3B8]'
-                }`}
-              >
-                {item.icon}
-                <span className="text-[9.5px] font-bold leading-none truncate max-w-[56px]">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-5 items-center h-16 px-1">
+          {mobileNavItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleNavSelect(item.id)}
+              className={`min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer ${
+                item.active
+                  ? 'text-[#009966] dark:text-[#2DD49F]'
+                  : 'text-[#6E6A63] dark:text-[#94A3B8]'
+              }`}
+            >
+              {item.icon}
+              <span className="text-[10px] font-bold leading-none truncate max-w-[64px]">
+                {item.label}
+              </span>
+            </button>
+          ))}
         </div>
       </nav>
     </div>

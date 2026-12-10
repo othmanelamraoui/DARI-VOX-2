@@ -35,10 +35,18 @@ import {
   removeCustomLearnedWord,
 } from '../src/shared/learnedWords.ts';
 import {
-  ASAD_REQUIRED_LEVELS,
-  getAsadUnlockStatus,
-} from '../src/components/PremiumAsadChatView.tsx';
-import { generateAsadProReply } from '../server/services/asadChat.ts';
+  computeComboXpGain,
+  isSoundEffectsEnabled,
+  setSoundEffectsEnabled,
+  toggleSoundEffects,
+} from '../src/lib/soundEffects.ts';
+import {
+  MOROCCAN_REWARDS,
+  computeDirhamWalletBreakdown,
+  getDirhamGaugeStatus,
+  getNewlyUnlockedReward,
+  getRewardsStatus,
+} from '../src/shared/dirhamsRewards.ts';
 import { VOCABULARY_DECK } from '../src/shared/extraContent.ts';
 
 describe('Audio reliability & TTS validation', () => {
@@ -156,30 +164,23 @@ describe('Learned words auto-save & unification', () => {
   });
 });
 
-describe('Asad Pro 3-level unlock & 5-message tea closing', () => {
-  it('requires BOTH Premium subscription AND at least 3 completed levels', () => {
-    assert.equal(ASAD_REQUIRED_LEVELS, 3);
-    assert.equal(getAsadUnlockStatus(0, true).unlocked, false);
-    assert.equal(getAsadUnlockStatus(2, true).unlocked, false);
-    assert.equal(getAsadUnlockStatus(2, true).remainingLevels, 1);
-    assert.equal(getAsadUnlockStatus(3, false).unlocked, false);
-    assert.equal(getAsadUnlockStatus(3, false).hasEnoughLevels, true);
-    assert.equal(getAsadUnlockStatus(3, true).unlocked, true);
-    assert.equal(getAsadUnlockStatus(7, true).unlocked, true);
+describe('Interactive Sound FX & combo XP rewards', () => {
+  it('scales XP smoothly with consecutive correct answer streaks', () => {
+    assert.equal(computeComboXpGain(15, 1), 15);
+    assert.equal(computeComboXpGain(15, 2), 18);
+    assert.equal(computeComboXpGain(15, 3), 22);
+    assert.equal(computeComboXpGain(15, 4), 25);
+    assert.equal(computeComboXpGain(15, 5), 30);
+    assert.equal(computeComboXpGain(15, 9), 30);
   });
 
-  it('closes on the 5th user message with mint tea (ne3na3) and bslama 3lik', async () => {
-    const res = await generateAsadProReply({
-      userText: 'Choukran bezzaf Asad!',
-      userMessageNumber: 5,
-      language: 'fr',
-      tier: 2,
-      history: [],
-    });
-    assert.equal(res.ended, true);
-    assert.equal(res.isClosingTea, true);
-    assert.ok(res.darijaLatin.toLowerCase().includes('ne3na3'));
-    assert.ok(res.darijaLatin.toLowerCase().includes('bslama 3lik'));
+  it('toggles sound effects preference cleanly even in non-browser environments', () => {
+    setSoundEffectsEnabled(true);
+    assert.equal(isSoundEffectsEnabled(), true);
+    assert.equal(toggleSoundEffects(), false);
+    assert.equal(isSoundEffectsEnabled(), false);
+    setSoundEffectsEnabled(true);
+    assert.equal(isSoundEffectsEnabled(), true);
   });
 });
 
@@ -210,5 +211,55 @@ describe('Static Sami MP3 zero-credit audio library', () => {
     assert.ok(typeof res.audioBase64 === 'string' && res.audioBase64.length > 1000);
   });
 });
+
+describe('Moroccan Dirhams gauge & brand-free rewards', () => {
+  it('breaks down Dirhams into authentic Moroccan banknotes and coins', () => {
+    assert.deepEqual(computeDirhamWalletBreakdown(0), []);
+    assert.deepEqual(computeDirhamWalletBreakdown(276), [
+      { denomination: 200, kind: 'bill', count: 1 },
+      { denomination: 50, kind: 'bill', count: 1 },
+      { denomination: 20, kind: 'bill', count: 1 },
+      { denomination: 5, kind: 'coin', count: 1 },
+      { denomination: 1, kind: 'coin', count: 1 },
+    ]);
+  });
+
+  it('tracks Dirhams ranks, gauge milestones, and stage reward unlocks', () => {
+    const start = getDirhamGaugeStatus(0);
+    assert.equal(start.currentRank.id, 'starter');
+    assert.equal(start.nextMilestone, 50);
+
+    const mid = getDirhamGaugeStatus(350);
+    assert.equal(mid.currentRank.id, 'medina_friend');
+    assert.equal(mid.nextRank?.id, 'souk_negotiator');
+    assert.equal(mid.dirhamsToNextRank, 350);
+
+    assert.equal(getNewlyUnlockedReward(2, 3)?.id, 'mint_tea_break');
+    assert.equal(getNewlyUnlockedReward(4, 5)?.id, 'golden_hazelnut_bar');
+    assert.equal(getNewlyUnlockedReward(7, 8)?.id, 'tea_biscuit_classic');
+    assert.equal(getNewlyUnlockedReward(3, 3), null);
+
+    const statusAt8 = getRewardsStatus(8);
+    assert.equal(statusAt8.unlocked.length, 4);
+    assert.equal(statusAt8.nextReward?.id, 'crispy_wafer_pack');
+  });
+
+  it('keeps every Moroccan reward 100% free of commercial brand names', () => {
+    const forbidden = /\b(maruja|henris|henriss|henry'?s|bimo|tonik|merendina|poms|hawai|oreo|coca)\b/i;
+    for (const reward of MOROCCAN_REWARDS) {
+      const allText = [
+        ...Object.values(reward.title),
+        ...Object.values(reward.subtitle),
+        ...Object.values(reward.funNote),
+      ].join(' ');
+      assert.equal(
+        forbidden.test(allText),
+        false,
+        `Forbidden brand name detected in reward ${reward.id}: ${allText}`
+      );
+    }
+  });
+});
+
 
 

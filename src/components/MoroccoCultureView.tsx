@@ -23,6 +23,7 @@ import {
   stopDarijaTts,
   useDarijaTtsState,
 } from '../lib/darijaTts.ts';
+import { playTapSound } from '../lib/soundEffects.ts';
 import {
   HderMascot,
   MoroccanAtlasIcon,
@@ -48,6 +49,13 @@ export function MoroccoCultureView({ profile }: MoroccoCultureViewProps) {
 
   const activeRegion =
     MOROCCO_REGIONS.find((r) => r.id === selectedId) ?? MOROCCO_REGIONS[0];
+
+  function handleSelectRegion(id: MoroccoRegionId) {
+    if (id !== selectedId) {
+      playTapSound();
+    }
+    setSelectedId(id);
+  }
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -102,7 +110,7 @@ export function MoroccoCultureView({ profile }: MoroccoCultureViewProps) {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setSelectedId(region.id)}
+              onClick={() => handleSelectRegion(region.id)}
               className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-2 ${
                 isSelected
                   ? 'text-white shadow-sm'
@@ -190,7 +198,7 @@ export function MoroccoCultureView({ profile }: MoroccoCultureViewProps) {
                 return (
                   <g
                     key={region.id}
-                    onClick={() => setSelectedId(region.id)}
+                    onClick={() => handleSelectRegion(region.id)}
                     onMouseEnter={() => setHoveredId(region.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     role="button"
@@ -199,7 +207,7 @@ export function MoroccoCultureView({ profile }: MoroccoCultureViewProps) {
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        setSelectedId(region.id);
+                        handleSelectRegion(region.id);
                       }
                     }}
                     className="cursor-pointer outline-none"
@@ -223,7 +231,7 @@ export function MoroccoCultureView({ profile }: MoroccoCultureViewProps) {
                 return region.cityDots.map((city) => (
                   <g
                     key={`${region.id}_${city.name}`}
-                    onClick={() => setSelectedId(region.id)}
+                    onClick={() => handleSelectRegion(region.id)}
                     className="cursor-pointer"
                   >
                     <circle
@@ -262,7 +270,7 @@ export function MoroccoCultureView({ profile }: MoroccoCultureViewProps) {
         </section>
 
         {/* FICHE CULTURELLE COMPLÈTE DE LA RÉGION SÉLECTIONNÉE */}
-        <article className="lg:col-span-7 space-y-4">
+        <article key={activeRegion.id} className="lg:col-span-7 space-y-4 darivox-pop-in">
           {/* En-tête de la région */}
           <div
             className="rounded-3xl border-2 p-5 sm:p-6 space-y-2 bg-white dark:bg-[#161E29]"

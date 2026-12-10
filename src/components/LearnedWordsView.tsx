@@ -19,6 +19,7 @@ import {
   type NewCustomWordDraft,
 } from '../shared/learnedWords.ts';
 import type { LearnerProfile, SpokenLanguage } from '../shared/learningPath.ts';
+import { playTapSound, playWordMasteredSound } from '../lib/soundEffects.ts';
 import { HderMascot } from './MoroccanMotifs.tsx';
 
 interface LearnedWordsViewProps {
@@ -91,7 +92,7 @@ const LEARNED_UI: Record<
     removeAria: 'Retirer ce mot',
     emptyTitle: 'Tu n’as pas encore enregistré de mot',
     emptyDesc:
-      'Ajoute tes propres mots rencontrés au quotidien, ou marque des mots depuis Nouveaux mots et SOS Darija.',
+      'Ajoute tes propres mots rencontrés au quotidien, ou marque des mots depuis Nouveaux mots et tes leçons.',
     browseWordsBtn: 'Explorer Nouveaux mots',
   },
   en: {
@@ -120,7 +121,7 @@ const LEARNED_UI: Record<
     slowBtn: 'Slow',
     removeAria: 'Remove word',
     emptyTitle: 'No saved words yet',
-    emptyDesc: 'Record your own newly learned words or save words from New Words and SOS Darija.',
+    emptyDesc: 'Record your own newly learned words or save words from New Words and your lessons.',
     browseWordsBtn: 'Browse New Words',
   },
   es: {
@@ -149,7 +150,7 @@ const LEARNED_UI: Record<
     slowBtn: 'Lento',
     removeAria: 'Eliminar',
     emptyTitle: 'Aún no tienes palabras guardadas',
-    emptyDesc: 'Añade tus propias palabras aprendidas o guárdalas desde Palabras y SOS Dariya.',
+    emptyDesc: 'Añade tus propias palabras aprendidas o guárdalas desde Palabras y tus lecciones.',
     browseWordsBtn: 'Ver Nuevas palabras',
   },
   it: {
@@ -178,7 +179,7 @@ const LEARNED_UI: Record<
     slowBtn: 'Lento',
     removeAria: 'Rimuovi',
     emptyTitle: 'Nessuna parola salvata',
-    emptyDesc: 'Registra le tue parole o salvale da Nuove parole e SOS Darija.',
+    emptyDesc: 'Registra le tue parole o salvale da Nuove parole e dalle tue lezioni.',
     browseWordsBtn: 'Esplora Nuove parole',
   },
   de: {
@@ -207,7 +208,7 @@ const LEARNED_UI: Record<
     slowBtn: 'Langsam',
     removeAria: 'Entfernen',
     emptyTitle: 'Noch keine Wörter gespeichert',
-    emptyDesc: 'Speichere eigene Wörter oder markiere Wörter aus Neue Wörter und SOS Darija.',
+    emptyDesc: 'Speichere eigene Wörter oder markiere Wörter aus Neue Wörter und deinen Lektionen.',
     browseWordsBtn: 'Neue Wörter entdecken',
   },
   nl: {
@@ -236,7 +237,7 @@ const LEARNED_UI: Record<
     slowBtn: 'Langzaam',
     removeAria: 'Verwijderen',
     emptyTitle: 'Nog geen opgeslagen woorden',
-    emptyDesc: 'Voeg je eigen woorden toe of bewaar woorden via Nieuwe woorden en SOS Darija.',
+    emptyDesc: 'Voeg je eigen woorden toe of bewaar woorden via Nieuwe woorden en je lessen.',
     browseWordsBtn: 'Bekijk Nieuwe woorden',
   },
 };
@@ -298,6 +299,7 @@ export function LearnedWordsView({
       note: note.trim() || undefined,
       source: 'manual',
     });
+    playWordMasteredSound();
     setDarijaLatin('');
     setMeaning('');
     setDarijaArabic('');
@@ -331,7 +333,7 @@ export function LearnedWordsView({
       {toast && (
         <div
           role="status"
-          className="rounded-2xl border-2 border-[#009966] bg-[#EBF8F2] px-4 py-3 text-sm font-bold text-[#006E49] flex items-center gap-2"
+          className="darivox-pop-in rounded-2xl border-2 border-[#009966] bg-[#EBF8F2] dark:bg-[#0D2E22] px-4 py-3 text-sm font-bold text-[#006E49] dark:text-[#4AE0A8] flex items-center gap-2"
         >
           <Check className="w-4 h-4 stroke-[3]" />
           <span>{toast}</span>
@@ -482,7 +484,10 @@ export function LearnedWordsView({
               <button
                 key={k}
                 type="button"
-                onClick={() => setFilterKind(k)}
+                onClick={() => {
+                  playTapSound();
+                  setFilterKind(k);
+                }}
                 className={`min-h-[38px] px-3 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                   filterKind === k
                     ? 'bg-[#009966] text-white'

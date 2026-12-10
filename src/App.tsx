@@ -9,10 +9,9 @@ import { DarijaSoundsView } from './components/DarijaSoundsView.tsx';
 import { NewWordsView } from './components/NewWordsView.tsx';
 import { LearnedWordsView } from './components/LearnedWordsView.tsx';
 import { ListenModeView } from './components/ListenModeView.tsx';
-import { SosDarijaView } from './components/SosDarijaView.tsx';
 import { ListeningSituationView } from './components/ListeningSituationView.tsx';
 import { MoroccoCultureView } from './components/MoroccoCultureView.tsx';
-import { PremiumAsadChatView } from './components/PremiumAsadChatView.tsx';
+import { ProgressRewardsView } from './components/ProgressRewardsView.tsx';
 import { PrivacyNotice } from './components/PrivacyNotice.tsx';
 import { getTranslations } from './shared/i18n.ts';
 import {
@@ -44,7 +43,6 @@ type AppRoute = '/' | '/confidentialite';
 const PROFILE_STORAGE_KEY = 'hder_learner_profile_v1';
 const PROGRESS_STORAGE_KEY = 'hder_learning_progress_v1';
 const VOCAB_STORAGE_KEY = 'hder_vocab_mastered_v1';
-const PREMIUM_STORAGE_KEY = 'hder_premium_demo_v1';
 const WELCOME_REVISION_DISMISSED_KEY = 'hder_welcome_revision_dismissed_v1';
 
 function normalizeRoute(pathname: string): AppRoute {
@@ -102,14 +100,6 @@ function loadMasteredWords(): string[] {
   }
 }
 
-function loadPremiumFlag(): boolean {
-  try {
-    return localStorage.getItem(PREMIUM_STORAGE_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
 function loadWelcomeRevisionPromptVisible(): boolean {
   try {
     return sessionStorage.getItem(WELCOME_REVISION_DISMISSED_KEY) !== 'true';
@@ -133,7 +123,6 @@ export default function App() {
   const [customLearnedWords, setCustomLearnedWords] = useState<CustomLearnedWord[]>(() =>
     loadCustomLearnedWords()
   );
-  const [isPremium, setIsPremium] = useState<boolean>(() => loadPremiumFlag());
   const [showSoundsGuide, setShowSoundsGuide] = useState<boolean>(false);
   const [showWelcomeRevisionPrompt, setShowWelcomeRevisionPrompt] = useState<boolean>(() =>
     loadWelcomeRevisionPromptVisible()
@@ -198,14 +187,6 @@ export default function App() {
     saveCustomLearnedWords(customLearnedWords);
   }, [customLearnedWords]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(PREMIUM_STORAGE_KEY, isPremium ? 'true' : 'false');
-    } catch {
-      // Ignore
-    }
-  }, [isPremium]);
-
   function handleClearLocalData() {
     try {
       localStorage.removeItem(PROFILE_STORAGE_KEY);
@@ -213,7 +194,6 @@ export default function App() {
       localStorage.removeItem(VOCAB_STORAGE_KEY);
       localStorage.removeItem(CUSTOM_LEARNED_WORDS_STORAGE_KEY);
       localStorage.removeItem(SOS_HISTORY_STORAGE_KEY);
-      localStorage.removeItem(PREMIUM_STORAGE_KEY);
       sessionStorage.removeItem(WELCOME_REVISION_DISMISSED_KEY);
     } catch {
       // Ignore
@@ -222,8 +202,33 @@ export default function App() {
     setProgress(null);
     setMasteredWordIds([]);
     setCustomLearnedWords([]);
-    setIsPremium(false);
     setShowSoundsGuide(false);
+    setActiveLesson(null);
+  }
+
+  function handleResetAllProgress() {
+    try {
+      localStorage.removeItem(PROGRESS_STORAGE_KEY);
+      localStorage.removeItem(VOCAB_STORAGE_KEY);
+      localStorage.removeItem(CUSTOM_LEARNED_WORDS_STORAGE_KEY);
+      localStorage.removeItem(SOS_HISTORY_STORAGE_KEY);
+      sessionStorage.removeItem(WELCOME_REVISION_DISMISSED_KEY);
+    } catch {
+      // Ignore
+    }
+    setProgress({
+      currentTier: 1,
+      completedLessonIds: [],
+      totalCorrect: 0,
+      totalWrong: 0,
+      minutesToday: 0,
+      xp: 0,
+      consolidationMode: false,
+      lastAdjustment: null,
+    });
+    setMasteredWordIds([]);
+    setCustomLearnedWords([]);
+    setShowWelcomeRevisionPrompt(false);
     setActiveLesson(null);
   }
 
@@ -377,6 +382,7 @@ export default function App() {
         profile={profile}
         lesson={activeLesson.lesson}
         initialTier={progress.currentTier}
+        completedLessonIds={progress.completedLessonIds}
         preferredMode={activeLesson.preferredMode}
         customExercises={activeLesson.customExercises}
         onSaveLearnedWord={handleAddCustomWord}
@@ -424,7 +430,6 @@ export default function App() {
       }}
       profile={profile}
       progress={progress}
-      isPremium={isPremium}
       learnedWordsCount={totalLearnedCount}
       onEditProfile={() => setEditingProfile(true)}
     >
@@ -432,7 +437,6 @@ export default function App() {
         <LearningPathView
           profile={profile}
           progress={progress}
-          isPremium={isPremium}
           showWelcomeRevisionPrompt={showWelcomeRevisionPrompt}
           onStartLesson={(lesson) => {
             setActiveLesson({ lesson, preferredMode: 'mix' });
@@ -446,12 +450,25 @@ export default function App() {
             setActiveTab('revision');
             window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
           }}
-          onDismissWelcomeRevision={dismissWelcomeRevision}
-          onToggleNotifications={() => void handleToggleNotifications()}
-          onOpenAsadPro={() => {
-            setActiveTab('premium');
+          onOpenProgress={() => {
+            setActiveTab('progress');
             window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
           }}
+          onDismissWelcomeRevision={dismissWelcomeRevision}
+          onToggleNotifications={() => void handleToggleNotifications()}
+        />
+      )}
+
+      {activeTab === 'progress' && (
+        <ProgressRewardsView
+          profile={profile}
+          progress={progress}
+          totalLearnedWordsCount={totalLearnedCount}
+          onGoToPath={() => {
+            setActiveTab('path');
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          }}
+          onResetAllProgress={handleResetAllProgress}
         />
       )}
 
@@ -539,13 +556,6 @@ export default function App() {
         />
       )}
 
-      {activeTab === 'sos' && (
-        <SosDarijaView
-          profile={profile}
-          onSaveToLearned={handleAddCustomWord}
-        />
-      )}
-
       {activeTab === 'situations' && (
         <ListeningSituationView
           profile={profile}
@@ -566,19 +576,6 @@ export default function App() {
       )}
 
       {activeTab === 'culture' && <MoroccoCultureView profile={profile} />}
-
-      {activeTab === 'premium' && (
-        <PremiumAsadChatView
-          profile={profile}
-          progress={progress}
-          isPremium={isPremium}
-          onTogglePremium={setIsPremium}
-          onGoToPath={() => {
-            setActiveTab('path');
-            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-          }}
-        />
-      )}
     </AppShell>
   );
 }
