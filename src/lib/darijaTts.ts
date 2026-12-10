@@ -6,6 +6,13 @@ import {
   unlockAudioPlayback,
 } from './audio.ts';
 import type { MoroccanVoiceId, TtsLanguage, TtsResult } from '../shared/types.ts';
+import {
+  isValidPackedEntry,
+  normalizeSamiAudioKey,
+  SAFE_SAMI_FILENAME_RE,
+  SAFE_SAMI_PACK_RE,
+  type SamiManifestEntry,
+} from '../shared/samiAudioKey.ts';
 
 export interface DarijaTtsPlaybackOptions {
   textArabic: string;
@@ -30,12 +37,139 @@ interface CachedAudioClip {
   providerId: string;
   model?: string;
   voiceLabel: string;
+  /** True si le clip est enregistré à vitesse normale et doit être ralenti côté client en mode lent */
+  normalSpeedMaster?: boolean;
 }
 
 const MAX_CLIENT_CACHE = 300;
-const VOICE_PREF_KEY = 'darivox_moroccan_voice_v5';
+const VOICE_PREF_KEY = 'darivox_moroccan_voice_v8';
 const clientTtsCache = new Map<string, CachedAudioClip>();
 const inflightRequests = new Map<string, Promise<CachedAudioClip>>();
+
+interface LoadedSamiManifest {
+  packs: string[];
+  entries: Map<string, SamiManifestEntry>;
+}
+
+let samiManifestPromise: Promise<LoadedSamiManifest> | null = null;
+const fullPackBufferCache = new Map<number, ArrayBuffer>();
+
+function loadStaticSamiManifest(): Promise<LoadedSamiManifest> {
+  if (!samiManifestPromise) {
+    samiManifestPromise = fetch('/assets/audio/sami/manifest.json')
+      .then(async (res) => {
+        if (!res.ok) return { packs: [], entries: new Map<string, SamiManifestEntry>() };
+        const ct = res.headers.get('content-type') || '';
+        if (!ct.includes('json')) return { packs: [], entries: new Map<string, SamiManifestEntry>() };
+        const data = (await res.json()) as {
+          packs?: string[];
+          entries?: Record<string, unknown>;
+        };
+        const packs: string[] = [];
+        if (Array.isArray(data?.packs)) {
+          for (const p of data.packs) {
+            if (typeof p === 'string' && SAFE_SAMI_PACK_RE.test(p)) {
+              packs.push(p);
+            }
+          }
+        }
+        const entries = new Map<string, SamiManifestEntry>();
+        if (data?.entries && typeof data.entries === 'object') {
+          for (const [k, v] of Object.entries(data.entries)) {
+            if (typeof k !== 'string') continue;
+            if (typeof v === 'string' && SAFE_SAMI_FILENAME_RE.test(v)) {
+              entries.set(k, v);
+            } else if (isValidPackedEntry(v) && v[0] < packs.length) {
+              entries.set(k, v);
+            }
+          }
+        }
+        return { packs, entries };
+      })
+      .catch(() => ({ packs: [], entries: new Map<string, SamiManifestEntry>() }));
+  }
+  return samiManifestPromise;
+}
+
+async function fetchPackedSamiSlice(
+  packIdx: number,
+  packFile: string,
+  offset: number,
+  length: number,
+  signal?: AbortSignal
+): Promise<ArrayBuffer | null> {
+  const cachedPack = fullPackBufferCache.get(packIdx);
+  if (cachedPack && offset + length <= cachedPack.byteLength) {
+    return cachedPack.slice(offset, offset + length);
+  }
+
+  const res = await fetch(`/assets/audio/sami/${packFile}`, {
+    headers: { Range: `bytes=${offset}-${offset + length - 1}` },
+    signal,
+  });
+  if (!res.ok && res.status !== 206) return null;
+  const ct = res.headers.get('content-type') || '';
+  if (ct.includes('text/html')) return null;
+
+  const buf = await res.arrayBuffer();
+  // Si le serveur statique supporte HTTP 206 Partial Content, on a reçu uniquement le clip exact (~8 Ko)
+  if (res.status === 206 && buf.byteLength >= length) {
+    return buf.byteLength === length ? buf : buf.slice(0, length);
+  }
+  // Si le serveur renvoie 200 OK avec le paquet complet (~3.5 Mo), on le garde en RAM pour 0 ms ensuite !
+  if (offset + length <= buf.byteLength) {
+    if (fullPackBufferCache.size >= 3) {
+      const oldest = fullPackBufferCache.keys().next().value;
+      if (oldest !== undefined) fullPackBufferCache.delete(oldest);
+    }
+    fullPackBufferCache.set(packIdx, buf);
+    return buf.slice(offset, offset + length);
+  }
+  return null;
+}
+
+async function tryStaticSamiLibraryClip(
+  text: string,
+  voiceId: MoroccanVoiceId,
+  language: TtsLanguage,
+  signal?: AbortSignal
+): Promise<CachedAudioClip | null> {
+  if (language !== 'ar-MA' || voiceId !== 'fasihtts-sami') return null;
+  const key = normalizeSamiAudioKey(text);
+  if (!key) return null;
+  const manifest = await loadStaticSamiManifest();
+  const entry = manifest.entries.get(key);
+  if (!entry) return null;
+
+  try {
+    let buf: ArrayBuffer | null = null;
+    if (typeof entry === 'string') {
+      if (!SAFE_SAMI_FILENAME_RE.test(entry)) return null;
+      const res = await fetch(`/assets/audio/sami/${entry}`, { signal });
+      if (!res.ok) return null;
+      const ct = res.headers.get('content-type') || '';
+      if (ct.includes('text/html')) return null;
+      buf = await res.arrayBuffer();
+    } else if (isValidPackedEntry(entry)) {
+      const [packIdx, offset, length] = entry;
+      const packFile = manifest.packs[packIdx];
+      if (!packFile || !SAFE_SAMI_PACK_RE.test(packFile)) return null;
+      buf = await fetchPackedSamiSlice(packIdx, packFile, offset, length, signal);
+    }
+
+    if (!buf || buf.byteLength < 300) return null;
+    return {
+      audioBase64: arrayBufferToBase64(buf),
+      mimeType: 'audio/mpeg',
+      providerId: 'fasihtts',
+      model: 'fasihtts-hd · ar-ma-sami-male-2 (static)',
+      voiceLabel: 'Sami (Darija)',
+      normalSpeedMaster: true,
+    };
+  } catch {
+    return null;
+  }
+}
 
 const STATIC_OTHMANE_STUDIO_CLIPS: ReadonlyArray<{ id: string; variants: string[] }> = [
   { id: 'salam', variants: ['السلام', 'سلام'] },
@@ -112,26 +246,11 @@ let activeAbortController: AbortController | null = null;
 let playbackSeq = 0;
 
 export function loadPreferredVoice(): MoroccanVoiceId {
-  try {
-    const raw = window.localStorage.getItem(VOICE_PREF_KEY);
-    if (
-      raw === 'othmane-official' ||
-      raw === 'ar-MA-JamalNeural' ||
-      raw === 'ar-MA-MounaNeural' ||
-      raw === 'gemini-asad' ||
-      raw === 'gemini-salma' ||
-      raw === 'elevenlabs-rachel'
-    ) {
-      return raw;
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return 'othmane-official';
+  return 'fasihtts-sami';
 }
 
 let preferredMoroccanVoice: MoroccanVoiceId =
-  typeof window !== 'undefined' ? loadPreferredVoice() : 'othmane-official';
+  typeof window !== 'undefined' ? loadPreferredVoice() : 'fasihtts-sami';
 
 const voiceListeners = new Set<(voice: MoroccanVoiceId) => void>();
 
@@ -205,7 +324,13 @@ async function requestTtsFromServer(
   language: TtsLanguage,
   signal?: AbortSignal
 ): Promise<CachedAudioClip> {
-  // 1) Lecture directe des clips studio statiques d'Othmane (fonctionne même en hébergement statique sans backend)
+  // 1) Bibliothèque statique pré-enregistrée de Sami (0 crédit API, 100% compatible hébergement statique Hostinger)
+  const staticSamiClip = await tryStaticSamiLibraryClip(text, voiceId, language, signal);
+  if (staticSamiClip) {
+    return staticSamiClip;
+  }
+
+  // 2) Lecture directe des clips studio statiques d'Othmane si explicitement demandé
   const staticClip = await tryStaticOthmaneClip(text, voiceId, slow, language, signal);
   if (staticClip) {
     return staticClip;
@@ -246,6 +371,9 @@ async function requestTtsFromServer(
       providerId: data.result.providerId,
       model: data.result.model,
       voiceLabel: data.result.voiceLabel,
+      normalSpeedMaster:
+        data.result.providerId === 'fasihtts' &&
+        Boolean(data.result.model?.includes('(static)') || data.result.model?.includes('ar-ma-sami')),
     };
   };
 
@@ -377,12 +505,18 @@ export async function playDarijaTts(options: DarijaTtsPlaybackOptions): Promise<
 
     emitState({ status: 'playing', activeKey: effectiveKey, error: null });
 
-    await playBase64Audio(clip.audioBase64, clip.mimeType, () => {
-      if (mySeq === playbackSeq) {
-        emitState({ status: 'idle', activeKey: null, error: null });
-        onEnd?.();
-      }
-    });
+    const playbackRate = slow && clip.normalSpeedMaster ? 0.78 : 1;
+    await playBase64Audio(
+      clip.audioBase64,
+      clip.mimeType,
+      () => {
+        if (mySeq === playbackSeq) {
+          emitState({ status: 'idle', activeKey: null, error: null });
+          onEnd?.();
+        }
+      },
+      playbackRate
+    );
 
     return true;
   } catch (err) {
@@ -443,7 +577,8 @@ export async function playTtsAndWait(
 
     emitState({ status: 'playing', activeKey: effectiveKey, error: null });
 
-    const outcome = await playBase64AudioUntilEnded(clip.audioBase64, clip.mimeType);
+    const playbackRate = slow && clip.normalSpeedMaster ? 0.78 : 1;
+    const outcome = await playBase64AudioUntilEnded(clip.audioBase64, clip.mimeType, playbackRate);
     if (mySeq === playbackSeq) {
       emitState({ status: 'idle', activeKey: null, error: null });
     }

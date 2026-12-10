@@ -15,10 +15,20 @@ import {
   validateAudioBuffer,
 } from '../server/adapters/tts/index.ts';
 import {
+  buildFasihDarijaStyleInstruction,
   buildGeminiDarijaStyleInstruction,
   prepareDarijaForElevenLabs,
+  prepareDarijaForFasihTts,
   prepareDarijaForGeminiTts,
 } from '../server/lib/darijaTtsNormalizer.ts';
+import {
+  computeSamiAudioFilename,
+  lookupStaticSamiAudio,
+} from '../server/adapters/tts/samiLibrary.ts';
+import {
+  normalizeSamiAudioKey,
+  SAFE_SAMI_FILENAME_RE,
+} from '../src/shared/samiAudioKey.ts';
 import {
   addCustomLearnedWord,
   buildUnifiedLearnedWords,
@@ -55,10 +65,12 @@ describe('Audio reliability & TTS validation', () => {
     assert.ok(fr.includes('Bonjour'));
   });
 
-  it('sets Othmane official recorded & cloned voice as primary Darivox voice with 12 studio clips', () => {
+  it('sets FasihTTS Sami (Moroccan Darija) as primary voice with Othmane studio & cloned voice ready as fallback', () => {
     const providers = listTtsAvailability();
-    assert.equal(providers[0].id, 'othmane');
-    assert.equal(providers[0].configured, true);
+    assert.equal(providers[0].id, 'fasihtts');
+    assert.ok(providers[0].label.includes('Sami'));
+    assert.equal(providers[1].id, 'othmane');
+    assert.equal(providers[1].configured, true);
 
     const status = getOthmaneVoiceStatus();
     assert.equal(status.sampleReady, true);
@@ -86,6 +98,30 @@ describe('Audio reliability & TTS validation', () => {
     assert.equal(elevenLabsTtsAdapter.id, 'elevenlabs');
     assert.equal(ELEVENLABS_RACHEL_PROFILE.primary_model, 'eleven_multilingual_v2');
     assert.ok(prepareDarijaForElevenLabs('شكراً جزيلاً').includes('شكران بزاف'));
+  });
+
+  it('vocalizes 100% of Darivox Darija words with authentic Moroccan sukun & chedda for FasihTTS Sami', () => {
+    assert.equal(prepareDarijaForFasihTts('مسمن بالعسل'), 'مْسَمَّنْ بْلْعْسَلْ');
+
+    const sample = prepareDarijaForFasihTts('السلام، بغيت كاس ديال أتاي بالنعناع والخبز، شحال هادا؟');
+    assert.ok(sample.includes('السَّلَامْ'));
+    assert.ok(sample.includes('بْغِيتْ'));
+    assert.ok(sample.includes('أَتَايْ'));
+    assert.ok(sample.includes('بْنَّعْنَاعْ'));
+    assert.ok(sample.includes('وْلْخُبْزْ'));
+    assert.ok(sample.includes('شْحَالْ'));
+    assert.ok(buildFasihDarijaStyleInstruction({ slow: false }).includes('Sami'));
+
+    // Every single entry in the 1,832-word vocabulary deck must receive Darija harakat and zero Fusha tanwin
+    let checked = 0;
+    for (const item of VOCABULARY_DECK) {
+      if (!item.darijaArabic || !/[\u0621-\u064A]/.test(item.darijaArabic)) continue;
+      const voc = prepareDarijaForFasihTts(item.darijaArabic);
+      assert.ok(/[\u064E-\u0652]/.test(voc), `Missing harakat on "${item.darijaArabic}" -> "${voc}"`);
+      assert.ok(!/[\u064B-\u064D]/.test(voc), `Fusha tanwin found on "${item.darijaArabic}" -> "${voc}"`);
+      checked++;
+    }
+    assert.ok(checked >= 1800, `Expected >= 1800 vocalized words, got ${checked}`);
   });
 });
 
@@ -146,3 +182,33 @@ describe('Asad Pro 3-level unlock & 5-message tea closing', () => {
     assert.ok(res.darijaLatin.toLowerCase().includes('bslama 3lik'));
   });
 });
+
+describe('Static Sami MP3 zero-credit audio library', () => {
+  it('normalizes vocalized and punctuated Darija to the exact same canonical key', () => {
+    const k1 = normalizeSamiAudioKey('مسمن بالعسل');
+    const k2 = normalizeSamiAudioKey('مْسَمَّنْ بْلْعْسَلْ!');
+    const k3 = normalizeSamiAudioKey('  مسمن بالعسل؟  ');
+    assert.equal(k1, 'مسمن بالعسل');
+    assert.equal(k1, k3);
+    assert.notEqual(k2, '');
+    assert.equal(normalizeSamiAudioKey('السَّلامُ عَلَيْكُمْ!'), normalizeSamiAudioKey('السلام عليكم'));
+  });
+
+  it('produces strictly safe 16-hex .mp3 filenames', () => {
+    const fn = computeSamiAudioFilename(normalizeSamiAudioKey('مسمن بالعسل'));
+    assert.ok(SAFE_SAMI_FILENAME_RE.test(fn), `Expected safe filename, got ${fn}`);
+    assert.equal(SAFE_SAMI_FILENAME_RE.test('../evil.mp3'), false);
+    assert.equal(SAFE_SAMI_FILENAME_RE.test('foo/bar.mp3'), false);
+  });
+
+  it('reads packed Sami MP3 audio slices with zero cost from public/assets/audio/sami', () => {
+    const res = lookupStaticSamiAudio('مسمن بالعسل');
+    assert.ok(res, 'Expected static Sami hit for مسمن بالعسل');
+    assert.equal(res.providerId, 'fasihtts');
+    assert.equal(res.cached, true);
+    assert.equal(res.estimatedCostUsd, 0);
+    assert.ok(typeof res.audioBase64 === 'string' && res.audioBase64.length > 1000);
+  });
+});
+
+

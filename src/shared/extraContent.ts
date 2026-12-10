@@ -735,7 +735,7 @@ export function speakDarijaAudio(
   _latinText: string,
   rate = 0.92,
   onEnd?: () => void,
-  voiceId?: 'othmane-official' | 'ar-MA-JamalNeural' | 'ar-MA-MounaNeural',
+  voiceId?: 'fasihtts-sami' | 'othmane-official' | 'ar-MA-JamalNeural' | 'ar-MA-MounaNeural',
   clipKey?: string
 ) {
   void import('../lib/darijaTts.ts').then(({ playDarijaTts }) =>

@@ -1,7 +1,8 @@
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import * as ort from 'onnxruntime-node';
+import type * as OrtModule from 'onnxruntime-node';
 
 const SAMPLE_RATE = 22050;
 const N_FFT = 1024;
@@ -11,7 +12,7 @@ const REFLECT_PAD = (N_FFT - HOP_SIZE) / 2; // 384
 const N_BINS = N_FFT / 2 + 1; // 513
 const EMBEDDING_DIM = 256;
 
-const MODEL_CACHE_DIR = path.resolve(process.cwd(), '.cache', 'openvoice-v2');
+const MODEL_CACHE_DIR = path.join(os.tmpdir(), 'darivox-cache', 'openvoice-v2');
 const HF_BASE_URL = 'https://huggingface.co/voiceclonnx/openvoice-v2/resolve/main';
 
 export const OTHMANE_VOICEPRINT_PATH = path.resolve(
@@ -303,8 +304,9 @@ export async function encodePcm22kToMp3(samples: Float32Array): Promise<Buffer> 
 // ONNX Session Manager (lazy-loaded & auto-downloaded if missing)
 // ============================================================================
 
-let refEncoderSession: ort.InferenceSession | null = null;
-let converterSession: ort.InferenceSession | null = null;
+let ortMod: typeof OrtModule | null = null;
+let refEncoderSession: OrtModule.InferenceSession | null = null;
+let converterSession: OrtModule.InferenceSession | null = null;
 let activeConverterModelName: 'tone_converter.onnx' | 'tone_converter_q8.onnx' = 'tone_converter.onnx';
 let sessionInitPromise: Promise<void> | null = null;
 let lastNeuralCloneError: string | null = null;
@@ -350,7 +352,10 @@ export async function ensureNeuralClonerReady(): Promise<void> {
         ensureModelFile(converterFile),
       ]);
 
-      const sessionOpts: ort.InferenceSession.SessionOptions = {
+      const ort = ortMod ?? (await import('onnxruntime-node'));
+      ortMod = ort;
+
+      const sessionOpts: OrtModule.InferenceSession.SessionOptions = {
         executionProviders: ['cpu'],
         intraOpNumThreads: 2,
         interOpNumThreads: 1,
@@ -384,11 +389,11 @@ export async function ensureNeuralClonerReady(): Promise<void> {
 
 async function runRefEncoder(samples: Float32Array): Promise<Float32Array> {
   await ensureNeuralClonerReady();
-  if (!refEncoderSession) {
+  if (!refEncoderSession || !ortMod) {
     throw new Error('OpenVoice tone_ref_encoder session non initialisée.');
   }
   const { frames, timeMajor } = computeOpenVoiceSpectrogram(samples);
-  const specTensor = new ort.Tensor('float32', timeMajor, [1, frames, N_BINS]);
+  const specTensor = new ortMod.Tensor('float32', timeMajor, [1, frames, N_BINS]);
   const results = await refEncoderSession.run({ spec: specTensor });
   const embTensor = results.tone_embedding;
   if (!embTensor || embTensor.data.length !== EMBEDDING_DIM) {
@@ -566,6 +571,7 @@ export async function cloneSpeechToOthmaneVoice(params: {
 
     // Use the clean multi-sentence Jamal base speaker embedding when available (much cleaner on short words),
     // blended lightly with the utterance's own embedding for smooth prosody preservation.
+    const ort = ortMod!;
     let srcEmbedding = params.baseSpeakerEmbedding ?? getCachedJamalVoiceprint();
     if (!srcEmbedding) {
       const specRef = new ort.Tensor('float32', timeMajor, [1, frames, N_BINS]);

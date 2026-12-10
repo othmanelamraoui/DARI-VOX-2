@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
 export type SttProviderId = 'azure' | 'gemini' | 'openai' | 'demo';
-export type TtsProviderId = 'othmane' | 'elevenlabs' | 'azure' | 'edge' | 'gemini' | 'google' | 'demo';
+export type TtsProviderId = 'fasihtts' | 'othmane' | 'elevenlabs' | 'azure' | 'edge' | 'gemini' | 'google' | 'demo';
 export type MoroccanVoiceId =
+  | 'fasihtts-sami'
   | 'othmane-official'
   | 'ar-MA-JamalNeural'
   | 'ar-MA-MounaNeural'

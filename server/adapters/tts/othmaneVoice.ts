@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { TtsResult } from '../../../src/shared/types.ts';
 import { getNeuralClonerStatus } from './neuralVoiceCloner.ts';
@@ -21,7 +22,7 @@ export const OTHMANE_ORIGINAL_SAMPLE_PATH = path.resolve(
   'Nouvel_enregistrement_147_1f91cb7e.m4a'
 );
 
-const CLONE_STATE_PATH = path.resolve(process.cwd(), '.cache', 'othmane-cloned-voice.json');
+const CLONE_STATE_PATH = path.join(os.tmpdir(), 'darivox-cache', 'othmane-cloned-voice.json');
 const SAFE_VOICE_ID_RE = /^[A-Za-z0-9]{10,64}$/;
 
 interface OthmaneClipEntry {

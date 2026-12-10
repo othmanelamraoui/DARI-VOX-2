@@ -28,13 +28,16 @@ import {
   listSttAvailability,
 } from './server/adapters/stt/index.ts';
 import {
-  ensureNeuralClonerReady,
   estimateTtsCostUsd,
+  fetchFasihUsage,
+  getFasihStatus,
   getLastElevenLabsError,
   getLastGeminiTtsError,
   getOfficialElevenLabsVoiceId,
   getOthmaneVoiceStatus,
+  getStaticSamiLibraryStats,
   getTtsAdapter,
+  hasStaticSamiAudio,
   listTtsAvailability,
   resolveBestRealTtsProvider,
   synthesizeCachedMoroccanTts,
@@ -99,6 +102,7 @@ const TranscribeRequestSchema = z.object({
 });
 
 const MOROCCAN_VOICE_ENUM = z.enum([
+  'fasihtts-sami',
   'othmane-official',
   'ar-MA-JamalNeural',
   'ar-MA-MounaNeural',
@@ -110,7 +114,7 @@ const MOROCCAN_VOICE_ENUM = z.enum([
 const SynthesizeRequestSchema = z.object({
   textArabic: z.string().trim().min(1).max(400),
   voiceId: MOROCCAN_VOICE_ENUM,
-  provider: z.enum(['othmane', 'gemini', 'edge', 'azure', 'elevenlabs', 'demo']).default('othmane'),
+  provider: z.enum(['fasihtts', 'othmane', 'gemini', 'edge', 'azure', 'elevenlabs', 'demo']).default('fasihtts'),
   slow: z.boolean().optional().default(false),
   allowDemoFallback: z.boolean().optional().default(true),
 });
@@ -151,7 +155,7 @@ const DeletePrivacySchema = z.object({
 
 const AppTtsSchema = z.object({
   textArabic: z.string().trim().min(1).max(500),
-  voiceId: MOROCCAN_VOICE_ENUM.optional().default('othmane-official'),
+  voiceId: MOROCCAN_VOICE_ENUM.optional().default('fasihtts-sami'),
   slow: z.boolean().optional().default(false),
   language: z.enum(['ar-MA', 'fr', 'en', 'es', 'it', 'de', 'nl']).optional().default('ar-MA'),
 });
@@ -190,13 +194,17 @@ async function synthesizeRealMoroccanDarija(
   slow = false,
   language: TtsLanguage = 'ar-MA'
 ): Promise<TtsResult> {
+  const isStaticHit =
+    language === 'ar-MA' && voiceId === 'fasihtts-sami' && hasStaticSamiAudio(textArabic);
   const provider = resolveBestRealTtsProvider();
-  const est = estimateTtsCostUsd(provider, textArabic.length);
-  const spendCheck = checkAndReserveDailySpend(est);
-  if (!spendCheck.allowed) {
-    throw new Error(
-      `Plafond de dépense vocal journalier atteint (${spendCheck.spentUsd.toFixed(2)} $ / ${spendCheck.capUsd.toFixed(2)} $).`
-    );
+  if (!isStaticHit) {
+    const est = estimateTtsCostUsd(provider, textArabic.length);
+    const spendCheck = checkAndReserveDailySpend(est);
+    if (!spendCheck.allowed) {
+      throw new Error(
+        `Plafond de dépense vocal journalier atteint (${spendCheck.spentUsd.toFixed(2)} $ / ${spendCheck.capUsd.toFixed(2)} $).`
+      );
+    }
   }
   const result = await synthesizeCachedMoroccanTts(provider, {
     textArabic,
@@ -226,14 +234,19 @@ function isConversationDemoMode(): boolean {
 // Routes vocales TTS + SOS Darija + Asad Pro
 // ============================================================================
 
-app.get('/api/tts/status', (_req, res) => {
+app.get('/api/tts/status', async (req, res) => {
   const activeProvider = resolveBestRealTtsProvider();
   const activeAdapter = getTtsAdapter(activeProvider);
+  const includeUsage = req.query.usage === '1';
+  const fasihUsage = includeUsage ? await fetchFasihUsage() : undefined;
   res.json({
     ready: true,
     activeProvider,
     providerLabel: activeAdapter?.label ?? null,
     model: activeAdapter?.modelOrLocale ?? null,
+    samiLibrary: getStaticSamiLibraryStats(),
+    fasihVoice: getFasihStatus(),
+    ...(includeUsage ? { fasihUsage } : {}),
     othmaneVoice: getOthmaneVoiceStatus(),
     officialElevenLabsVoiceId: getOfficialElevenLabsVoiceId(),
     lastElevenLabsError: getLastElevenLabsError(),
@@ -304,7 +317,7 @@ app.post('/api/sos/translate', async (req, res) => {
       try {
         audio = await synthesizeRealMoroccanDarija(
           translation.darijaArabic,
-          'othmane-official',
+          'fasihtts-sami',
           false,
           'ar-MA'
         );
@@ -911,7 +924,10 @@ async function startServer() {
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR !== 'true',
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -925,10 +941,6 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Hder server listening on http://0.0.0.0:${PORT}`);
-    // Préchauffage non-bloquant du moteur neuronal OpenVoice v2 (clonage voix officielle Othmane)
-    void ensureNeuralClonerReady()
-      .then(() => console.log('[OpenVoice v2] Voix officielle Othmane prête en mémoire.'))
-      .catch((err) => console.warn('[OpenVoice v2] Préchauffage différé:', err instanceof Error ? err.message : err));
   });
 }
 

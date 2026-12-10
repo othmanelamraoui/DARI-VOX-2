@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
@@ -8,6 +9,7 @@ import {
   buildGeminiDarijaStyleInstruction,
   ELEVENLABS_DARIJA_CONTEXT_ANCHOR,
   hasArabicScript,
+  prepareDarijaForEdgeTts,
   prepareDarijaForElevenLabs,
   prepareDarijaForGeminiTts,
   prepareDarijaForTts,
@@ -25,6 +27,22 @@ import {
   getCachedJamalVoiceprint,
   getNeuralClonerStatus,
 } from './neuralVoiceCloner.ts';
+import {
+  DEFAULT_FASIHTTS_SAMI_VOICE_ID,
+  fetchFasihUsage,
+  getFasihStatus,
+  getFasihVoiceId,
+  getLastFasihError,
+  isFasihAvailable,
+  isFasihConfigured,
+  synthesizeWithFasihSami,
+} from './fasihVoice.ts';
+import {
+  getStaticSamiLibraryStats,
+  hasStaticSamiAudio,
+  lookupStaticSamiAudio,
+  saveStaticSamiAudio,
+} from './samiLibrary.ts';
 import type {
   MoroccanVoiceId,
   ProviderAvailability,
@@ -34,13 +52,22 @@ import type {
 } from '../../../src/shared/types.ts';
 
 export {
+  DEFAULT_FASIHTTS_SAMI_VOICE_ID,
   ensureNeuralClonerReady,
   ensureOthmaneClonedVoiceId,
+  fetchFasihUsage,
+  getFasihStatus,
+  getFasihVoiceId,
+  getLastFasihError,
   getNeuralClonerStatus,
   getOthmaneReferenceAudioPath,
   getOthmaneVoiceStatus,
+  getStaticSamiLibraryStats,
+  hasStaticSamiAudio,
+  lookupStaticSamiAudio,
   matchOthmaneStudioClip,
   OTHMANE_STUDIO_CLIPS,
+  saveStaticSamiAudio,
 };
 
 export interface TtsSynthesizeInput {
@@ -59,7 +86,8 @@ export interface TtsAdapter {
 }
 
 const VOICE_LABELS: Record<MoroccanVoiceId, string> = {
-  'othmane-official': 'Othmane · Voix officielle Darivox',
+  'fasihtts-sami': 'Sami (Darija) · Principale',
+  'othmane-official': 'Othmane · Voix clonée Darivox',
   'ar-MA-JamalNeural': 'Jamal (homme · ar-MA)',
   'ar-MA-MounaNeural': 'Mouna (femme · ar-MA)',
   'gemini-asad': 'Asad · Gemini TTS (Casablanca · Charon)',
@@ -120,7 +148,7 @@ const SAFE_REGION_RE = /^[a-z0-9-]{2,32}$/i;
 const SAFE_ELEVENLABS_VOICE_ID_RE = /^[A-Za-z0-9]{10,64}$/;
 const SAFE_ELEVENLABS_MODEL_RE = /^[a-z0-9_.-]{4,48}$/i;
 const MAX_TTS_CACHE_ENTRIES = 800;
-const DISK_CACHE_DIR = path.resolve(process.cwd(), '.cache', 'tts-v11-othmane-pure-darija');
+const DISK_CACHE_DIR = path.join(os.tmpdir(), 'darivox-cache', 'tts-v15-fasihtts-sami');
 const MIN_VALID_AUDIO_BYTES = 400;
 
 const ttsCache = new Map<string, TtsResult>();
@@ -528,6 +556,26 @@ export const elevenLabsTtsAdapter: TtsAdapter = {
 };
 
 // ============================================================================
+// 000. FasihTTS — Voix principale Sami (ar-ma-sami-male-2) en darija marocaine HD
+//      Clé API strictement côté serveur (process.env.FASIHTTS_API_KEY)
+// ============================================================================
+export const fasihTtsAdapter: TtsAdapter = {
+  id: 'fasihtts',
+  label: 'FasihTTS · Sami (Moroccan Darija HD)',
+  modelOrLocale: 'fasihtts-hd · ar-ma-sami-male-2 (Darija ar-MA)',
+  isConfigured() {
+    return isFasihConfigured();
+  },
+  async synthesize({ textArabic, slow = false, language = 'ar-MA' }) {
+    return synthesizeWithFasihSami({
+      textArabic,
+      slow,
+      language,
+    });
+  },
+};
+
+// ============================================================================
 // 00. Voix officielle d'Othmane (clips studio réels + clonage neuronal local OpenVoice v2)
 // ============================================================================
 export const othmaneOfficialTtsAdapter: TtsAdapter = {
@@ -604,11 +652,12 @@ export const othmaneOfficialTtsAdapter: TtsAdapter = {
     const { voiceName } = resolveNeuralVoiceForLanguage(language, 'ar-MA-JamalNeural');
     const pitchTune = language === 'ar-MA' ? '-4Hz' : '+0Hz';
 
+    const edgeText = language === 'ar-MA' ? prepareDarijaForEdgeTts(textArabic) : normalized;
     let baseMp3: Buffer;
     try {
-      baseMp3 = await synthesizeEdgeOnce(normalized, voiceName, slow, pitchTune);
+      baseMp3 = await synthesizeEdgeOnce(edgeText, voiceName, slow, pitchTune);
     } catch {
-      baseMp3 = await synthesizeEdgeOnce(normalized, voiceName, slow, pitchTune);
+      baseMp3 = await synthesizeEdgeOnce(edgeText, voiceName, slow, pitchTune);
     }
 
     const cloned = await cloneSpeechToOthmaneVoice({
@@ -765,12 +814,13 @@ export const edgeTtsAdapter: TtsAdapter = {
     const { voiceName, voiceLabel } = resolveNeuralVoiceForLanguage(language, voiceId);
     const start = performance.now();
 
+    const edgeText = language === 'ar-MA' ? prepareDarijaForEdgeTts(textArabic) : normalized;
     let buf: Buffer;
     try {
-      buf = await synthesizeEdgeOnce(normalized, voiceName, slow);
+      buf = await synthesizeEdgeOnce(edgeText, voiceName, slow);
     } catch {
       // Une tentative de reprise propre si le socket Edge a coupé
-      buf = await synthesizeEdgeOnce(normalized, voiceName, slow);
+      buf = await synthesizeEdgeOnce(edgeText, voiceName, slow);
     }
 
     const latencyMs = Math.round(performance.now() - start);
@@ -1027,6 +1077,7 @@ export const demoTtsAdapter: TtsAdapter = {
 };
 
 const TTS_REGISTRY: Record<TtsProviderId, TtsAdapter> = {
+  fasihtts: fasihTtsAdapter,
   othmane: othmaneOfficialTtsAdapter,
   elevenlabs: elevenLabsTtsAdapter,
   azure: azureTtsAdapter,
@@ -1042,17 +1093,21 @@ export function getTtsAdapter(id: TtsProviderId): TtsAdapter {
 
 /**
  * Sélectionne le meilleur fournisseur TTS réel disponible :
- * 1) Voix officielle d'Othmane (clips studio directs + clonage ElevenLabs automatique)
- * 2) Gemini 3.8 TTS (si quota actif)
- * 3) Azure / Microsoft Edge Neural ar-MA (vocalisation darija v2 — secours illimité)
+ * 1) FasihTTS · Sami (ar-ma-sami-male-2) dès que FASIHTTS_API_KEY est configurée
+ * 2) Voix clonée d'Othmane (OpenVoice v2 local + clips studio)
+ * 3) Gemini 3.8 TTS / Azure / Microsoft Edge Neural ar-MA (secours illimité)
  */
 export function resolveBestRealTtsProvider():
+  | 'fasihtts'
   | 'othmane'
   | 'gemini'
   | 'azure'
   | 'edge'
   | 'elevenlabs'
   | 'google' {
+  if (isFasihAvailable()) {
+    return 'fasihtts';
+  }
   if (othmaneOfficialTtsAdapter.isConfigured()) {
     return 'othmane';
   }
@@ -1065,7 +1120,7 @@ export function resolveBestRealTtsProvider():
 
 /**
  * Synthèse vocale fiable avec cache RAM + disque + cascade automatique zéro-panne :
- * Voix officielle Othmane (studio direct + clone ElevenLabs) -> Gemini 3.8 -> Azure -> Edge Neural ar-MA (v2) -> Google.
+ * FasihTTS Sami (Darija HD) -> Othmane (studio + OpenVoice v2) -> Gemini 3.8 -> Azure -> Edge Neural ar-MA -> Google.
  */
 export async function synthesizeCachedMoroccanTts(
   preferredProvider: TtsProviderId,
@@ -1073,8 +1128,14 @@ export async function synthesizeCachedMoroccanTts(
 ): Promise<TtsResult> {
   const language: TtsLanguage = input.language ?? 'ar-MA';
 
-  // Priorité absolue : si la voix officielle d'Othmane est sélectionnée et correspond à un de ses 12 enregistrements studio,
-  // lecture immédiate de sa vraie voix sans aucune altération ni appel externe.
+  // 0) Bibliothèque statique permanente de Sami (0 appel API, 0 crédit FasihTTS)
+  if (language === 'ar-MA' && input.voiceId === 'fasihtts-sami') {
+    const staticSami = lookupStaticSamiAudio(input.textArabic);
+    if (staticSami) {
+      return staticSami;
+    }
+  }
+
   if (language === 'ar-MA' && input.voiceId === 'othmane-official') {
     const directStudio = matchOthmaneStudioClip(input.textArabic, Boolean(input.slow));
     if (directStudio) {
@@ -1086,22 +1147,25 @@ export async function synthesizeCachedMoroccanTts(
   if (!normalized) {
     throw new Error('Texte vide à prononcer.');
   }
-  // Pour la darija ar-MA avec texte arabe, on garde la précision arabe ; pour les mots perso latins on autorise aussi.
   const effectiveLang: TtsLanguage =
     language === 'ar-MA' && !hasArabicScript(normalized) ? 'fr' : language;
 
+  const fasihReady =
+    effectiveLang === 'ar-MA' && input.voiceId === 'fasihtts-sami' && isFasihAvailable();
   const geminiReady = geminiTtsAdapter.isConfigured() && hasAnyAvailableGeminiTtsModel();
   const elevenLabsReady =
     elevenLabsTtsAdapter.isConfigured() && Date.now() >= elevenLabsCooldownUntilMs;
-  // Le clonage neuronal local OpenVoice v2 fonctionne sans aucune clé API externe !
   const othmaneCloneReady =
-    input.voiceId === 'othmane-official' && othmaneOfficialTtsAdapter.isConfigured();
+    (input.voiceId === 'othmane-official' || input.voiceId === 'fasihtts-sami') &&
+    othmaneOfficialTtsAdapter.isConfigured();
 
-  const cacheNamespace = othmaneCloneReady
-    ? 'othmane-darija-v11'
-    : geminiReady
-      ? 'gemini-darija-v11'
-      : 'arma-darija-v11';
+  const cacheNamespace = fasihReady
+    ? 'fasihtts-sami-v15'
+    : othmaneCloneReady
+      ? 'othmane-darija-v15'
+      : geminiReady
+        ? 'gemini-darija-v15'
+        : 'arma-darija-v15';
   const cacheKey = `${cacheNamespace}|${effectiveLang}|${input.voiceId}|${input.slow ? 'slow' : 'normal'}|${normalized}`;
   const cached = getCachedTts(cacheKey);
   if (cached) {
@@ -1115,8 +1179,12 @@ export async function synthesizeCachedMoroccanTts(
 
   const task = (async () => {
     const chain: TtsProviderId[] = [];
-    if (othmaneCloneReady) {
+    if (fasihReady) {
+      chain.push('fasihtts');
+    } else if (input.voiceId === 'othmane-official' && othmaneCloneReady) {
       chain.push('othmane');
+    } else if (preferredProvider === 'fasihtts' && effectiveLang === 'ar-MA' && isFasihAvailable()) {
+      chain.push('fasihtts');
     } else if (preferredProvider === 'gemini' && geminiReady) {
       chain.push('gemini');
     } else if (preferredProvider === 'azure' && azureTtsAdapter.isConfigured()) {
@@ -1127,10 +1195,11 @@ export async function synthesizeCachedMoroccanTts(
       chain.push('elevenlabs');
     }
 
-    const defaultOrder: TtsProviderId[] = ['othmane', 'gemini', 'azure', 'edge', 'google'];
+    const defaultOrder: TtsProviderId[] = ['fasihtts', 'othmane', 'gemini', 'azure', 'edge', 'google'];
 
     for (const candidate of defaultOrder) {
       if (chain.includes(candidate)) continue;
+      if (candidate === 'fasihtts' && !fasihReady) continue;
       if (candidate === 'othmane' && !othmaneCloneReady) continue;
       if (candidate === 'gemini' && !geminiReady) continue;
       if (candidate === 'azure' && !azureTtsAdapter.isConfigured()) continue;
@@ -1142,10 +1211,26 @@ export async function synthesizeCachedMoroccanTts(
       try {
         const result = await TTS_REGISTRY[pid].synthesize({
           ...input,
-          textArabic: pid === 'othmane' ? input.textArabic : normalized,
+          // Pour FasihTTS Sami, on génère toujours un master à vitesse normale (le mode lent ralentit à 0.78x côté client)
+          // afin de ne jamais consommer 2 crédits pour un même mot/phrase.
+          slow: pid === 'fasihtts' ? false : input.slow,
+          textArabic: pid === 'othmane' || pid === 'fasihtts' ? input.textArabic : normalized,
           language: effectiveLang,
         });
-        setCachedTts(cacheKey, result);
+        // Ne jamais empoisonner le cache disque FasihTTS Sami avec une voix de secours lors d'un 429 temporaire
+        const isFallbackUnderFasihKey = fasihReady && result.providerId !== 'fasihtts';
+        if (!isFallbackUnderFasihKey) {
+          setCachedTts(cacheKey, result);
+        }
+        // Archive automatiquement chaque MP3 Sami généré dans public/assets/audio/sami/ pour 0 crédit à vie
+        if (
+          result.providerId === 'fasihtts' &&
+          effectiveLang === 'ar-MA' &&
+          result.mimeType === 'audio/mpeg' &&
+          result.audioBase64
+        ) {
+          saveStaticSamiAudio(input.textArabic, Buffer.from(result.audioBase64, 'base64'));
+        }
         return result;
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
@@ -1166,7 +1251,7 @@ export async function synthesizeCachedMoroccanTts(
 }
 
 export function listTtsAvailability(): ProviderAvailability[] {
-  return (['othmane', 'gemini', 'edge', 'azure', 'elevenlabs'] as TtsProviderId[]).map((id) => {
+  return (['fasihtts', 'othmane', 'gemini', 'edge', 'azure', 'elevenlabs'] as TtsProviderId[]).map((id) => {
     const adapter = TTS_REGISTRY[id];
     return {
       id: adapter.id,
@@ -1178,6 +1263,9 @@ export function listTtsAvailability(): ProviderAvailability[] {
 }
 
 export function estimateTtsCostUsd(providerId: TtsProviderId, charCount: number): number {
+  if (providerId === 'fasihtts') {
+    return Number(((charCount / 1_000_000) * 30).toFixed(6));
+  }
   if (providerId === 'othmane') {
     return 0;
   }

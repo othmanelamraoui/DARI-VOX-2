@@ -12,9 +12,7 @@ import {
   Radio,
   RotateCcw,
   SlidersHorizontal,
-  Volume2,
 } from 'lucide-react';
-import { playDarijaTts, usePreferredMoroccanVoice } from '../lib/darijaTts.ts';
 import { getTranslations } from '../shared/i18n.ts';
 import type { LearnerProfile, LearningProgress, SpokenLanguage } from '../shared/learningPath.ts';
 import { getRevisionSnapshot } from '../shared/revisionEngine.ts';
@@ -140,18 +138,6 @@ export function AppShell({
   const levelsDone = progress.completedLessonIds.length;
   const asadUnlockedByLevel = levelsDone >= ASAD_REQUIRED_LEVELS;
   const revisionSnapshot = getRevisionSnapshot(progress.completedLessonIds);
-  const [voiceId, setVoiceId] = usePreferredMoroccanVoice();
-
-  const handleSelectVoice = (
-    nextVoice: 'othmane-official' | 'ar-MA-JamalNeural' | 'ar-MA-MounaNeural'
-  ) => {
-    setVoiceId(nextVoice);
-    void playDarijaTts({
-      textArabic: nextVoice === 'othmane-official' ? 'لاباس عليك' : 'السلام، لاباس عليك؟ مرحبا بيك فالمغرب',
-      voiceId: nextVoice,
-      clipKey: `voice_preview_${nextVoice}`,
-    });
-  };
 
   const desktopNavItems: Array<{
     id: MainTab;
@@ -362,62 +348,6 @@ export function AppShell({
 
           <div className="mt-4 space-y-2 shrink-0">
             <ThemeSwitchButton lang={profile.language} />
-
-            <div className="rounded-2xl border-2 border-[#E5DDD0] dark:border-[#2B3849] bg-[#FAF6EE] dark:bg-[#18202A] p-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#6E6A63] dark:text-[#9BA8B8] px-1 mb-1.5">
-                <Volume2 className="w-3.5 h-3.5 text-[#009966] dark:text-[#2DD49F]" />
-                <span>
-                  {profile.language === 'en'
-                    ? 'Official Voice · Darija'
-                    : profile.language === 'es'
-                      ? 'Voz oficial · Dariya'
-                      : profile.language === 'it'
-                        ? 'Voce ufficiale · Darija'
-                        : profile.language === 'de'
-                          ? 'Offizielle Stimme'
-                          : profile.language === 'nl'
-                            ? 'Officiële stem'
-                            : 'Voix officielle · Darija'}
-                </span>
-              </div>
-              <div className="space-y-1.5">
-                <button
-                  type="button"
-                  onClick={() => handleSelectVoice('othmane-official')}
-                  className={`w-full min-h-[34px] px-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                    voiceId === 'othmane-official' || voiceId === 'gemini-asad'
-                      ? 'bg-[#009966] text-white'
-                      : 'bg-white dark:bg-[#1E2835] text-[#4F4B45] dark:text-[#CBD5E1] hover:bg-[#F3ECE0] dark:hover:bg-[#263344]'
-                  }`}
-                >
-                  Othmane · Officielle
-                </button>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectVoice('ar-MA-JamalNeural')}
-                    className={`min-h-[30px] px-2 rounded-xl text-[11px] font-bold transition-colors cursor-pointer ${
-                      voiceId === 'ar-MA-JamalNeural'
-                        ? 'bg-[#009966] text-white'
-                        : 'bg-white dark:bg-[#1E2835] text-[#4F4B45] dark:text-[#CBD5E1] hover:bg-[#F3ECE0] dark:hover:bg-[#263344]'
-                    }`}
-                  >
-                    Jamal · Casa
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectVoice('ar-MA-MounaNeural')}
-                    className={`min-h-[30px] px-2 rounded-xl text-[11px] font-bold transition-colors cursor-pointer ${
-                      voiceId === 'ar-MA-MounaNeural' || voiceId === 'gemini-salma'
-                        ? 'bg-[#009966] text-white'
-                        : 'bg-white dark:bg-[#1E2835] text-[#4F4B45] dark:text-[#CBD5E1] hover:bg-[#F3ECE0] dark:hover:bg-[#263344]'
-                    }`}
-                  >
-                    Mouna · Maroc
-                  </button>
-                </div>
-              </div>
-            </div>
 
             <button
               type="button"

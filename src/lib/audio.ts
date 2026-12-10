@@ -182,7 +182,8 @@ function decodeBase64Bytes(base64: string): Uint8Array<ArrayBuffer> {
 async function playWithWebAudio(
   bytes: Uint8Array<ArrayBuffer>,
   myToken: number,
-  onDone: () => void
+  onDone: () => void,
+  playbackRate = 1
 ): Promise<void> {
   const Ctor = getAudioContextConstructor();
   if (!Ctor) {
@@ -202,6 +203,7 @@ async function playWithWebAudio(
   const source = sharedAudioCtx.createBufferSource();
   activeBufferSource = source;
   source.buffer = decoded;
+  source.playbackRate.value = Math.max(0.5, Math.min(1.5, playbackRate));
   source.connect(sharedAudioCtx.destination);
   source.onended = () => {
     if (activeBufferSource === source) {
@@ -252,12 +254,14 @@ export function stopAudioPlayback(): void {
 export async function playBase64Audio(
   base64: string,
   mimeType: string,
-  onEnded?: () => void
+  onEnded?: () => void,
+  playbackRate = 1
 ): Promise<void> {
   unlockAudioPlayback();
   stopAudioPlayback();
 
   const myToken = activePlaybackToken;
+  const safeRate = Math.max(0.5, Math.min(1.5, playbackRate));
   const bytes = decodeBase64Bytes(base64);
   if (bytes.length < 100) {
     throw new Error('Fichier audio reçu vide.');
@@ -309,12 +313,13 @@ export async function playBase64Audio(
       sharedAudioEl.onended = null;
       sharedAudioEl.onerror = null;
     }
-    void playWithWebAudio(bytes, myToken, () => finishOnce('completed')).catch(() => {
+    void playWithWebAudio(bytes, myToken, () => finishOnce('completed'), safeRate).catch(() => {
       finishOnce('completed');
     });
   };
 
   sharedAudioEl.src = objectUrl;
+  sharedAudioEl.playbackRate = safeRate;
 
   try {
     await sharedAudioEl.play();
@@ -328,7 +333,7 @@ export async function playBase64Audio(
     if (activeObjectUrl === objectUrl) {
       revokeActiveUrl();
     }
-    await playWithWebAudio(bytes, myToken, () => finishOnce('completed'));
+    await playWithWebAudio(bytes, myToken, () => finishOnce('completed'), safeRate);
   }
 }
 
@@ -338,7 +343,8 @@ export async function playBase64Audio(
  */
 export function playBase64AudioUntilEnded(
   base64: string,
-  mimeType: string
+  mimeType: string,
+  playbackRate = 1
 ): Promise<'completed' | 'aborted'> {
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -348,7 +354,7 @@ export function playBase64AudioUntilEnded(
       resolve(val);
     };
 
-    playBase64Audio(base64, mimeType, () => settle('completed'))
+    playBase64Audio(base64, mimeType, () => settle('completed'), playbackRate)
       .then(() => {
         // Si interrompu juste après le démarrage, wrap activeFinishCallback
         const prevCb = activeFinishCallback;
